@@ -112,6 +112,20 @@ export interface SiteDictionary {
       label: string;
       value: string;
     }[];
+    educationHeading: string;
+    education: {
+      period: string;
+      title: string;
+      institution: string;
+      detail: string;
+    }[];
+    trajectoryHeading: string;
+    trajectory: {
+      period: string;
+      role: string;
+      summary: string;
+    }[];
+    linkedinLabel: string;
     ethicsHeading: string;
     ethicsBody: string;
     coverageHeading: string;

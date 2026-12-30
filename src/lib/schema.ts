@@ -88,6 +88,46 @@ export function buildSchemaGraph(opts: SchemaOptions): Record<string, unknown> {
       identifier: SITE_CONFIG.oab,
       url: rootUrl,
       image: portraitUrl,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE_CONFIG.city,
+        addressRegion: SITE_CONFIG.state,
+        addressCountry: SITE_CONFIG.country,
+      },
+      alumniOf: [
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Pontifícia Universidade Católica do Rio Grande do Sul (PUCRS)',
+        },
+        {
+          '@type': 'EducationalOrganization',
+          name: 'Fundação Escola Superior do Ministério Público (FMP)',
+        },
+      ],
+      hasCredential: [
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Bar Registration',
+          name: SITE_CONFIG.oab,
+          recognizedBy: {
+            '@type': 'Organization',
+            name: 'Ordem dos Advogados do Brasil — Seccional Rio Grande do Sul (OAB/RS)',
+          },
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Postgraduate Specialization',
+          name: 'Pós-graduação Lato Sensu em Direito Civil e Processo Civil (FMP)',
+        },
+      ],
+      knowsAbout: [
+        'Brazilian Immigration Law',
+        'Civil Law and Civil Procedure',
+        'Real Estate Law and Land Registry (Cartórios)',
+        'Commercial Contracts and Business Structuring',
+        'Family Law and Succession Planning',
+        'Remote Work and Digital Nomad Legal Advisory',
+      ],
       knowsLanguage: ['pt-BR', 'en', 'ru'],
       sameAs: [...SITE_CONFIG.sameAs],
       worksFor: { '@id': `${rootUrl}#legal-service` },
@@ -100,9 +140,15 @@ export function buildSchemaGraph(opts: SchemaOptions): Record<string, unknown> {
       url: rootUrl,
       logo: crestUrl,
       image: portraitUrl,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE_CONFIG.city,
+        addressRegion: SITE_CONFIG.state,
+        addressCountry: SITE_CONFIG.country,
+      },
       founder: { '@id': `${rootUrl}#attorney` },
       areaServed: SITE_CONFIG.areaServed.map((name) => ({
-        '@type': name === 'Brazil' ? 'Country' : 'State',
+        '@type': name === 'Brazil' ? 'Country' : name === 'Porto Alegre' ? 'City' : 'State',
         name,
       })),
       availableLanguage: [

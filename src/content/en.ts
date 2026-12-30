@@ -735,20 +735,70 @@ export const en: SiteDictionary = {
     h1: 'Professional Commitment',
     lead: 'Independent, ethical legal practice focused on practical clarity for clients in Brazil and abroad.',
     answerFirst:
-      'Mateus Szczepanski Santana Merlo (OAB/RS 117.903) leads an independent judicial and extrajudicial legal advisory practice in Southern Brazil, working directly with foreign nationals, remote professionals, and entrepreneurs in English, Portuguese, and Russian in strict compliance with the OAB Code of Ethics.',
+      'Mateus Szczepanski Santana Merlo (OAB/RS 117.903) is a Brazilian attorney based in Porto Alegre (RS), holding an LL.B. in Law from PUCRS and a Postgraduate Specialization in Civil Law & Civil Procedure from FMP. He leads an independent judicial and extrajudicial practice serving foreign nationals, remote professionals, and entrepreneurs across Southern Brazil and remotely worldwide in strict compliance with the OAB Code of Ethics.',
     paragraphs: [
       'I work with ethics, objectivity, and confidentiality, aiming to provide legal clarity at every stage of a matter. My focus is technical analysis and direct support so that foreigners, remote professionals, and entrepreneurs understand their rights, risks, and duties with autonomy.',
-      'Navigating bureaucracy, notaries, contracts, and local regulations in another country requires candid technical communication. Every engagement starts with a clear informational screening — no unrealistic promises and no agency intermediaries.',
+      'Trained at PUCRS, specialized in Civil Law and Civil Procedure at FMP, with additional training in Administrative Procedure Applied to Real Estate Registries and Notaries (Cartórios), my legal background spans Brazil’s federal and state courts since 2013 — including clerkship experience at the 4th Regional Federal Court (TRF4) and years of civil, corporate, real estate, land-title, and contractual practice in Porto Alegre.',
       'Work encompasses both preventive extrajudicial counsel (document review, contracts, notarial deeds, immigration filings, and business structuring) and judicial representation whenever court protection is required.',
     ],
     credentialsHeading: 'Professional Identification',
     credentials: [
       { label: 'Full legal name', value: 'Mateus Szczepanski Santana Merlo' },
       { label: 'Bar registration', value: 'OAB/RS 117.903 (Brazilian Bar Association — Rio Grande do Sul)' },
-      { label: 'Geographic focus', value: 'Southern Brazil (in-person and remote advisory across Brazil & abroad)' },
+      { label: 'Base location', value: 'Porto Alegre, Rio Grande do Sul — Southern Brazil & remote advisory worldwide' },
+      { label: 'Academic credentials', value: 'LL.B. in Law (PUCRS) · Postgraduate in Civil Law & Civil Procedure (FMP)' },
       { label: 'Working languages', value: 'Portuguese (PT-BR), English (EN), and Russian (RU)' },
       { label: 'Practice scope', value: 'Judicial and Extrajudicial Legal Advisory & Law Practice' },
     ],
+    educationHeading: 'Academic Credentials & Specialized Training',
+    education: [
+      {
+        period: '2024 – 2025',
+        title: 'Postgraduate Specialization in Civil Law & Civil Procedure',
+        institution: 'FMP — Fundação Escola Superior do Ministério Público',
+        detail: 'Advanced specialization in Brazilian contracts, obligations, civil liability, property rights, and procedural strategy.',
+      },
+      {
+        period: '2012 – 2017',
+        title: 'Bachelor of Laws (LL.B.)',
+        institution: 'PUCRS — Pontifical Catholic University of Rio Grande do Sul',
+        detail: 'Full-scholarship law degree with strong foundations in civil and corporate advisory and litigation.',
+      },
+      {
+        period: 'Specialized training',
+        title: 'Administrative Procedure Applied to Real Estate Registries & Notaries',
+        institution: 'Notarial & Registry Law',
+        detail: 'Focused training in Brazilian Cartório procedures, property title records (matrículas), and public notarial deeds.',
+      },
+    ],
+    trajectoryHeading: 'Professional Trajectory',
+    trajectory: [
+      {
+        period: 'Present',
+        role: 'Independent Legal Practice — Advisory & Litigation (Porto Alegre / Southern Brazil)',
+        summary:
+          'Direct judicial and extrajudicial counsel for foreigners, remote professionals, families, and founders across immigration, contracts, real estate, company structuring, and family law.',
+      },
+      {
+        period: '2024 – 2026',
+        role: 'Mid-Level Attorney — Strategic Corporate Litigation & Credit Recovery',
+        summary:
+          'Autonomous management of complex civil and corporate disputes across all court instances, asset-tracing strategies, corporate liability, and insolvency proceedings in Porto Alegre.',
+      },
+      {
+        period: '2018 – 2023',
+        role: 'Attorney — Civil, Corporate, Real Estate & Land Regularization',
+        summary:
+          'Drafting legal opinions, bespoke contracts, notarial negotiations, possessory actions, and large-scale real estate and land-title regularization projects.',
+      },
+      {
+        period: '2013 – 2018',
+        role: 'Judicial & Law Firm Foundation (TRF4 & Porto Alegre Firms)',
+        summary:
+          'Early legal training at the 4th Regional Federal Court (TRF4, 2013–2015) drafting federal appellate analyses, followed by tax, labor, and civil litigation practice.',
+      },
+    ],
+    linkedinLabel: 'View professional profile on LinkedIn',
     ethicsHeading: 'OAB Code of Ethics Compliance',
     ethicsBody:
       'This website is strictly informational and institutional in accordance with the Brazilian Bar Statute and OAB Provision No. 205/2021. Nothing published here constitutes personalized legal advice, a guarantee of outcome, or commercialized solicitation. An attorney-client relationship is formed only after document review and formal written engagement.',

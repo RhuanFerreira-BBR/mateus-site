@@ -48,8 +48,9 @@ Atuação jurídica individual, direta e trilíngue (PT-BR, EN, RU) conduzida pe
 
 ## Evidence on Hand
 
-- Site atual analisado (`https://mateusszczepanski.tilda.ws/`, `/english/`, `/ru/`): textos oficiais completos nos 3 idiomas, 6 serviços confirmados, links reais do Telegram e Instagram, OAB/RS 117.903, retrato profissional real e logo oficial.
-- **Ausências que não devem ser fabricadas:** depoimentos de clientes, taxas de aprovação, volume de processos, prêmios, títulos acadêmicos não fornecidos ou promessas de prazo/resultado.
+- Site atual analisado (`https://mateusszczepanski.tilda.ws/`, `/english/`, `/ru/`): textos oficiais completos nos 3 idiomas, 6 serviços confirmados, links reais do Telegram e Instagram, OAB/RS 117.903, retrato profissional real e brasão/logo oficial.
+- Perfil oficial no LinkedIn (`https://www.linkedin.com/in/mateus-szczepanski-santana-merlo-632953198/`): Bacharel em Direito pela PUCRS (2012–2017, bolsista integral), Pós-graduação Lato Sensu em Direito Civil e Processo Civil pela FMP (2024–2025), formação complementar em Processo Administrativo Aplicado aos Serviços de Registro de Imóveis e Tabelionato, base em Porto Alegre (RS) e experiência prática desde 2013 (TRF4 e contencioso cível/empresarial/imobiliário/regularização fundiária — sem expor nomes de ex-clientes corporativos por conformidade ética OAB).
+- **Ausências que não devem ser fabricadas:** depoimentos de clientes, taxas de aprovação, volume de processos, prêmios ou promessas de prazo/resultado.
 
 ## Product Principles
 

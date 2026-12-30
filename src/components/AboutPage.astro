@@ -102,6 +102,19 @@ const breadcrumbs = [
             ))
           }
         </dl>
+
+        <div class="mt-6">
+          <a
+            href={SITE_CONFIG.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 border border-slate-ink bg-plaster px-5 py-3 text-sm font-semibold text-slate-ink transition-colors hover:bg-slate-ink hover:text-plaster"
+          >
+            <Icon name="linkedin" class="h-4 w-4" />
+            <span>{dict.about.linkedinLabel}</span>
+            <Icon name="arrow-up-right" class="h-4 w-4" />
+          </a>
+        </div>
       </div>
 
       <div class="space-y-6 lg:col-span-5">
@@ -120,6 +133,48 @@ const breadcrumbs = [
           </div>
           <p class="mt-3 text-sm leading-relaxed text-ink-muted">{dict.about.coverageBody}</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-limestone bg-plaster">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14">
+      <div class="lg:col-span-6">
+        <h2 class="font-display text-3xl font-semibold text-slate-ink">
+          {dict.about.educationHeading}
+        </h2>
+        <div class="mt-6 divide-y divide-limestone border-y border-limestone">
+          {
+            dict.about.education.map((edu) => (
+              <article class="py-5">
+                <h3 class="font-display text-xl font-semibold text-slate-ink">{edu.title}</h3>
+                <p class="mt-1 font-mono text-[11px] tracking-[0.06em] text-petrol uppercase tabular">
+                  {edu.period} · {edu.institution}
+                </p>
+                <p class="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-ink-muted">{edu.detail}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <h2 class="font-display text-3xl font-semibold text-slate-ink">
+          {dict.about.trajectoryHeading}
+        </h2>
+        <ol class="mt-6 divide-y divide-limestone border-y border-limestone">
+          {
+            dict.about.trajectory.map((item) => (
+              <li class="py-5">
+                <h3 class="font-display text-xl font-semibold text-slate-ink">{item.role}</h3>
+                <p class="mt-1 font-mono text-[11px] tracking-[0.06em] text-terracotta-ink uppercase tabular">
+                  {item.period}
+                </p>
+                <p class="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-ink-muted">{item.summary}</p>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </div>
   </section>

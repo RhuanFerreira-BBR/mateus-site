@@ -735,20 +735,70 @@ export const pt: SiteDictionary = {
     h1: 'Compromisso Profissional',
     lead: 'Atuação jurídica individual, ética e focada em soluções práticas para clientes no Brasil e no exterior.',
     answerFirst:
-      'Mateus Szczepanski Santana Merlo (OAB/RS 117.903) conduz prática individual de consultoria e advocacia judicial e extrajudicial no Sul do Brasil, com atendimento direto em português, inglês e russo para estrangeiros, profissionais remotos e empreendedores, em rigorosa conformidade com o Código de Ética da OAB.',
+      'Mateus Szczepanski Santana Merlo (OAB/RS 117.903) é advogado com base em Porto Alegre (RS), bacharel em Direito pela PUCRS e pós-graduado em Direito Civil e Processo Civil pela FMP. Conduz prática individual judicial e extrajudicial no Sul do Brasil e de forma remota para clientes no Brasil e no exterior em português, inglês e russo, em conformidade com o Código de Ética da OAB.',
     paragraphs: [
       'Atuo com ética, objetividade e sigilo, buscando dar clareza jurídica em cada etapa do caso. Meu foco é oferecer análise técnica e suporte direto, para que estrangeiros, profissionais remotos e empreendedores compreendam seus direitos, riscos e deveres com autonomia.',
-      'Lidar com burocracia, cartórios, contratos e legislação em outro país — ou estruturar negócios e decisões patrimoniais no Brasil — exige comunicação franca e técnica. Por isso, todo atendimento começa com uma triagem informativa clara, sem promessas irreais e sem intermediários.',
-      'O trabalho abrange tanto a prevenção e solução extrajudicial (análise documental, contratos, escrituras, regularização migratória e estruturação de empresas) quanto a atuação judicial quando indispensável à defesa dos direitos do cliente.',
+      'Com formação pela PUCRS, especialização em Direito Civil e Processo Civil pela FMP e formação complementar em Processo Administrativo Aplicado aos Serviços de Registro de Imóveis e Tabelionato, reúno experiência acumulada desde 2013 no sistema jurídico gaúcho e federal — incluindo atuação em gabinete no TRF4 e anos de prática no contencioso cível, empresarial, contratual, imobiliário e em regularização fundiária.',
+      'Todo o trabalho abrange tanto a prevenção e solução extrajudicial (análise documental, contratos, escrituras em cartório, regularização migratória e estruturação de empresas) quanto a atuação judicial quando indispensável à defesa dos direitos do cliente.',
     ],
     credentialsHeading: 'Identificação Profissional',
     credentials: [
       { label: 'Nome completo', value: 'Mateus Szczepanski Santana Merlo' },
-      { label: 'Inscrição profissional', value: 'OAB/RS 117.903' },
-      { label: 'Base geográfica', value: 'Sul do Brasil (atendimento presencial e online para Brasil e exterior)' },
-      { label: 'Idiomas de atendimento', value: 'Português (PT-BR), Inglês (EN) e Russo (RU)' },
+      { label: 'Inscrição profissional', value: 'OAB/RS 117.903 (inscrito na OAB/RS)' },
+      { label: 'Base geográfica', value: 'Porto Alegre, Rio Grande do Sul — atendimento presencial no Sul e online para Brasil e exterior' },
+      { label: 'Formação principal', value: 'Bacharel em Direito (PUCRS) · Pós-graduação em Direito Civil e Processo Civil (FMP)' },
+      { label: 'Idiomas do atendimento', value: 'Português (PT-BR), Inglês (EN) e Russo (RU)' },
       { label: 'Natureza da atuação', value: 'Consultoria Jurídica e Advocacia Judicial e Extrajudicial' },
     ],
+    educationHeading: 'Formação Acadêmica & Especializações',
+    education: [
+      {
+        period: '2024 – 2025',
+        title: 'Pós-graduação Lato Sensu em Direito Civil e Processo Civil',
+        institution: 'FMP — Fundação Escola Superior do Ministério Público',
+        detail: 'Aprofundamento técnico em contratos, obrigações, responsabilidade civil, direitos patrimoniais e estratégia processual.',
+      },
+      {
+        period: '2012 – 2017',
+        title: 'Bacharelado em Direito',
+        institution: 'PUCRS — Pontifícia Universidade Católica do Rio Grande do Sul',
+        detail: 'Graduação integral em Direito com formação sólida em contencioso e consultivo cível e empresarial (bolsista integral).',
+      },
+      {
+        period: 'Formação complementar',
+        title: 'Teoria Geral do Processo Administrativo Aplicado aos Serviços de Registro de Imóveis e Tabelionato',
+        institution: 'Serviços Notariais e Registrais',
+        detail: 'Qualificação específica na rotina de cartórios, matrículas imobiliárias, escrituras públicas e procedimentos extrajudiciais.',
+      },
+    ],
+    trajectoryHeading: 'Trajetória Profissional',
+    trajectory: [
+      {
+        period: 'Atual',
+        role: 'Prática Jurídica Individual — Consultoria e Advocacia (Porto Alegre / Sul do Brasil)',
+        summary:
+          'Atendimento direto, judicial e extrajudicial, focado em estrangeiros, profissionais remotos, famílias e empreendedores em imigração, contratos, imóveis, estruturação societária e direito de família.',
+      },
+      {
+        period: '2024 – 2026',
+        role: 'Advocacia Estratégica em Contencioso Empresarial e Recuperação de Créditos',
+        summary:
+          'Condução autônoma de demandas complexas em todas as instâncias, investigação patrimonial, responsabilidade societária, falência e recuperação judicial em Porto Alegre (RS).',
+      },
+      {
+        period: '2018 – 2023',
+        role: 'Contencioso Cível, Empresarial, Imobiliário e Regularização Fundiária',
+        summary:
+          'Elaboração de pareceres, contratos complexos e negociações extrajudiciais em tabelionatos, atuação possessória, imobiliária e contratual de grande porte.',
+      },
+      {
+        period: '2013 – 2018',
+        role: 'Formação Prática no TRF4 e Escritórios de Porto Alegre',
+        summary:
+          'Início da trajetória no Tribunal Regional Federal da 4ª Região (TRF4, 2013–2015) em gabinete de Desembargadora Federal e atuação em contencioso tributário, trabalhista e cível.',
+      },
+    ],
+    linkedinLabel: 'Conferir perfil profissional no LinkedIn',
     ethicsHeading: 'Conformidade com o Código de Ética da OAB',
     ethicsBody:
       'Este site tem finalidade exclusivamente informativa e institucional, em conformidade com o Estatuto da Advocacia e o Provimento nº 205/2021 da OAB. Nenhuma informação publicada constitui consulta jurídica personalizada, garantia de êxito ou oferta mercantilizada de serviços. A relação cliente-advogado somente se estabelece após análise documental e contratação formal.',
