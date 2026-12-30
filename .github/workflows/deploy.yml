@@ -29,9 +29,10 @@ jobs:
 
       - name: Checkout repository
         if: steps.check.outputs.configured == 'true'
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth=1 --branch "${GITHUB_REF_NAME:-main}" "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
 
       - name: Setup Node.js
         if: steps.check.outputs.configured == 'true'
