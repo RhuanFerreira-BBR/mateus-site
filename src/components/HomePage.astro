@@ -102,13 +102,13 @@ const routerPayload = SERVICE_ORDER.map((key) => {
                     <span
                       data-track-code
                       class:list={[
-                        'font-mono text-[10px] font-medium tracking-[0.06em] tabular sm:text-[11px]',
+                        'font-mono text-[11px] font-medium tracking-[0.06em] tabular',
                         idx === 0 ? 'text-terracotta-soft' : 'text-terracotta-ink',
                       ]}
                     >
                       {track.code}
                     </span>
-                    <span class="mt-0.5 text-[13px] leading-snug font-semibold sm:mt-1 sm:text-sm">{track.shortTitle}</span>
+                    <span class="mt-0.5 text-sm leading-snug font-semibold sm:mt-1">{track.shortTitle}</span>
                   </button>
                 ))
               }
@@ -116,7 +116,7 @@ const routerPayload = SERVICE_ORDER.map((key) => {
 
             <div class="mt-3 border-t border-limestone pt-3 sm:mt-4 sm:pt-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="font-mono text-[10px] tracking-[0.07em] text-petrol uppercase sm:text-[11px]" data-router-scope>
+                <p class="font-mono text-[11px] tracking-[0.06em] text-petrol uppercase" data-router-scope>
                   {initialService.scopeTag}
                 </p>
                 <a
@@ -174,7 +174,7 @@ const routerPayload = SERVICE_ORDER.map((key) => {
 
       <aside class="flex flex-col justify-between bg-slate-ink px-5 py-8 text-plaster md:px-10 lg:col-span-4 lg:px-9 lg:py-10">
         <div class="border border-slate-line bg-slate-elevated px-4 py-3.5">
-          <p class="font-mono text-[10px] tracking-[0.09em] text-slate-muted uppercase">
+          <p class="font-mono text-[11px] tracking-[0.08em] text-slate-muted uppercase">
             {dict.home.portraitPlateLabel}
           </p>
           <p class="mt-1 font-display text-xl font-semibold text-white">
@@ -193,11 +193,11 @@ const routerPayload = SERVICE_ORDER.map((key) => {
               loading="eager"
               decoding="sync"
               fetchpriority="high"
-              class="aspect-[4/4.4] w-full object-cover object-top"
+              class="aspect-[4/4.4] w-full object-cover object-top outline-1 -outline-offset-1 outline-white/10"
             />
           </picture>
           <figcaption class="border-t border-slate-line bg-slate-ink px-4 py-3">
-            <p class="font-mono text-[11px] tracking-[0.06em] text-terracotta-soft tabular">
+            <p class="font-mono text-xs tracking-[0.01em] text-terracotta-soft tabular">
               {dict.home.portraitCaptionRole}
             </p>
           </figcaption>
@@ -211,7 +211,7 @@ const routerPayload = SERVICE_ORDER.map((key) => {
             class="group flex items-center justify-between border border-slate-line bg-slate-elevated px-3.5 py-3 transition-colors hover:border-terracotta"
           >
             <div class="min-w-0">
-              <span class="block font-mono text-[10px] tracking-[0.08em] text-slate-muted uppercase">
+              <span class="block font-mono text-[11px] tracking-[0.06em] text-slate-muted uppercase">
                 {dict.home.channelTelegramLabel}
               </span>
               <span class="mt-0.5 block truncate text-xs font-medium text-white">
@@ -228,7 +228,7 @@ const routerPayload = SERVICE_ORDER.map((key) => {
             class="group flex items-center justify-between border border-slate-line bg-slate-elevated px-3.5 py-3 transition-colors hover:border-terracotta"
           >
             <div class="min-w-0">
-              <span class="block font-mono text-[10px] tracking-[0.08em] text-slate-muted uppercase">
+              <span class="block font-mono text-[11px] tracking-[0.06em] text-slate-muted uppercase">
                 {dict.home.channelInstagramLabel}
               </span>
               <span class="mt-0.5 block truncate text-xs font-medium text-white">
@@ -242,9 +242,9 @@ const routerPayload = SERVICE_ORDER.map((key) => {
     </div>
   </section>
 
-  <section id="servicos" class="border-b border-limestone bg-folio">
+  <section id="servicos" class="scroll-mt-20 border-b border-limestone bg-folio">
     <div class="mx-auto max-w-[1440px] px-5 py-16 md:px-10 lg:px-14 lg:py-24">
-      <div class="flex flex-col gap-4 border-b border-limestone pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div class="flex flex-col gap-4 pb-8 lg:flex-row lg:items-end lg:justify-between">
         <h2 class="font-display text-3xl font-semibold tracking-[-0.015em] text-slate-ink sm:text-4xl">
           {dict.home.servicesHeading}
         </h2>
@@ -253,26 +253,29 @@ const routerPayload = SERVICE_ORDER.map((key) => {
         </p>
       </div>
 
-      <div class="grid grid-cols-1 divide-y divide-limestone md:grid-cols-2 md:divide-y-0">
+      <div class="grid grid-cols-1 border border-limestone md:grid-cols-2">
         {
           SERVICE_ORDER.map((key, idx) => {
             const svc = dict.services[key];
             const isRightCol = idx % 2 === 1;
+            const isLast = idx === SERVICE_ORDER.length - 1;
+            const isLastRowDesktop = idx >= 4;
             return (
               <article
                 class:list={[
-                  'group flex flex-col justify-between border-b border-limestone py-8 transition-colors hover:bg-plaster/50 md:px-7',
-                  isRightCol ? 'md:border-l md:border-limestone' : 'md:pl-0',
-                  idx >= 4 ? 'md:border-b-0' : '',
+                  'group relative flex flex-col justify-between p-6 transition-colors hover:bg-plaster/65 sm:p-7 md:p-8',
+                  !isLast ? 'border-b border-limestone' : '',
+                  isLastRowDesktop ? 'md:border-b-0' : '',
+                  isRightCol ? 'md:border-l md:border-limestone' : '',
                 ]}
               >
                 <div>
                   <h3 class="font-display text-2xl font-semibold text-slate-ink">
                     <a
                       href={withBase(getServicePath(locale, key))}
-                      class="inline-flex items-baseline gap-2.5 hover:text-terracotta-ink"
+                      class="grid grid-cols-[auto_1fr] items-baseline gap-x-3 transition-colors group-hover:text-terracotta-ink after:absolute after:inset-0"
                     >
-                      <span class="font-mono text-xs font-medium tracking-[0.08em] text-terracotta-ink tabular">
+                      <span class="font-mono text-xs font-medium tracking-[0.06em] text-terracotta-ink tabular">
                         {svc.code}
                       </span>
                       <span>{svc.title}</span>
@@ -283,25 +286,25 @@ const routerPayload = SERVICE_ORDER.map((key) => {
                     {svc.scopeTag}
                   </p>
 
-                  <p class="mt-3 max-w-[54ch] text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                  <p class="mt-3 max-w-[54ch] text-sm leading-relaxed text-ink-muted sm:text-base">
                     {svc.summary}
                   </p>
                 </div>
 
                 <div class="mt-6 flex items-center justify-between pt-2">
-                  <a
-                    href={withBase(getServicePath(locale, key))}
+                  <span
+                    aria-hidden="true"
                     class="inline-flex items-center gap-2 text-sm font-semibold text-slate-ink transition-colors group-hover:text-terracotta-ink"
                   >
                     <span>{dict.home.serviceOpenLabel}</span>
                     <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </a>
+                  </span>
 
                   <a
                     href={buildTelegramUrl(svc.telegramPrefill)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.05em] text-petrol uppercase hover:text-terracotta-ink"
+                    class="relative z-10 inline-flex items-center gap-1.5 border border-transparent px-2 py-1 font-mono text-[11px] tracking-[0.05em] text-petrol uppercase transition-colors hover:border-limestone hover:bg-folio hover:text-terracotta-ink"
                   >
                     <Icon name="telegram" class="h-3.5 w-3.5" />
                     <span>Telegram</span>
@@ -315,7 +318,7 @@ const routerPayload = SERVICE_ORDER.map((key) => {
     </div>
   </section>
 
-  <section id="compromisso" class="border-b border-limestone bg-plaster">
+  <section id="compromisso" class="scroll-mt-20 border-b border-limestone bg-plaster">
     <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14 lg:py-24">
       <div class="lg:col-span-6">
         <h2 class="font-display text-3xl font-semibold tracking-[-0.015em] text-slate-ink sm:text-4xl">
@@ -384,9 +387,9 @@ const routerPayload = SERVICE_ORDER.map((key) => {
     </div>
   </section>
 
-  <section id="guias" class="border-b border-limestone bg-folio">
+  <section id="guias" class="scroll-mt-20 border-b border-limestone bg-folio">
     <div class="mx-auto max-w-[1440px] px-5 py-16 md:px-10 lg:px-14 lg:py-20">
-      <div class="flex flex-col gap-4 border-b border-limestone pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div class="flex flex-col gap-4 pb-8 lg:flex-row lg:items-end lg:justify-between">
         <h2 class="font-display text-3xl font-semibold tracking-[-0.015em] text-slate-ink sm:text-4xl">
           {guidesBundle.hubHeading}
         </h2>
@@ -395,43 +398,46 @@ const routerPayload = SERVICE_ORDER.map((key) => {
         </p>
       </div>
 
-      <div class="grid grid-cols-1 divide-y divide-limestone border-b border-limestone md:grid-cols-2 md:divide-y-0">
+      <div class="grid grid-cols-1 border border-limestone md:grid-cols-2">
         {
           GUIDE_ORDER.map((key, idx) => {
             const g = guidesBundle.guides[key];
             const isRightCol = idx % 2 === 1;
+            const isLast = idx === GUIDE_ORDER.length - 1;
+            const isLastRowDesktop = idx >= 2;
             return (
               <article
                 class:list={[
-                  'group flex flex-col justify-between border-b border-limestone py-7 transition-colors hover:bg-plaster/50 md:px-7',
-                  isRightCol ? 'md:border-l md:border-limestone' : 'md:pl-0',
-                  idx >= 2 ? 'md:border-b-0' : '',
+                  'group relative flex flex-col justify-between p-6 transition-colors hover:bg-plaster/65 sm:p-7 md:p-8',
+                  !isLast ? 'border-b border-limestone' : '',
+                  isLastRowDesktop ? 'md:border-b-0' : '',
+                  isRightCol ? 'md:border-l md:border-limestone' : '',
                 ]}
               >
                 <div>
                   <h3 class="font-display text-xl font-semibold text-slate-ink sm:text-2xl">
                     <a
                       href={withBase(getGuidePath(locale, key))}
-                      class="inline-flex items-baseline gap-2.5 hover:text-terracotta-ink"
+                      class="grid grid-cols-[auto_1fr] items-baseline gap-x-3 transition-colors group-hover:text-terracotta-ink after:absolute after:inset-0"
                     >
-                      <span class="font-mono text-xs font-medium tracking-[0.08em] text-terracotta-ink tabular">
+                      <span class="font-mono text-xs font-medium tracking-[0.06em] text-terracotta-ink tabular">
                         {g.code}
                       </span>
                       <span>{g.h1}</span>
                     </a>
                   </h3>
-                  <p class="mt-2.5 max-w-[56ch] text-sm leading-relaxed text-ink-muted">
+                  <p class="mt-2.5 max-w-[56ch] text-sm leading-relaxed text-ink-muted sm:text-base">
                     {g.lead}
                   </p>
                 </div>
                 <div class="mt-5">
-                  <a
-                    href={withBase(getGuidePath(locale, key))}
-                    class="inline-flex items-center gap-2 text-sm font-semibold text-petrol group-hover:text-terracotta-ink"
+                  <span
+                    aria-hidden="true"
+                    class="inline-flex items-center gap-2 text-sm font-semibold text-petrol transition-colors group-hover:text-terracotta-ink"
                   >
                     <span>{guidesBundle.guideReadLabel}</span>
                     <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </a>
+                  </span>
                 </div>
               </article>
             );
@@ -439,7 +445,7 @@ const routerPayload = SERVICE_ORDER.map((key) => {
         }
       </div>
 
-      <div class="mt-8 flex flex-col items-start justify-between gap-5 border border-limestone bg-plaster p-6 md:flex-row md:items-center">
+      <div class="mt-8 flex flex-col items-start justify-between gap-5 border border-limestone bg-plaster p-6 md:flex-row md:items-center md:p-7">
         <div>
           <h3 class="font-display text-2xl font-semibold text-slate-ink">
             {guidesBundle.glossaryCardTitle}
@@ -459,7 +465,7 @@ const routerPayload = SERVICE_ORDER.map((key) => {
     </div>
   </section>
 
-  <section id="perguntas" class="border-b border-limestone bg-plaster">
+  <section id="perguntas" class="scroll-mt-20 border-b border-limestone bg-plaster">
     <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14 lg:py-24">
       <div class="lg:col-span-4">
         <h2 class="font-display text-3xl font-semibold tracking-[-0.015em] text-slate-ink sm:text-4xl">
@@ -483,7 +489,7 @@ const routerPayload = SERVICE_ORDER.map((key) => {
     </div>
   </section>
 
-  <section id="triagem" class="bg-slate-ink text-plaster">
+  <section id="triagem" class="scroll-mt-20 bg-slate-ink text-plaster">
     <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14 lg:py-24">
       <div class="flex flex-col justify-between lg:col-span-5">
         <div>
@@ -503,26 +509,26 @@ const routerPayload = SERVICE_ORDER.map((key) => {
             href={buildTelegramUrl(dict.common.defaultTelegramPrefill)}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3.5 text-sm font-medium text-white transition-colors hover:border-terracotta"
+            class="group flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3.5 text-sm font-medium text-white transition-colors hover:border-terracotta"
           >
             <span class="inline-flex items-center gap-3">
               <Icon name="telegram" class="h-4 w-4 text-terracotta-soft" />
               <span>{dict.common.chatTelegram} · {SITE_CONFIG.telegramHandle}</span>
             </span>
-            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-terracotta-soft" />
           </a>
 
           <a
             href={SITE_CONFIG.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3.5 text-sm font-medium text-white transition-colors hover:border-terracotta"
+            class="group flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3.5 text-sm font-medium text-white transition-colors hover:border-terracotta"
           >
             <span class="inline-flex items-center gap-3">
               <Icon name="instagram" class="h-4 w-4 text-terracotta-soft" />
               <span>{dict.common.chatInstagram} · {SITE_CONFIG.instagramHandle}</span>
             </span>
-            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-terracotta-soft" />
           </a>
         </div>
       </div>

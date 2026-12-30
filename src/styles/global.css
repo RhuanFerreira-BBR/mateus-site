@@ -79,6 +79,15 @@
 
   a {
     text-underline-offset: 0.22em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
   :focus-visible {

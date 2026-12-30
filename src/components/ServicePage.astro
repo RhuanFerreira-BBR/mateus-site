@@ -211,16 +211,16 @@ const telegramUrl = buildTelegramUrl(svc.telegramPrefill);
                   return (
                     <a
                       href={withBase(getGuidePath(locale, gKey))}
-                      class="group flex items-start justify-between gap-4 border border-limestone bg-plaster/60 p-5 transition-colors hover:border-terracotta"
+                      class="group flex items-start justify-between gap-4 border border-limestone bg-plaster/60 p-6 transition-colors hover:border-terracotta hover:bg-plaster"
                     >
                       <div>
-                        <p class="font-display text-lg font-semibold text-slate-ink group-hover:text-terracotta-ink">
-                          <span class="mr-2 font-mono text-xs text-terracotta-ink tabular">{g.code}</span>
-                          {g.h1}
+                        <p class="grid grid-cols-[auto_1fr] items-baseline gap-x-2.5 font-display text-lg font-semibold text-slate-ink transition-colors group-hover:text-terracotta-ink">
+                          <span class="font-mono text-xs text-terracotta-ink tabular">{g.code}</span>
+                          <span>{g.h1}</span>
                         </p>
                         <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{g.lead}</p>
                       </div>
-                      <Icon name="arrow-right" class="mt-1 h-4 w-4 shrink-0 text-petrol group-hover:text-terracotta-ink" />
+                      <Icon name="arrow-right" class="mt-1 h-4 w-4 shrink-0 text-petrol transition-transform group-hover:translate-x-1 group-hover:text-terracotta-ink" />
                     </a>
                   );
                 })
@@ -234,25 +234,25 @@ const telegramUrl = buildTelegramUrl(svc.telegramPrefill);
         {dict.common.relatedServicesHeading}
       </h2>
 
-      <div class="mt-6 grid grid-cols-1 divide-y divide-limestone border-y border-limestone md:grid-cols-3 md:divide-x md:divide-y-0">
+      <div class="mt-6 grid grid-cols-1 divide-y divide-limestone border border-limestone md:grid-cols-3 md:divide-x md:divide-y-0">
         {
           relatedServices.map((key) => {
             const rel = dict.services[key];
             return (
               <a
                 href={withBase(getServicePath(locale, key))}
-                class="group flex flex-col justify-between p-6 transition-colors hover:bg-plaster/60"
+                class="group flex flex-col justify-between p-6 transition-colors hover:bg-plaster/65 sm:p-7"
               >
                 <div>
-                  <span class="font-mono text-xs text-terracotta-ink tabular">{rel.code}</span>
-                  <h3 class="mt-2 font-display text-xl font-semibold text-slate-ink group-hover:text-terracotta-ink">
-                    {rel.title}
+                  <h3 class="grid grid-cols-[auto_1fr] items-baseline gap-x-2.5 font-display text-xl font-semibold text-slate-ink transition-colors group-hover:text-terracotta-ink">
+                    <span class="font-mono text-xs text-terracotta-ink tabular">{rel.code}</span>
+                    <span>{rel.title}</span>
                   </h3>
-                  <p class="mt-2 text-sm leading-relaxed text-ink-muted">{rel.summary}</p>
+                  <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{rel.summary}</p>
                 </div>
-                <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-petrol group-hover:text-terracotta-ink">
+                <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-petrol transition-colors group-hover:text-terracotta-ink">
                   <span>{dict.common.readMore}</span>
-                  <Icon name="arrow-right" class="h-3.5 w-3.5" />
+                  <Icon name="arrow-right" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </span>
               </a>
             );
@@ -262,7 +262,7 @@ const telegramUrl = buildTelegramUrl(svc.telegramPrefill);
     </div>
   </section>
 
-  <section id="triagem" class="bg-slate-ink text-plaster">
+  <section id="triagem" class="scroll-mt-24 bg-slate-ink text-plaster">
     <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14 lg:py-20">
       <div class="lg:col-span-5">
         <h2 class="font-display text-3xl font-semibold text-white">{dict.home.triageHeading}</h2>

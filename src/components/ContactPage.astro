@@ -53,7 +53,7 @@ const breadcrumbs = [
         {dict.contactPage.lead}
       </p>
 
-      <div id="triagem" class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div id="triagem" class="mt-10 grid scroll-mt-24 grid-cols-1 gap-10 lg:grid-cols-12">
         <div class="space-y-6 lg:col-span-5">
           <div class="border border-slate-line bg-slate-ink p-6 text-plaster">
             <h2 class="font-display text-2xl font-semibold text-white">
@@ -68,14 +68,14 @@ const breadcrumbs = [
                 href={buildTelegramUrl(dict.common.defaultTelegramPrefill)}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="block border border-slate-line bg-slate-elevated p-5 transition-colors hover:border-terracotta"
+                class="group block border border-slate-line bg-slate-elevated p-5 transition-colors hover:border-terracotta"
               >
                 <div class="flex items-center justify-between">
                   <span class="inline-flex items-center gap-2.5 font-display text-xl font-semibold text-white">
                     <Icon name="telegram" class="h-5 w-5 text-terracotta-soft" />
                     <span>{dict.contactPage.telegramCardTitle}</span>
                   </span>
-                  <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+                  <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-terracotta-soft" />
                 </div>
                 <p class="mt-2 text-sm leading-relaxed text-slate-muted">
                   {dict.contactPage.telegramCardDesc}
@@ -89,14 +89,14 @@ const breadcrumbs = [
                 href={SITE_CONFIG.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="block border border-slate-line bg-slate-elevated p-5 transition-colors hover:border-terracotta"
+                class="group block border border-slate-line bg-slate-elevated p-5 transition-colors hover:border-terracotta"
               >
                 <div class="flex items-center justify-between">
                   <span class="inline-flex items-center gap-2.5 font-display text-xl font-semibold text-white">
                     <Icon name="instagram" class="h-5 w-5 text-terracotta-soft" />
                     <span>{dict.contactPage.instagramCardTitle}</span>
                   </span>
-                  <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+                  <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-terracotta-soft" />
                 </div>
                 <p class="mt-2 text-sm leading-relaxed text-slate-muted">
                   {dict.contactPage.instagramCardDesc}

@@ -47,7 +47,7 @@ const telegramHref = buildTelegramUrl(dict.common.defaultTelegramPrefill);
             <p class="font-display text-2xl leading-tight font-semibold text-white">
               {dict.attorneyDisplayName}
             </p>
-            <p class="mt-1 font-mono text-xs tracking-[0.07em] text-terracotta-soft tabular">
+            <p class="mt-1 font-mono text-xs tracking-[0.01em] text-terracotta-soft tabular">
               {dict.footer.oabLine}
             </p>
           </div>
@@ -166,37 +166,37 @@ const telegramHref = buildTelegramUrl(dict.common.defaultTelegramPrefill);
             href={telegramHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3 text-sm text-plaster transition-colors hover:border-terracotta"
+            class="group flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3 text-sm text-plaster transition-colors hover:border-terracotta"
           >
             <span class="inline-flex items-center gap-2.5">
               <Icon name="telegram" class="h-4 w-4 text-terracotta-soft" />
               <span>Telegram {SITE_CONFIG.telegramHandle}</span>
             </span>
-            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-terracotta-soft" />
           </a>
           <a
             href={SITE_CONFIG.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3 text-sm text-plaster transition-colors hover:border-terracotta"
+            class="group flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3 text-sm text-plaster transition-colors hover:border-terracotta"
           >
             <span class="inline-flex items-center gap-2.5">
               <Icon name="instagram" class="h-4 w-4 text-terracotta-soft" />
               <span>Instagram {SITE_CONFIG.instagramHandle}</span>
             </span>
-            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-terracotta-soft" />
           </a>
           <a
             href={SITE_CONFIG.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3 text-sm text-plaster transition-colors hover:border-terracotta"
+            class="group flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3 text-sm text-plaster transition-colors hover:border-terracotta"
           >
             <span class="inline-flex items-center gap-2.5">
               <Icon name="linkedin" class="h-4 w-4 text-terracotta-soft" />
               <span>LinkedIn · OAB/RS 117.903</span>
             </span>
-            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-terracotta-soft" />
           </a>
         </div>
       </div>

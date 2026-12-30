@@ -90,30 +90,33 @@ const breadcrumbs = [
 
   <section class="bg-folio">
     <div class="mx-auto max-w-[1440px] px-5 py-14 md:px-10 lg:px-14 lg:py-20">
-      <div class="grid grid-cols-1 divide-y divide-limestone border-y border-limestone md:grid-cols-2 md:divide-y-0">
+      <div class="grid grid-cols-1 border border-limestone md:grid-cols-2">
         {
           glossary.terms.map((item, idx) => {
             const isRightCol = idx % 2 === 1;
+            const isLast = idx === glossary.terms.length - 1;
+            const isLastRowDesktop = idx >= glossary.terms.length - 2;
             const svc = dict.services[item.relatedService];
             const guide = item.relatedGuide ? bundle.guides[item.relatedGuide] : undefined;
             return (
               <article
                 id={item.id}
                 class:list={[
-                  'flex flex-col justify-between border-b border-limestone py-8 md:px-7',
-                  isRightCol ? 'md:border-l md:border-limestone' : 'md:pl-0',
-                  idx >= glossary.terms.length - 2 ? 'md:border-b-0' : '',
+                  'flex scroll-mt-24 flex-col justify-between p-6 transition-colors hover:bg-plaster/55 sm:p-7 md:p-8',
+                  !isLast ? 'border-b border-limestone' : '',
+                  isLastRowDesktop ? 'md:border-b-0' : '',
+                  isRightCol ? 'md:border-l md:border-limestone' : '',
                 ]}
               >
                 <div>
-                  <h2 class="font-display text-2xl font-semibold text-slate-ink">
-                    <span class="mr-2.5 font-mono text-xs font-medium tracking-[0.08em] text-terracotta-ink tabular">
+                  <h2 class="grid grid-cols-[auto_1fr] items-baseline gap-x-3 font-display text-2xl font-semibold text-slate-ink">
+                    <span class="border border-limestone bg-plaster px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.06em] text-terracotta-ink tabular">
                       {item.termCode}
                     </span>
-                    {item.term}
+                    <span>{item.term}</span>
                   </h2>
 
-                  <p class="mt-1.5 font-mono text-[11px] tracking-[0.06em] text-petrol uppercase">
+                  <p class="mt-2 font-mono text-[11px] tracking-[0.06em] text-petrol uppercase">
                     {item.category} · {item.localLabel}
                   </p>
 

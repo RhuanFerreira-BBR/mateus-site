@@ -14,9 +14,9 @@ const { items, surface = 'plaster' } = Astro.props;
   {
     items.map((item, idx) => (
       <details class="group py-5" open={idx === 0}>
-        <summary class="flex cursor-pointer list-none items-start justify-between gap-6 text-left font-display text-lg font-semibold leading-snug text-slate-ink marker:hidden sm:text-xl">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-6 text-left font-display text-lg font-semibold leading-snug text-slate-ink transition-colors hover:text-terracotta-ink marker:hidden sm:text-xl">
           <span>{item.question}</span>
-          <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center border border-limestone text-petrol transition-transform duration-200 group-open:rotate-180 group-open:border-terracotta group-open:text-terracotta">
+          <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center border border-limestone text-petrol transition-all duration-200 group-hover:border-terracotta/70 group-hover:text-terracotta-ink group-open:rotate-180 group-open:border-terracotta group-open:text-terracotta">
             <Icon name="chevron-down" class="h-4 w-4" />
           </span>
         </summary>
