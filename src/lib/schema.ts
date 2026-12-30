@@ -49,6 +49,7 @@ export function buildSchemaGraph(opts: SchemaOptions): Record<string, unknown> {
   const rootUrl = absoluteUrl('/', site);
   const pageUrl = absoluteUrl(pagePath, site);
   const portraitUrl = absoluteUrl(SITE_CONFIG.portraitPath, site);
+  const crestUrl = absoluteUrl(SITE_CONFIG.crestPath, site);
   const langTag = HREFLANG[locale];
 
   const graph: Record<string, unknown>[] = [
@@ -79,6 +80,7 @@ export function buildSchemaGraph(opts: SchemaOptions): Record<string, unknown> {
       name: LEGAL_SERVICE_NAME[locale],
       description: PRACTICE_DESCRIPTION[locale],
       url: rootUrl,
+      logo: crestUrl,
       image: portraitUrl,
       founder: { '@id': `${rootUrl}#attorney` },
       areaServed: SITE_CONFIG.areaServed.map((name) => ({

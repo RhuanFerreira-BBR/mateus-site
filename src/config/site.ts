@@ -10,6 +10,7 @@ export const SITE_CONFIG = {
   instagramHandle: '@mateus.szczepanski',
   instagramUrl: 'https://www.instagram.com/mateus.szczepanski/',
   portraitPath: '/images/mateus-szczepanski.png',
+  crestPath: '/images/brasao-mateus.png',
   faviconPath: '/favicon.svg',
   formEndpoint: (import.meta.env.PUBLIC_FORM_ENDPOINT || '').trim(),
   contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL || '').trim(),
