@@ -1,6 +1,7 @@
 ---
 import { SITE_CONFIG } from '../config/site';
 import { getDictionary } from '../content';
+import { getGuidesBundle } from '../content/guides';
 import {
   getPagePath,
   getServicePath,
@@ -23,6 +24,7 @@ interface Props {
 
 const { locale, activeNav, activeTrackLabel, alternates } = Astro.props;
 const dict = getDictionary(locale);
+const guidesBundle = getGuidesBundle(locale);
 
 const navLinks: { key: PageKey | 'services'; label: string; href: string }[] = [
   {
@@ -34,6 +36,11 @@ const navLinks: { key: PageKey | 'services'; label: string; href: string }[] = [
     key: 'about',
     label: dict.nav.about,
     href: withBase(getPagePath(locale, 'about')),
+  },
+  {
+    key: 'glossary',
+    label: guidesBundle.glossaryNavLabel,
+    href: withBase(getPagePath(locale, 'glossary')),
   },
   {
     key: 'faq',

@@ -1,0 +1,287 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import { getDictionary } from '../content';
+import { getGuidesBundle } from '../content/guides';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  buildTelegramUrl,
+  getGuideAlternates,
+  getGuidePath,
+  getPagePath,
+  getServicePath,
+  GUIDE_ORDER,
+  withBase,
+  type GuideKey,
+  type Locale,
+} from '../lib/urls';
+import FaqAccordion from './FaqAccordion.astro';
+import Icon from './Icon.astro';
+import TriageForm from './TriageForm.astro';
+
+interface Props {
+  locale: Locale;
+  guideKey: GuideKey;
+}
+
+const { locale, guideKey } = Astro.props;
+const dict = getDictionary(locale);
+const bundle = getGuidesBundle(locale);
+const guide = bundle.guides[guideKey];
+const pagePath = getGuidePath(locale, guideKey);
+const alternates = getGuideAlternates(guideKey);
+
+const breadcrumbs = [
+  { name: dict.common.breadcrumbHome, path: getPagePath(locale, 'home') },
+  { name: guide.shortTitle, path: pagePath },
+];
+
+const otherGuides = GUIDE_ORDER.filter((k) => k !== guideKey);
+const primaryServiceKey = guide.relatedServices[0] || 'immigration';
+const telegramUrl = buildTelegramUrl(guide.telegramPrefill);
+---
+
+<BaseLayout
+  locale={locale}
+  pagePath={pagePath}
+  activeNav="services"
+  activeTrackLabel={`${guide.code} · ${guide.shortTitle}`}
+  alternates={alternates}
+  title={guide.seoTitle}
+  description={guide.metaDescription}
+  breadcrumbs={breadcrumbs}
+  faq={guide.faqs}
+  articleSchema={{
+    headline: guide.h1,
+    description: guide.metaDescription,
+    datePublished: guide.datePublished,
+    dateModified: guide.dateModified,
+    about: guide.relatedServices.map((s) => dict.services[s].title),
+  }}
+>
+  <section class="border-b border-limestone bg-plaster">
+    <div class="mx-auto max-w-[1440px] px-5 py-12 md:px-10 lg:px-14 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-8 flex flex-wrap items-center gap-2 font-mono text-xs text-petrol">
+        <a href={withBase(getPagePath(locale, 'home'))} class="hover:text-terracotta-ink">
+          {dict.common.breadcrumbHome}
+        </a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase(`${getPagePath(locale, 'home')}#guias`)} class="hover:text-terracotta-ink">
+          {bundle.hubHeading}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-ink tabular">{guide.code} · {guide.shortTitle}</span>
+      </nav>
+
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-8">
+          <h1 class="font-display text-4xl leading-[1.08] font-semibold tracking-[-0.02em] text-slate-ink sm:text-5xl">
+            {guide.h1}
+          </h1>
+
+          <p class="mt-4 max-w-[64ch] text-lg leading-relaxed text-ink-muted">
+            {guide.lead}
+          </p>
+
+          <div class="mt-6 border border-limestone border-t-[3px] border-t-petrol bg-folio p-6">
+            <p class="max-w-[68ch] text-base leading-relaxed text-slate-ink">
+              {guide.answerFirst}
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-limestone pt-3.5 font-mono text-[11px] tracking-[0.06em] text-petrol uppercase tabular">
+              <span>{bundle.legalBasisLabel}: {guide.legalBasis}</span>
+              <span>{bundle.updatedPrefix} {guide.dateModified}</span>
+              <span>{SITE_CONFIG.oab}</span>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-terracotta px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover"
+            >
+              <Icon name="telegram" class="h-4 w-4" />
+              <span>{dict.common.chatTelegram}</span>
+            </a>
+
+            <a
+              href="#triagem"
+              class="inline-flex items-center gap-2 bg-slate-ink px-6 py-3.5 text-sm font-medium text-plaster transition-colors hover:bg-petrol"
+            >
+              <span>{dict.home.routerFormCta}</span>
+              <Icon name="arrow-right" class="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <aside class="border border-slate-line bg-slate-ink p-6 text-plaster lg:col-span-4">
+          <h2 class="font-display text-xl font-semibold text-white">
+            {guide.pitfallsTitle}
+          </h2>
+          <ul class="mt-4 space-y-3.5 text-sm leading-relaxed text-plaster">
+            {
+              guide.pitfalls.map((item) => (
+                <li class="border-t border-slate-line pt-3 first:border-t-0 first:pt-0">
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-5 border-t border-slate-line pt-4 text-xs leading-relaxed text-slate-muted">
+            {guide.oabNote}
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-limestone bg-folio">
+    <div class="mx-auto max-w-[1440px] px-5 py-14 md:px-10 lg:px-14 lg:py-20">
+      <h2 class="font-display text-3xl font-semibold text-slate-ink">
+        {guide.comparisonTitle}
+      </h2>
+
+      <div class="mt-6 overflow-x-auto border border-limestone">
+        <table class="w-full min-w-[640px] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-slate-line bg-slate-ink text-plaster">
+              <th class="px-5 py-4 font-mono text-xs font-medium tracking-[0.07em] uppercase">
+                {guide.tableHeaders[0]}
+              </th>
+              <th class="px-5 py-4 font-mono text-xs font-medium tracking-[0.07em] uppercase">
+                {guide.tableHeaders[1]}
+              </th>
+              <th class="px-5 py-4 font-mono text-xs font-medium tracking-[0.07em] uppercase">
+                {guide.tableHeaders[2]}
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-limestone text-sm">
+            {
+              guide.comparisonRows.map((row, idx) => (
+                <tr class={idx % 2 === 1 ? 'bg-plaster/50' : 'bg-folio'}>
+                  <td class="px-5 py-4 font-semibold text-slate-ink">{row.col1}</td>
+                  <td class="px-5 py-4 leading-relaxed text-ink-muted">{row.col2}</td>
+                  <td class="px-5 py-4 leading-relaxed text-ink-muted">{row.col3}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-slate-line bg-slate-ink text-plaster">
+    <div class="mx-auto max-w-[1440px] px-5 py-16 md:px-10 lg:px-14 lg:py-20">
+      <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">
+        {guide.checklistTitle}
+      </h2>
+
+      <ol class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+        {
+          guide.checklistItems.map((item, idx) => (
+            <li class="border-t border-slate-line pt-5">
+              <span class="font-mono text-xs text-terracotta-soft tabular">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-2 font-display text-xl font-semibold text-white">{item.title}</h3>
+              <p class="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-slate-muted">{item.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="border-b border-limestone bg-plaster">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14 lg:py-20">
+      <div class="lg:col-span-4">
+        <h2 class="font-display text-3xl font-semibold text-slate-ink">{guide.faqTitle}</h2>
+        <p class="mt-4 text-sm leading-relaxed text-ink-muted">{guide.oabNote}</p>
+        <div class="mt-6 space-y-2 border-t border-limestone pt-5">
+          <p class="font-mono text-[11px] tracking-[0.07em] text-petrol uppercase">
+            {bundle.relatedServicesHeading}
+          </p>
+          {
+            guide.relatedServices.map((svcKey) => {
+              const svc = dict.services[svcKey];
+              return (
+                <a
+                  href={withBase(getServicePath(locale, svcKey))}
+                  class="flex items-center justify-between border border-limestone bg-folio px-4 py-3 text-sm font-semibold text-slate-ink transition-colors hover:border-terracotta hover:text-terracotta-ink"
+                >
+                  <span>
+                    <span class="mr-2 font-mono text-xs text-terracotta-ink tabular">{svc.code}</span>
+                    {svc.title}
+                  </span>
+                  <Icon name="arrow-right" class="h-4 w-4" />
+                </a>
+              );
+            })
+          }
+          <a
+            href={withBase(getPagePath(locale, 'glossary'))}
+            class="flex items-center justify-between border border-limestone bg-folio px-4 py-3 text-sm font-semibold text-slate-ink transition-colors hover:border-terracotta hover:text-terracotta-ink"
+          >
+            <span>{bundle.glossaryCardTitle}</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8">
+        <FaqAccordion items={guide.faqs} />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-limestone bg-folio">
+    <div class="mx-auto max-w-[1440px] px-5 py-14 md:px-10 lg:px-14">
+      <h2 class="font-display text-2xl font-semibold text-slate-ink">
+        {bundle.relatedGuidesHeading}
+      </h2>
+
+      <div class="mt-6 grid grid-cols-1 divide-y divide-limestone border-y border-limestone md:grid-cols-3 md:divide-x md:divide-y-0">
+        {
+          otherGuides.map((key) => {
+            const rel = bundle.guides[key];
+            return (
+              <a
+                href={withBase(getGuidePath(locale, key))}
+                class="group flex flex-col justify-between p-6 transition-colors hover:bg-plaster/60"
+              >
+                <div>
+                  <h3 class="font-display text-xl font-semibold text-slate-ink group-hover:text-terracotta-ink">
+                    <span class="mr-2 font-mono text-xs text-terracotta-ink tabular">{rel.code}</span>
+                    {rel.shortTitle}
+                  </h3>
+                  <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{rel.lead}</p>
+                </div>
+                <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-petrol group-hover:text-terracotta-ink">
+                  <span>{bundle.guideReadLabel}</span>
+                  <Icon name="arrow-right" class="h-3.5 w-3.5" />
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="triagem" class="bg-slate-ink text-plaster">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14 lg:py-20">
+      <div class="lg:col-span-5">
+        <h2 class="font-display text-3xl font-semibold text-white">{dict.home.triageHeading}</h2>
+        <p class="mt-4 text-base leading-relaxed text-slate-muted">{dict.home.triageLead}</p>
+        <p class="mt-5 border border-slate-line bg-slate-elevated p-4 text-xs leading-relaxed text-slate-muted">
+          {dict.home.triageEthicalNote}
+        </p>
+      </div>
+      <div class="lg:col-span-7">
+        <TriageForm locale={locale} defaultService={primaryServiceKey} theme="dark" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

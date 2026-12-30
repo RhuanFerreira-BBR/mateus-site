@@ -2,7 +2,7 @@ import { SITE_CONFIG } from '../config/site';
 
 export type Locale = 'pt' | 'en' | 'ru';
 
-export type PageKey = 'home' | 'about' | 'faq' | 'contact' | 'privacy';
+export type PageKey = 'home' | 'about' | 'faq' | 'contact' | 'privacy' | 'glossary';
 
 export type ServiceKey =
   | 'immigration'
@@ -11,6 +11,12 @@ export type ServiceKey =
   | 'entrepreneur'
   | 'family'
   | 'remote';
+
+export type GuideKey =
+  | 'digital-nomad'
+  | 'family-reunion'
+  | 'foreign-property'
+  | 'foreign-company';
 
 export const LOCALES: readonly Locale[] = ['pt', 'en', 'ru'] as const;
 
@@ -41,6 +47,13 @@ export const SERVICE_ORDER: readonly ServiceKey[] = [
   'remote',
 ] as const;
 
+export const GUIDE_ORDER: readonly GuideKey[] = [
+  'digital-nomad',
+  'family-reunion',
+  'foreign-property',
+  'foreign-company',
+] as const;
+
 export const PAGE_ROUTES: Record<Locale, Record<PageKey, string>> = {
   pt: {
     home: '/',
@@ -48,6 +61,7 @@ export const PAGE_ROUTES: Record<Locale, Record<PageKey, string>> = {
     faq: '/faq/',
     contact: '/contato/',
     privacy: '/privacidade/',
+    glossary: '/glossario/',
   },
   en: {
     home: '/en/',
@@ -55,6 +69,7 @@ export const PAGE_ROUTES: Record<Locale, Record<PageKey, string>> = {
     faq: '/en/faq/',
     contact: '/en/contact/',
     privacy: '/en/privacy/',
+    glossary: '/en/glossary/',
   },
   ru: {
     home: '/ru/',
@@ -62,6 +77,7 @@ export const PAGE_ROUTES: Record<Locale, Record<PageKey, string>> = {
     faq: '/ru/faq/',
     contact: '/ru/contact/',
     privacy: '/ru/privacy/',
+    glossary: '/ru/glossary/',
   },
 };
 
@@ -89,6 +105,27 @@ export const SERVICE_SLUGS: Record<Locale, Record<ServiceKey, string>> = {
     entrepreneur: 'entrepreneur-support',
     family: 'family-law',
     remote: 'remote-professionals',
+  },
+};
+
+export const GUIDE_SLUGS: Record<Locale, Record<GuideKey, string>> = {
+  pt: {
+    'digital-nomad': 'visto-nomade-digital-brasil',
+    'family-reunion': 'residencia-uniao-estavel-reuniao-familiar',
+    'foreign-property': 'estrangeiro-comprar-alugar-imovel-brasil',
+    'foreign-company': 'abrir-empresa-brasil-estrangeiro',
+  },
+  en: {
+    'digital-nomad': 'brazil-digital-nomad-visa',
+    'family-reunion': 'family-reunion-residency-brazil',
+    'foreign-property': 'buying-renting-property-brazil-foreigners',
+    'foreign-company': 'opening-company-brazil-foreigners',
+  },
+  ru: {
+    'digital-nomad': 'brazil-digital-nomad-visa',
+    'family-reunion': 'family-reunion-residency-brazil',
+    'foreign-property': 'buying-renting-property-brazil-foreigners',
+    'foreign-company': 'opening-company-brazil-foreigners',
   },
 };
 
@@ -133,6 +170,12 @@ export function getServicePath(locale: Locale, service: ServiceKey): string {
   return `/${locale}/services/${slug}/`;
 }
 
+export function getGuidePath(locale: Locale, guide: GuideKey): string {
+  const slug = GUIDE_SLUGS[locale][guide];
+  if (locale === 'pt') return `/guias/${slug}/`;
+  return `/${locale}/guides/${slug}/`;
+}
+
 export interface AlternateLinks {
   pt: string;
   en: string;
@@ -152,6 +195,14 @@ export function getServiceAlternates(service: ServiceKey): AlternateLinks {
     pt: getServicePath('pt', service),
     en: getServicePath('en', service),
     ru: getServicePath('ru', service),
+  };
+}
+
+export function getGuideAlternates(guide: GuideKey): AlternateLinks {
+  return {
+    pt: getGuidePath('pt', guide),
+    en: getGuidePath('en', guide),
+    ru: getGuidePath('ru', guide),
   };
 }
 

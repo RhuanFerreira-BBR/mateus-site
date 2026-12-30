@@ -1,10 +1,13 @@
 ---
 import { SITE_CONFIG } from '../config/site';
 import { getDictionary } from '../content';
+import { getGuidesBundle } from '../content/guides';
 import {
   buildTelegramUrl,
+  getGuidePath,
   getPagePath,
   getServicePath,
+  GUIDE_ORDER,
   LOCALE_LABEL,
   LOCALES,
   SERVICE_ORDER,
@@ -19,6 +22,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
+const guidesBundle = getGuidesBundle(locale);
 const telegramHref = buildTelegramUrl(dict.common.defaultTelegramPrefill);
 ---
 
@@ -83,6 +87,11 @@ const telegramHref = buildTelegramUrl(dict.common.defaultTelegramPrefill);
             </a>
           </li>
           <li>
+            <a href={withBase(getPagePath(locale, 'glossary'))} class="text-plaster hover:text-terracotta-soft">
+              {guidesBundle.glossaryNavLabel}
+            </a>
+          </li>
+          <li>
             <a href={withBase(getPagePath(locale, 'faq'))} class="text-plaster hover:text-terracotta-soft">
               {dict.nav.faq}
             </a>
@@ -116,6 +125,27 @@ const telegramHref = buildTelegramUrl(dict.common.defaultTelegramPrefill);
                   >
                     <span class="font-mono text-[11px] text-terracotta-soft tabular">{svc.code}</span>
                     <span>{svc.title}</span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+        <p class="mt-6 font-mono text-xs tracking-[0.09em] text-slate-muted uppercase">
+          {guidesBundle.relatedGuidesHeading}
+        </p>
+        <ul class="mt-3 space-y-2 text-xs">
+          {
+            GUIDE_ORDER.map((gKey) => {
+              const g = guidesBundle.guides[gKey];
+              return (
+                <li>
+                  <a
+                    href={withBase(getGuidePath(locale, gKey))}
+                    class="inline-flex items-baseline gap-2 text-slate-muted hover:text-terracotta-soft"
+                  >
+                    <span class="font-mono text-[11px] text-terracotta-soft tabular">{g.code}</span>
+                    <span>{g.shortTitle}</span>
                   </a>
                 </li>
               );

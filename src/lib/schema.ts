@@ -11,6 +11,12 @@ export interface FaqEntry {
   answer: string;
 }
 
+export interface DefinedTermSchemaEntry {
+  name: string;
+  description: string;
+  termCode?: string;
+}
+
 export interface SchemaOptions {
   locale: Locale;
   pagePath: string;
@@ -23,6 +29,18 @@ export interface SchemaOptions {
     name: string;
     description: string;
     serviceType: string;
+  };
+  article?: {
+    headline: string;
+    description: string;
+    datePublished: string;
+    dateModified: string;
+    about?: string[];
+  };
+  definedTerms?: {
+    name: string;
+    description: string;
+    terms: DefinedTermSchemaEntry[];
   };
 }
 
@@ -45,7 +63,7 @@ const PRACTICE_DESCRIPTION: Record<Locale, string> = {
 };
 
 export function buildSchemaGraph(opts: SchemaOptions): Record<string, unknown> {
-  const { locale, pagePath, title, description, site, breadcrumbs, faq, service } = opts;
+  const { locale, pagePath, title, description, site, breadcrumbs, faq, service, article, definedTerms } = opts;
   const rootUrl = absoluteUrl('/', site);
   const pageUrl = absoluteUrl(pagePath, site);
   const portraitUrl = absoluteUrl(SITE_CONFIG.portraitPath, site);
@@ -140,6 +158,41 @@ export function buildSchemaGraph(opts: SchemaOptions): Record<string, unknown> {
         name,
       })),
       availableLanguage: ['pt-BR', 'en', 'ru'],
+    });
+  }
+
+  if (article) {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${pageUrl}#article`,
+      headline: article.headline,
+      description: article.description,
+      inLanguage: langTag,
+      datePublished: article.datePublished,
+      dateModified: article.dateModified,
+      mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+      author: { '@id': `${rootUrl}#attorney` },
+      publisher: { '@id': `${rootUrl}#legal-service` },
+      image: portraitUrl,
+      ...(article.about && article.about.length > 0 ? { about: article.about } : {}),
+    });
+  }
+
+  if (definedTerms && definedTerms.terms.length > 0) {
+    graph.push({
+      '@type': 'DefinedTermSet',
+      '@id': `${pageUrl}#glossary`,
+      name: definedTerms.name,
+      description: definedTerms.description,
+      url: pageUrl,
+      inLanguage: langTag,
+      hasDefinedTerm: definedTerms.terms.map((term) => ({
+        '@type': 'DefinedTerm',
+        name: term.name,
+        description: term.description,
+        ...(term.termCode ? { termCode: term.termCode } : {}),
+        inDefinedTermSet: { '@id': `${pageUrl}#glossary` },
+      })),
     });
   }
 

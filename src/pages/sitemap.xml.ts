@@ -1,8 +1,10 @@
 import type { APIRoute } from 'astro';
 import {
   absoluteUrl,
+  getGuideAlternates,
   getPageAlternates,
   getServiceAlternates,
+  GUIDE_ORDER,
   HREFLANG,
   LOCALES,
   SERVICE_ORDER,
@@ -45,6 +47,7 @@ export const GET: APIRoute = ({ site }) => {
   const pageOrder: { key: PageKey; priority: string }[] = [
     { key: 'home', priority: '1.0' },
     { key: 'about', priority: '0.8' },
+    { key: 'glossary', priority: '0.8' },
     { key: 'faq', priority: '0.8' },
     { key: 'contact', priority: '0.8' },
     { key: 'privacy', priority: '0.3' },
@@ -61,6 +64,13 @@ export const GET: APIRoute = ({ site }) => {
     const alternates = getServiceAlternates(service);
     for (const locale of LOCALES) {
       entries.push(renderUrlEntry(alternates[locale], alternates, '0.9', site));
+    }
+  }
+
+  for (const guide of GUIDE_ORDER) {
+    const alternates = getGuideAlternates(guide);
+    for (const locale of LOCALES) {
+      entries.push(renderUrlEntry(alternates[locale], alternates, '0.85', site));
     }
   }
 

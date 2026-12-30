@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
 import { SITE_CONFIG } from '../config/site';
 import { DICTIONARIES } from '../content';
-import { absoluteUrl, getPagePath, getServicePath, SERVICE_ORDER } from '../lib/urls';
+import { GUIDES_BUNDLES } from '../content/guides';
+import { absoluteUrl, getGuidePath, getPagePath, getServicePath, GUIDE_ORDER, SERVICE_ORDER } from '../lib/urls';
 
 export const GET: APIRoute = ({ site }) => {
   const lines: string[] = [
@@ -21,31 +22,46 @@ export const GET: APIRoute = ({ site }) => {
     '## Portuguese (PT-BR)',
     `- [Início](${absoluteUrl(getPagePath('pt', 'home'), site)}): Visão geral e roteador de triagem inicial`,
     `- [Compromisso Profissional](${absoluteUrl(getPagePath('pt', 'about'), site)}): Credenciais OAB/RS 117.903 e ética`,
+    `- [Glossário Jurídico Brasileiro](${absoluteUrl(getPagePath('pt', 'glossary'), site)}): Definições de CPF, CRNM, Cartório, Matrícula, Escritura, Apostila de Haia e CNPJ`,
     `- [Perguntas Frequentes](${absoluteUrl(getPagePath('pt', 'faq'), site)}): Dúvidas sobre imigração, contratos, imóveis e atendimento online`,
     `- [Contato e Triagem](${absoluteUrl(getPagePath('pt', 'contact'), site)}): Telegram, Instagram e formulário estruturado`,
     ...SERVICE_ORDER.map(
       (k) =>
         `- [${DICTIONARIES.pt.services[k].title}](${absoluteUrl(getServicePath('pt', k), site)}): ${DICTIONARIES.pt.services[k].summary}`
     ),
+    ...GUIDE_ORDER.map(
+      (g) =>
+        `- [${GUIDES_BUNDLES.pt.guides[g].h1}](${absoluteUrl(getGuidePath('pt', g), site)}): ${GUIDES_BUNDLES.pt.guides[g].lead}`
+    ),
     '',
     '## English (EN)',
     `- [Home](${absoluteUrl(getPagePath('en', 'home'), site)}): Overview and interactive legal matter router`,
     `- [Professional Commitment](${absoluteUrl(getPagePath('en', 'about'), site)}): OAB/RS 117.903 credentials and ethics`,
+    `- [Brazilian Legal Glossary](${absoluteUrl(getPagePath('en', 'glossary'), site)}): Definitions of CPF, CRNM, Cartório, Matrícula, Escritura Pública, Hague Apostille, and CNPJ`,
     `- [FAQ](${absoluteUrl(getPagePath('en', 'faq'), site)}): Frequently asked questions on Brazil immigration, property, business, and remote counsel`,
     `- [Contact & Screening](${absoluteUrl(getPagePath('en', 'contact'), site)}): Direct Telegram, Instagram, and structured screening`,
     ...SERVICE_ORDER.map(
       (k) =>
         `- [${DICTIONARIES.en.services[k].title}](${absoluteUrl(getServicePath('en', k), site)}): ${DICTIONARIES.en.services[k].summary}`
     ),
+    ...GUIDE_ORDER.map(
+      (g) =>
+        `- [${GUIDES_BUNDLES.en.guides[g].h1}](${absoluteUrl(getGuidePath('en', g), site)}): ${GUIDES_BUNDLES.en.guides[g].lead}`
+    ),
     '',
     '## Russian (RU)',
     `- [Главная](${absoluteUrl(getPagePath('ru', 'home'), site)}): Обзор и маршрутизатор первичной оценки`,
     `- [Профессиональные принципы](${absoluteUrl(getPagePath('ru', 'about'), site)}): Регистрация OAB/RS 117.903 и этика`,
+    `- [Юридический словарь Бразилии](${absoluteUrl(getPagePath('ru', 'glossary'), site)}): Понятные объяснения CPF, CRNM, Cartório, Matrícula, Escritura, апостиля и CNPJ`,
     `- [Частые вопросы](${absoluteUrl(getPagePath('ru', 'faq'), site)}): Ответы об иммиграции, аренде, покупке недвижимости и бизнесе в Бразилии`,
     `- [Контакты](${absoluteUrl(getPagePath('ru', 'contact'), site)}): Telegram, Instagram и форма первичной оценки`,
     ...SERVICE_ORDER.map(
       (k) =>
         `- [${DICTIONARIES.ru.services[k].title}](${absoluteUrl(getServicePath('ru', k), site)}): ${DICTIONARIES.ru.services[k].summary}`
+    ),
+    ...GUIDE_ORDER.map(
+      (g) =>
+        `- [${GUIDES_BUNDLES.ru.guides[g].h1}](${absoluteUrl(getGuidePath('ru', g), site)}): ${GUIDES_BUNDLES.ru.guides[g].lead}`
     ),
     '',
   ];

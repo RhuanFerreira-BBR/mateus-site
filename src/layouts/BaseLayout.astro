@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { SITE_CONFIG } from '../config/site';
 import { getDictionary } from '../content';
-import { buildSchemaGraph, type BreadcrumbItem, type FaqEntry } from '../lib/schema';
+import { buildSchemaGraph, type BreadcrumbItem, type DefinedTermSchemaEntry, type FaqEntry } from '../lib/schema';
 import {
   absoluteUrl,
   HREFLANG,
@@ -31,6 +31,18 @@ interface Props {
     description: string;
     serviceType: string;
   };
+  articleSchema?: {
+    headline: string;
+    description: string;
+    datePublished: string;
+    dateModified: string;
+    about?: string[];
+  };
+  definedTermsSchema?: {
+    name: string;
+    description: string;
+    terms: DefinedTermSchemaEntry[];
+  };
   noindex?: boolean;
 }
 
@@ -45,6 +57,8 @@ const {
   breadcrumbs,
   faq,
   serviceSchema,
+  articleSchema,
+  definedTermsSchema,
   noindex = false,
 } = Astro.props;
 
@@ -60,6 +74,8 @@ const schemaGraph = buildSchemaGraph({
   breadcrumbs,
   faq,
   service: serviceSchema,
+  article: articleSchema,
+  definedTerms: definedTermsSchema,
 });
 ---
 

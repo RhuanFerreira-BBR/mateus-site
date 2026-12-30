@@ -1,0 +1,19 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import { GUIDE_ORDER, GUIDE_SLUGS, type GuideKey } from '../../../lib/urls';
+
+export function getStaticPaths() {
+  return GUIDE_ORDER.map((guideKey) => ({
+    params: { slug: GUIDE_SLUGS.ru[guideKey] },
+    props: { guideKey },
+  }));
+}
+
+interface Props {
+  guideKey: GuideKey;
+}
+
+const { guideKey } = Astro.props;
+---
+
+<GuidePage locale="ru" guideKey={guideKey} />
