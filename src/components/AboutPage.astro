@@ -67,15 +67,18 @@ const breadcrumbs = [
 
         <aside class="lg:col-span-5">
           <figure class="overflow-hidden border border-limestone bg-slate-ink text-plaster">
-            <img
-              src={withBase(SITE_CONFIG.portraitPath)}
-              alt={`${dict.attorneyDisplayName} — ${SITE_CONFIG.oab}`}
-              width="800"
-              height="1000"
-              loading="eager"
-              decoding="async"
-              class="aspect-[4/4.6] w-full object-cover object-top"
-            />
+            <picture>
+              <source srcset={withBase(SITE_CONFIG.portraitWebpPath)} type="image/webp" />
+              <img
+                src={withBase(SITE_CONFIG.portraitPath)}
+                alt={`${dict.attorneyDisplayName} — ${SITE_CONFIG.oab}`}
+                width="840"
+                height="1050"
+                loading="eager"
+                decoding="sync"
+                class="aspect-[4/4.6] w-full object-cover object-top"
+              />
+            </picture>
             <figcaption class="border-t border-slate-line px-5 py-4">
               <p class="font-display text-xl font-semibold text-white">{dict.attorneyDisplayName}</p>
               <p class="mt-1 font-mono text-xs text-terracotta-soft tabular">{SITE_CONFIG.oab}</p>

@@ -31,15 +31,18 @@ const telegramHref = buildTelegramUrl(dict.common.defaultTelegramPrefill);
     <div class="grid grid-cols-1 gap-10 border-b border-slate-line pb-12 md:grid-cols-2 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <div class="flex items-center gap-3.5">
-          <img
-            src={withBase(SITE_CONFIG.crestPath)}
-            alt=""
-            width="168"
-            height="205"
-            loading="lazy"
-            class="h-12 w-auto shrink-0 object-contain"
-            aria-hidden="true"
-          />
+          <picture class="shrink-0">
+            <source srcset={withBase(SITE_CONFIG.crestWebpPath)} type="image/webp" />
+            <img
+              src={withBase(SITE_CONFIG.crestPath)}
+              alt=""
+              width="168"
+              height="205"
+              loading="lazy"
+              class="h-12 w-auto shrink-0 object-contain"
+              aria-hidden="true"
+            />
+          </picture>
           <div>
             <p class="font-display text-2xl leading-tight font-semibold text-white">
               {dict.attorneyDisplayName}

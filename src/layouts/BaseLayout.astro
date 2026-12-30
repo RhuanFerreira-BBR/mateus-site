@@ -1,4 +1,12 @@
 ---
+import '@fontsource/brygada-1918/500.css';
+import '@fontsource/brygada-1918/600.css';
+import '@fontsource/brygada-1918/700.css';
+import '@fontsource/golos-text/400.css';
+import '@fontsource/golos-text/500.css';
+import '@fontsource/golos-text/600.css';
+import '@fontsource/golos-text/700.css';
+import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
 import { SITE_CONFIG } from '../config/site';
 import { getDictionary } from '../content';
@@ -64,7 +72,7 @@ const {
 
 const dict = getDictionary(locale);
 const canonical = absoluteUrl(pagePath, Astro.site);
-const ogImage = absoluteUrl(SITE_CONFIG.portraitPath, Astro.site);
+const ogImage = absoluteUrl(SITE_CONFIG.ogImages[locale], Astro.site);
 const schemaGraph = buildSchemaGraph({
   locale,
   pagePath,
@@ -115,6 +123,9 @@ const schemaGraph = buildSchemaGraph({
       ))
     }
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${dict.attorneyDisplayName} — ${SITE_CONFIG.oab}`} />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -122,14 +133,16 @@ const schemaGraph = buildSchemaGraph({
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;0,700;1,500&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
-      rel="stylesheet"
-    />
-
     <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+    {
+      SITE_CONFIG.cfAnalyticsToken && (
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: SITE_CONFIG.cfAnalyticsToken })}
+        />
+      )
+    }
   </head>
   <body class="flex min-h-screen flex-col">
     <a

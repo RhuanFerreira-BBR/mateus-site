@@ -183,16 +183,19 @@ const routerPayload = SERVICE_ORDER.map((key) => {
         </div>
 
         <figure class="my-5 overflow-hidden border border-slate-line bg-slate-elevated">
-          <img
-            src={withBase(SITE_CONFIG.portraitPath)}
-            alt={`${dict.attorneyDisplayName} — ${SITE_CONFIG.oab}`}
-            width="800"
-            height="1000"
-            loading="eager"
-            decoding="sync"
-            fetchpriority="high"
-            class="aspect-[4/4.4] w-full object-cover object-top"
-          />
+          <picture>
+            <source srcset={withBase(SITE_CONFIG.portraitWebpPath)} type="image/webp" />
+            <img
+              src={withBase(SITE_CONFIG.portraitPath)}
+              alt={`${dict.attorneyDisplayName} — ${SITE_CONFIG.oab}`}
+              width="840"
+              height="1050"
+              loading="eager"
+              decoding="sync"
+              fetchpriority="high"
+              class="aspect-[4/4.4] w-full object-cover object-top"
+            />
+          </picture>
           <figcaption class="border-t border-slate-line bg-slate-ink px-4 py-3">
             <p class="font-mono text-[11px] tracking-[0.06em] text-terracotta-soft tabular">
               {dict.home.portraitCaptionRole}
