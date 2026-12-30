@@ -1,0 +1,101 @@
+@namespace s 'http://www.sitemaps.org/schemas/sitemap/0.9';
+@namespace xhtml 'http://www.w3.org/1999/xhtml';
+
+:root {
+  background-color: #f2f0eb;
+  color: #141a21;
+}
+
+s|urlset {
+  display: block;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  background-color: #f2f0eb;
+  color: #141a21;
+  font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+s|urlset::before {
+  content: 'MATEUS SZCZEPANSKI · OAB/RS 117.903 — XML SITEMAP · PT-BR · EN · RU';
+  display: block;
+  background-color: #141a21;
+  color: #f2f0eb;
+  border-bottom: 2px solid #b8432e;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+}
+
+s|url {
+  display: block;
+  background-color: #ffffff;
+  border: 1px solid #d4cfc5;
+  border-top: 3px solid #264653;
+  border-radius: 0;
+  padding: 18px 22px;
+  margin-bottom: 12px;
+}
+
+s|loc {
+  display: block;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: #141a21;
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+
+xhtml|link {
+  display: block;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #3d4954;
+  margin: 3px 0;
+  padding-left: 10px;
+  border-left: 1px solid #d4cfc5;
+  word-break: break-all;
+}
+
+xhtml|link::before {
+  content: attr(hreflang) ' → ' attr(href);
+}
+
+s|lastmod,
+s|changefreq,
+s|priority {
+  display: inline-block;
+  margin-top: 12px;
+  margin-right: 18px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #264653;
+  font-variant-numeric: tabular-nums;
+}
+
+s|lastmod::before {
+  content: 'LASTMOD ';
+  color: #9c3523;
+  font-weight: 600;
+}
+
+s|changefreq::before {
+  content: 'FREQ ';
+  color: #9c3523;
+  font-weight: 600;
+}
+
+s|priority::before {
+  content: 'PRIORITY ';
+  color: #9c3523;
+  font-weight: 600;
+}
