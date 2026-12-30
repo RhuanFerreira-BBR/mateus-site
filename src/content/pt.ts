@@ -20,9 +20,9 @@ export const pt: SiteDictionary = {
     activeTrackPrefix: 'Frente ativa',
   },
   home: {
-    seoTitle: 'Mateus Szczepanski | Consultoria Jurídica no Sul do Brasil (PT · EN · RU)',
+    seoTitle: 'Mateus Szczepanski | Consultoria Jurídica Sul do Brasil',
     metaDescription:
-      'Advocacia judicial e extrajudicial no Sul do Brasil (OAB/RS 117.903) para estrangeiros, profissionais remotos e empreendedores: imigração, contratos, imóveis, empresas e família.',
+      'Advocacia judicial e extrajudicial no Sul do Brasil (OAB/RS 117.903) para estrangeiros, remotos e empreendedores: imigração, contratos e imóveis.',
     heroH1: 'Consultoria Jurídica no Sul do Brasil com clareza de etapa a etapa.',
     heroLead:
       'Atuação judicial e extrajudicial conduzida diretamente pelo advogado titular para estrangeiros, profissionais remotos e empreendedores no Brasil e no exterior.',
@@ -138,9 +138,9 @@ export const pt: SiteDictionary = {
       code: '01',
       shortTitle: 'Imigração',
       title: 'Consultoria Imigratória',
-      seoTitle: 'Consultoria Imigratória no Brasil | Vistos e Residência — Mateus Szczepanski',
+      seoTitle: 'Consultoria Imigratória no Brasil | Mateus Szczepanski',
       metaDescription:
-        'Análise técnica e orientação documental para estrangeiros que buscam visto, autorização de residência ou regularização migratória no Brasil (OAB/RS 117.903).',
+        'Análise técnica e orientação documental para visto, residência e regularização migratória de estrangeiros no Brasil (OAB/RS 117.903).',
       serviceType: 'Consultoria Jurídica Imigratória no Brasil',
       scopeTag: 'Extrajudicial · Documental · Judicial',
       summary:
@@ -237,9 +237,9 @@ export const pt: SiteDictionary = {
       code: '02',
       shortTitle: 'Contratos',
       title: 'Contratos e Negócios',
-      seoTitle: 'Contratos e Negócios no Brasil | Elaboração e Revisão — Mateus Szczepanski',
+      seoTitle: 'Contratos e Negócios no Brasil | Mateus Szczepanski',
       metaDescription:
-        'Elaboração e revisão de contratos personalizados para empresas, sócios, prestadores de serviço e estrangeiros no Brasil (OAB/RS 117.903).',
+        'Elaboração e revisão de contratos comerciais, B2B e bilíngues para empresas, sócios e estrangeiros no Brasil (OAB/RS 117.903).',
       serviceType: 'Assessoria Jurídica em Contratos e Negócios',
       scopeTag: 'Preventivo · Extrajudicial · Contencioso',
       summary:
@@ -336,9 +336,9 @@ export const pt: SiteDictionary = {
       code: '03',
       shortTitle: 'Imobiliário',
       title: 'Direito Imobiliário',
-      seoTitle: 'Direito Imobiliário no Sul do Brasil | Locação e Compra — Mateus Szczepanski',
+      seoTitle: 'Direito Imobiliário no Sul do Brasil | Mateus Szczepanski',
       metaDescription:
-        'Assessoria jurídica em locação de imóveis, compra e venda e análise documental (due diligence) para estrangeiros, proprietários e inquilinos no Sul do Brasil.',
+        'Assessoria jurídica em locação, compra e venda e due diligence de imóveis para estrangeiros, proprietários e inquilinos no Sul do Brasil.',
       serviceType: 'Assessoria Jurídica em Direito Imobiliário',
       scopeTag: 'Extrajudicial · Due Diligence · Judicial',
       summary:
@@ -435,9 +435,9 @@ export const pt: SiteDictionary = {
       code: '04',
       shortTitle: 'Empreendedores',
       title: 'Apoio ao Empreendedor',
-      seoTitle: 'Apoio Jurídico ao Empreendedor e Empresas no Brasil — Mateus Szczepanski',
+      seoTitle: 'Apoio ao Empreendedor no Brasil | Mateus Szczepanski',
       metaDescription:
-        'Suporte jurídico para abertura e estruturação de empresas no Brasil, contratos societários, sócios estrangeiros e proteção patrimonial (OAB/RS 117.903).',
+        'Suporte jurídico para abertura e estruturação de empresas no Brasil, sócios estrangeiros, contrato social e governança (OAB/RS 117.903).',
       serviceType: 'Consultoria Jurídica Empresarial e Societária',
       scopeTag: 'Societário · Preventivo · Compliance',
       summary:
@@ -534,9 +534,9 @@ export const pt: SiteDictionary = {
       code: '05',
       shortTitle: 'Família',
       title: 'Direito de Família',
-      seoTitle: 'Direito de Família e Sucessões no Sul do Brasil — Mateus Szczepanski',
+      seoTitle: 'Direito de Família e Sucessões | Mateus Szczepanski',
       metaDescription:
-        'Orientação jurídica em Direito de Família, acordos extrajudiciais, união estável, casais internacionais e planejamento sucessório no Sul do Brasil.',
+        'Orientação jurídica em Direito de Família, união estável, casais binacionais, acordos extrajudiciais e planejamento sucessório no Sul do Brasil.',
       serviceType: 'Assessoria em Direito de Família e Sucessões',
       scopeTag: 'Extrajudicial · Preventivo · Judicial',
       summary:
@@ -633,9 +633,9 @@ export const pt: SiteDictionary = {
       code: '06',
       shortTitle: 'Remotos',
       title: 'Profissionais Remotos',
-      seoTitle: 'Assessoria Jurídica para Profissionais Remotos e Nômades Digitais no Brasil',
+      seoTitle: 'Direito para Profissionais Remotos | Mateus Szczepanski',
       metaDescription:
-        'Soluções jurídicas para nômades digitais, freelancers e profissionais remotos no Brasil: visto, contratos internacionais, residência e proteção jurídica.',
+        'Soluções jurídicas para nômades digitais e profissionais remotos no Brasil: visto, contratos internacionais, locação e estruturação.',
       serviceType: 'Consultoria Jurídica para Profissionais Remotos e Nômades Digitais',
       scopeTag: 'Cross-border · Imigração · Contratos',
       summary:
@@ -729,9 +729,9 @@ export const pt: SiteDictionary = {
     },
   },
   about: {
-    seoTitle: 'Compromisso Profissional e Credenciais | Mateus Szczepanski (OAB/RS 117.903)',
+    seoTitle: 'Compromisso e OAB/RS 117.903 | Mateus Szczepanski',
     metaDescription:
-      'Conheça o compromisso ético, credenciais OAB/RS 117.903 e método de atuação jurídica individual de Mateus Szczepanski Santana Merlo no Sul do Brasil.',
+      'Conheça o compromisso ético, credenciais OAB/RS 117.903 e atuação individual de Mateus Szczepanski Santana Merlo no Sul do Brasil.',
     h1: 'Compromisso Profissional',
     lead: 'Atuação jurídica individual, ética e focada em soluções práticas para clientes no Brasil e no exterior.',
     answerFirst:
@@ -760,9 +760,9 @@ export const pt: SiteDictionary = {
       'Inicie uma triagem inicial informativa pelo Telegram, Instagram ou formulário estruturado.',
   },
   faqPage: {
-    seoTitle: 'Perguntas Frequentes | Consultoria Jurídica no Brasil — Mateus Szczepanski',
+    seoTitle: 'Perguntas Frequentes Jurídicas | Mateus Szczepanski',
     metaDescription:
-      'Respostas claras sobre consultoria jurídica para estrangeiros no Brasil, vistos, aluguel, abertura de empresas, atendimento em EN/RU e regras da OAB.',
+      'Respostas diretas sobre consultoria jurídica para estrangeiros no Brasil, vistos, aluguel, empresas, atendimento em EN/RU e ética OAB.',
     h1: 'Perguntas Frequentes',
     lead: 'Dúvidas práticas respondidas de forma direta para estrangeiros, profissionais remotos, famílias e empreendedores no Brasil.',
     answerFirst:
@@ -839,9 +839,9 @@ export const pt: SiteDictionary = {
     ],
   },
   contactPage: {
-    seoTitle: 'Contato e Triagem Inicial | Mateus Szczepanski — OAB/RS 117.903',
+    seoTitle: 'Contato e Triagem Inicial | Mateus Szczepanski',
     metaDescription:
-      'Inicie uma triagem jurídica informativa com Mateus Szczepanski S. Merlo (OAB/RS 117.903) via Telegram, Instagram ou formulário estruturado. Atendimento em PT-BR, EN e RU.',
+      'Solicite triagem jurídica informativa com Mateus Szczepanski (OAB/RS 117.903) via Telegram, Instagram ou formulário. PT-BR, EN e RU.',
     h1: 'Contato e Triagem Inicial',
     lead: 'Escolha o canal mais conveniente para descrever brevemente sua situação jurídica no Brasil.',
     directChannelsHeading: 'Canais Diretos',
@@ -860,7 +860,7 @@ export const pt: SiteDictionary = {
       'O envio de mensagem ou formulário tem caráter exclusivamente informativo para triagem preliminar. Não gera vínculo advocatício automático antes da análise documental e formalização expressa, nem implica promessa de resultado (Provimento 205/2021 OAB).',
   },
   privacyPage: {
-    seoTitle: 'Política de Privacidade, LGPD e Aviso Legal | Mateus Szczepanski',
+    seoTitle: 'Privacidade, LGPD e Aviso Legal | Mateus Szczepanski',
     metaDescription:
       'Política de Privacidade (LGPD), sigilo profissional da advocacia e aviso ético OAB/RS 117.903 de Mateus Szczepanski Santana Merlo.',
     h1: 'Privacidade, LGPD e Aviso Legal',

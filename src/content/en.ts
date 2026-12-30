@@ -20,9 +20,9 @@ export const en: SiteDictionary = {
     activeTrackPrefix: 'Active practice',
   },
   home: {
-    seoTitle: 'Mateus Szczepanski | Legal Advisory in Southern Brazil (EN · PT · RU)',
+    seoTitle: 'Mateus Szczepanski | Legal Advisory in Southern Brazil',
     metaDescription:
-      'Judicial and extrajudicial legal support in Southern Brazil (OAB/RS 117.903) for foreigners, digital nomads, and entrepreneurs: immigration, contracts, real estate, business, and family law.',
+      'Judicial and extrajudicial legal counsel in Southern Brazil (OAB/RS 117.903) for foreigners, remote workers, and founders: visas, contracts, property.',
     heroH1: 'Legal Advisory in Southern Brazil with step-by-step clarity.',
     heroLead:
       'Judicial and extrajudicial counsel led directly by the practicing attorney for foreign nationals, remote professionals, and entrepreneurs across Brazil and abroad.',
@@ -138,9 +138,9 @@ export const en: SiteDictionary = {
       code: '01',
       shortTitle: 'Immigration',
       title: 'Immigration Advisory',
-      seoTitle: 'Brazil Immigration Legal Advisory | Visas & Residency — Mateus Szczepanski',
+      seoTitle: 'Brazil Immigration Advisory | Mateus Szczepanski',
       metaDescription:
-        'Technical legal analysis and document guidance for foreigners seeking a Brazilian visa, residence permit, or stay regularization (OAB/RS 117.903).',
+        'Legal framing and document review for foreigners applying for a Brazilian visa, residence permit, or stay regularization (OAB/RS 117.903).',
       serviceType: 'Brazilian Immigration Legal Advisory',
       scopeTag: 'Extrajudicial · Document Review · Judicial',
       summary:
@@ -237,9 +237,9 @@ export const en: SiteDictionary = {
       code: '02',
       shortTitle: 'Contracts',
       title: 'Contracts and Business',
-      seoTitle: 'Contracts & Business Law in Brazil | Drafting & Review — Mateus Szczepanski',
+      seoTitle: 'Contracts & Business Law Brazil | Mateus Szczepanski',
       metaDescription:
-        'Tailored drafting and legal review of commercial, B2B, partnership, and bilingual contracts under Brazilian law (OAB/RS 117.903).',
+        'Bespoke drafting and legal review of commercial, B2B, partnership, and bilingual contracts under Brazilian law (OAB/RS 117.903).',
       serviceType: 'Commercial Contracts and Business Legal Advisory',
       scopeTag: 'Preventive · Extrajudicial · Litigation',
       summary:
@@ -336,9 +336,9 @@ export const en: SiteDictionary = {
       code: '03',
       shortTitle: 'Real Estate',
       title: 'Real Estate Law',
-      seoTitle: 'Real Estate Law in Southern Brazil | Leases & Buying — Mateus Szczepanski',
+      seoTitle: 'Real Estate Law Southern Brazil | Mateus Szczepanski',
       metaDescription:
-        'Specialized legal counsel on property leases, purchase agreements, and real estate due diligence for foreigners, landlords, and tenants in Southern Brazil.',
+        'Legal counsel on property leases, purchase agreements, and title due diligence for foreign buyers, landlords, and tenants in Southern Brazil.',
       serviceType: 'Real Estate Legal Advisory in Brazil',
       scopeTag: 'Extrajudicial · Due Diligence · Judicial',
       summary:
@@ -435,9 +435,9 @@ export const en: SiteDictionary = {
       code: '04',
       shortTitle: 'Entrepreneurs',
       title: 'Entrepreneur Support',
-      seoTitle: 'Business Formation & Entrepreneur Legal Support in Brazil — Mateus Szczepanski',
+      seoTitle: 'Entrepreneur Legal Support Brazil | Mateus Szczepanski',
       metaDescription:
-        'Legal support for opening and structuring companies in Brazil, foreign shareholders, articles of association, and lawful asset protection (OAB/RS 117.903).',
+        'Legal counsel for forming and structuring companies in Brazil, foreign shareholders, articles of association, and compliance (OAB/RS 117.903).',
       serviceType: 'Corporate and Entrepreneur Legal Advisory in Brazil',
       scopeTag: 'Corporate · Preventive · Compliance',
       summary:
@@ -534,9 +534,9 @@ export const en: SiteDictionary = {
       code: '05',
       shortTitle: 'Family Law',
       title: 'Family Law',
-      seoTitle: 'Family Law & Succession Planning in Southern Brazil — Mateus Szczepanski',
+      seoTitle: 'Family Law & Succession Brazil | Mateus Szczepanski',
       metaDescription:
-        'Discreet legal guidance in Family Law, out-of-court settlements, stable unions for binational couples, and succession planning in Southern Brazil.',
+        'Confidential counsel in Family Law, out-of-court settlements, stable unions for binational couples, and succession planning in Southern Brazil.',
       serviceType: 'Family Law and Succession Planning Advisory',
       scopeTag: 'Extrajudicial · Preventive · Judicial',
       summary:
@@ -633,9 +633,9 @@ export const en: SiteDictionary = {
       code: '06',
       shortTitle: 'Remote Work',
       title: 'Remote Professionals',
-      seoTitle: 'Legal Advisory for Digital Nomads & Remote Professionals in Brazil',
+      seoTitle: 'Remote Professionals Law Brazil | Mateus Szczepanski',
       metaDescription:
-        'Legal solutions for digital nomads and remote professionals in Brazil: digital nomad visa, international contractor agreements, leases, and compliance.',
+        'Legal solutions for digital nomads and remote workers in Brazil: nomad visa, international contractor agreements, leases, and compliance.',
       serviceType: 'Legal Advisory for Remote Professionals and Digital Nomads',
       scopeTag: 'Cross-Border · Immigration · Contracts',
       summary:
@@ -729,9 +729,9 @@ export const en: SiteDictionary = {
     },
   },
   about: {
-    seoTitle: 'Professional Commitment & OAB Credentials | Mateus Szczepanski (OAB/RS 117.903)',
+    seoTitle: 'Commitment & OAB/RS 117.903 | Mateus Szczepanski',
     metaDescription:
-      'Learn about the ethical commitment, OAB/RS 117.903 credentials, and independent judicial and extrajudicial practice of Mateus Szczepanski Santana Merlo in Southern Brazil.',
+      'Ethical commitment, OAB/RS 117.903 credentials, and independent judicial and extrajudicial practice of Mateus Szczepanski in Southern Brazil.',
     h1: 'Professional Commitment',
     lead: 'Independent, ethical legal practice focused on practical clarity for clients in Brazil and abroad.',
     answerFirst:
@@ -760,9 +760,9 @@ export const en: SiteDictionary = {
       'Start an informational initial screening via Telegram, Instagram, or the structured intake form.',
   },
   faqPage: {
-    seoTitle: 'FAQ | Brazil Legal Advisory for Foreigners & Businesses — Mateus Szczepanski',
+    seoTitle: 'Brazil Legal Advisory FAQ | Mateus Szczepanski',
     metaDescription:
-      'Clear answers about legal advisory in Brazil for foreigners, digital nomad visas, property leases, company formation, EN/RU consultations, and OAB ethics.',
+      'Direct answers on legal advisory in Brazil for foreigners, digital nomad visas, property leases, company setup, EN/RU counsel, and OAB ethics.',
     h1: 'Frequently Asked Questions',
     lead: 'Straightforward answers on legal procedures in Brazil for foreigners, remote workers, families, and entrepreneurs.',
     answerFirst:
@@ -839,9 +839,9 @@ export const en: SiteDictionary = {
     ],
   },
   contactPage: {
-    seoTitle: 'Contact & Initial Screening | Mateus Szczepanski — OAB/RS 117.903',
+    seoTitle: 'Contact & Legal Screening | Mateus Szczepanski',
     metaDescription:
-      'Start an informational legal screening with Mateus Szczepanski S. Merlo (OAB/RS 117.903) via Telegram, Instagram, or structured intake form. EN, PT-BR, and RU.',
+      'Start an informational legal screening with Mateus Szczepanski (OAB/RS 117.903) via Telegram, Instagram, or intake form in EN, PT-BR, or RU.',
     h1: 'Contact & Initial Screening',
     lead: 'Choose the most convenient channel to briefly outline your legal matter in Brazil.',
     directChannelsHeading: 'Direct Channels',
@@ -860,7 +860,7 @@ export const en: SiteDictionary = {
       'Sending a message or submitting the screening form is strictly informational. It does not establish an automatic attorney-client relationship prior to document review and formal engagement, nor does it guarantee any legal outcome (OAB Provision 205/2021).',
   },
   privacyPage: {
-    seoTitle: 'Privacy Policy, LGPD & Legal Notice | Mateus Szczepanski',
+    seoTitle: 'Privacy, LGPD & Legal Notice | Mateus Szczepanski',
     metaDescription:
       'Privacy Policy (Brazilian LGPD), attorney-client confidentiality, and OAB/RS 117.903 legal notice for Mateus Szczepanski Santana Merlo.',
     h1: 'Privacy, LGPD & Legal Notice',
