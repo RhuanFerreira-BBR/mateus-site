@@ -1,6 +1,12 @@
 # Mateus Szczepanski — Hostinger / Apache Canonical Redirect, Security & Cache Headers
 # Preserves any host-managed Content-Security-Policy without overwriting it.
 
+AddDefaultCharset UTF-8
+
+<IfModule mod_mime.c>
+  AddCharset utf-8 .txt .xml .html .css .js .json .svg
+</IfModule>
+
 # Force HTTPS + canonical apex host redirect (http/www -> https://mateusszczepanski.com.br)
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -17,6 +23,10 @@
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always unset X-Powered-By
   Header always unset Server
+
+  <FilesMatch "\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </FilesMatch>
 
   <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"

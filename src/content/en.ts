@@ -953,10 +953,55 @@ export const en: SiteDictionary = {
       { value: 'email', label: 'Email' },
       { value: 'instagram', label: 'Instagram' },
     ],
+    contactPlaceholders: {
+      telegram: '@your_telegram or phone',
+      email: 'you@example.com',
+      instagram: '@your_instagram',
+    },
+    channelHints: {
+      telegram:
+        'Formats your structured summary and opens official Telegram with the message ready to review before sending.',
+      emailDirect:
+        'Prepares the subject line and structured summary to send directly from your email application.',
+      emailViaFallback:
+        'Your reply email is included in the structured summary; you can then copy the text or forward it via official Telegram.',
+      instagram:
+        'Formats your structured summary to copy in one click and paste into official Instagram Direct (@mateus.szczepanski).',
+    },
+    channelSubmitLabels: {
+      telegram: 'Prepare & send via Telegram',
+      emailDirect: 'Prepare screening email',
+      emailViaFallback: 'Prepare summary (reply by email)',
+      instagram: 'Prepare summary for Instagram',
+    },
+    channelResult: {
+      telegram: {
+        title: 'Structured screening ready for Telegram',
+        body: 'Use the button below to open Telegram with your structured summary pre-filled for Mateus Szczepanski, or copy the formatted text.',
+        primaryCta: 'Open Telegram with prepared summary',
+      },
+      emailDirect: {
+        title: 'Structured screening ready to email',
+        body: 'Use the button below to open your email app with the subject and summary pre-filled, or copy the formatted text.',
+        primaryCta: 'Open email with prepared summary',
+        subjectPrefix: 'Initial screening',
+      },
+      emailViaFallback: {
+        title: 'Summary ready — email reply requested',
+        body: 'Your reply email is already included in the structured summary. Forward it immediately via official Telegram or copy the formatted text below.',
+        primaryCta: 'Send summary via Telegram',
+      },
+      instagram: {
+        title: 'Structured summary ready for Instagram',
+        body: 'Because Instagram Direct does not accept pre-filled links, copy the summary in one click below and paste it into a message to @mateus.szczepanski.',
+        primaryCta: 'Open Instagram (@mateus.szczepanski)',
+        secondaryTelegramCta: 'Or send via Telegram',
+      },
+    },
     nameLabel: 'Your name',
     namePlaceholder: 'Full name',
     contactLabel: 'Your email or @handle',
-    contactPlaceholder: 'you@example.com or @your_telegram',
+    contactPlaceholder: '@your_telegram or phone',
     summaryLabel: 'Brief matter summary',
     summaryPlaceholder:
       'Summarize your situation concisely (e.g., visa type, contract to review, city, or expected timeline). Please do not include sensitive ID numbers at this stage.',

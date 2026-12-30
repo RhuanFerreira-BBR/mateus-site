@@ -147,7 +147,7 @@ const schemaGraph = buildSchemaGraph({
   <body class="flex min-h-screen flex-col">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-terracotta focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:border-2 focus:border-terracotta focus:bg-plaster focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-slate-ink focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-white"
     >
       {dict.skipToContent}
     </a>
@@ -159,7 +159,7 @@ const schemaGraph = buildSchemaGraph({
       alternates={alternates}
     />
 
-    <main id="main-content" class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
 

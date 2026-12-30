@@ -176,7 +176,48 @@ export interface SiteDictionary {
     profileLabel: string;
     profiles: { value: string; label: string }[];
     channelLabel: string;
-    channels: { value: string; label: string }[];
+    channels: { value: 'telegram' | 'email' | 'instagram'; label: string }[];
+    contactPlaceholders: {
+      telegram: string;
+      email: string;
+      instagram: string;
+    };
+    channelHints: {
+      telegram: string;
+      emailDirect: string;
+      emailViaFallback: string;
+      instagram: string;
+    };
+    channelSubmitLabels: {
+      telegram: string;
+      emailDirect: string;
+      emailViaFallback: string;
+      instagram: string;
+    };
+    channelResult: {
+      telegram: {
+        title: string;
+        body: string;
+        primaryCta: string;
+      };
+      emailDirect: {
+        title: string;
+        body: string;
+        primaryCta: string;
+        subjectPrefix: string;
+      };
+      emailViaFallback: {
+        title: string;
+        body: string;
+        primaryCta: string;
+      };
+      instagram: {
+        title: string;
+        body: string;
+        primaryCta: string;
+        secondaryTelegramCta: string;
+      };
+    };
     nameLabel: string;
     namePlaceholder: string;
     contactLabel: string;

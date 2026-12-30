@@ -19,10 +19,17 @@ const labelClass = isDark
   : 'block font-mono text-[11px] tracking-[0.08em] uppercase text-petrol mb-2';
 
 const inputClass = isDark
-  ? 'w-full border border-slate-line bg-slate-elevated px-3.5 py-3 text-sm text-white placeholder:text-slate-muted/75 focus:border-terracotta focus:outline-none [color-scheme:dark]'
-  : 'w-full border border-limestone bg-folio px-3.5 py-3 text-sm text-slate-ink placeholder:text-ink-muted/75 focus:border-terracotta focus:outline-none';
+  ? 'w-full border border-slate-line bg-slate-elevated px-3.5 py-3 text-sm text-white placeholder:text-slate-muted/75 focus:border-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta [color-scheme:dark]'
+  : 'w-full border border-limestone bg-folio px-3.5 py-3 text-sm text-slate-ink placeholder:text-ink-muted/75 focus:border-terracotta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta';
 
 const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-ink';
+
+const channelConfig = {
+  placeholders: dict.form.contactPlaceholders,
+  hints: dict.form.channelHints,
+  submitLabels: dict.form.channelSubmitLabels,
+  results: dict.form.channelResult,
+};
 ---
 
 <div
@@ -33,9 +40,14 @@ const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-
       : 'border-limestone bg-folio text-slate-ink elevated-folio',
   ]}
   data-triage-root
+  data-theme={theme}
   data-endpoint={SITE_CONFIG.formEndpoint}
   data-telegram-base={SITE_CONFIG.telegramUrl}
+  data-instagram-url={SITE_CONFIG.instagramUrl}
+  data-contact-email={SITE_CONFIG.contactEmail}
   data-locale={locale}
+  data-submit-label={dict.form.submitLabel}
+  data-channel-config={JSON.stringify(channelConfig)}
   data-validation-msg={dict.form.validationMissing}
   data-copied-label={dict.form.copiedLabel}
   data-copy-label={dict.form.copySummaryLabel}
@@ -98,21 +110,43 @@ const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-
           type="text"
           autocomplete="email"
           required
-          placeholder={dict.form.contactPlaceholder}
+          placeholder={dict.form.contactPlaceholders.telegram}
           class={inputClass}
+          data-triage-contact-input
         />
       </div>
     </div>
 
     <div>
       <label for="triage-channel" class={labelClass}>{dict.form.channelLabel}</label>
-      <select id="triage-channel" name="channel" class={inputClass}>
+      <select
+        id="triage-channel"
+        name="channel"
+        class={inputClass}
+        aria-describedby={!SITE_CONFIG.formEndpoint ? 'triage-channel-hint' : undefined}
+        data-triage-channel-select
+      >
         {
           dict.form.channels.map((opt) => (
             <option value={opt.value} class={optionClass}>{opt.label}</option>
           ))
         }
       </select>
+      {
+        !SITE_CONFIG.formEndpoint && (
+          <p
+            id="triage-channel-hint"
+            aria-live="polite"
+            data-channel-hint
+            class:list={[
+              'mt-2 text-xs leading-relaxed',
+              isDark ? 'text-slate-muted' : 'text-ink-muted',
+            ]}
+          >
+            {dict.form.channelHints.telegram}
+          </p>
+        )
+      }
     </div>
 
     <div>
@@ -162,7 +196,7 @@ const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-
         class="inline-flex items-center justify-center gap-2.5 bg-terracotta px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         <span data-submit-text>
-          {SITE_CONFIG.formEndpoint ? dict.form.submitLabel : dict.form.telegramFallbackLabel}
+          {SITE_CONFIG.formEndpoint ? dict.form.submitLabel : dict.form.channelSubmitLabels.telegram}
         </span>
         <Icon name="arrow-right" class="h-4 w-4" />
       </button>
@@ -195,12 +229,12 @@ const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-
         : 'border-petrol bg-plaster text-slate-ink',
     ]}
   >
-    <p class="font-display text-lg font-semibold" data-result-title>{dict.form.fallbackReadyTitle}</p>
+    <p class="font-display text-lg font-semibold" data-result-title>{dict.form.channelResult.telegram.title}</p>
     <p
       class:list={['mt-1.5 text-sm leading-relaxed', isDark ? 'text-slate-muted' : 'text-ink-muted']}
       data-result-body
     >
-      {dict.form.fallbackReadyBody}
+      {dict.form.channelResult.telegram.body}
     </p>
     <div class="mt-4 flex flex-wrap items-center gap-3">
       <a
@@ -211,8 +245,19 @@ const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-
         class="inline-flex items-center gap-2 bg-terracotta px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover"
       >
         <Icon name="telegram" class="h-4 w-4" />
-        <span>{dict.form.openTelegramPrepared}</span>
+        <span data-result-telegram-text>{dict.form.channelResult.telegram.primaryCta}</span>
       </a>
+
+      <a
+        hidden
+        href={SITE_CONFIG.contactEmail ? `mailto:${SITE_CONFIG.contactEmail}` : '#'}
+        data-result-email
+        class="inline-flex items-center gap-2 bg-terracotta px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover"
+      >
+        <Icon name="mail" class="h-4 w-4" />
+        <span data-result-email-text>{dict.form.channelResult.emailDirect.primaryCta}</span>
+      </a>
+
       <button
         type="button"
         data-result-copy
@@ -226,11 +271,66 @@ const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-
         <Icon name="copy" class="h-4 w-4" />
         <span data-copy-text>{dict.form.copySummaryLabel}</span>
       </button>
+
+      <a
+        hidden
+        href={SITE_CONFIG.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-result-instagram
+        class:list={[
+          'inline-flex items-center gap-2 border px-4 py-2.5 text-sm font-medium transition-colors',
+          isDark
+            ? 'border-slate-line text-plaster hover:border-terracotta hover:text-white'
+            : 'border-slate-ink text-slate-ink hover:bg-slate-ink hover:text-plaster',
+        ]}
+      >
+        <Icon name="instagram" class="h-4 w-4" />
+        <span data-result-instagram-text>{dict.form.channelResult.instagram.primaryCta}</span>
+      </a>
+
+      <a
+        hidden
+        href={SITE_CONFIG.telegramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-result-telegram-alt
+        class:list={[
+          'text-xs font-medium underline underline-offset-4 transition-colors',
+          isDark ? 'text-slate-muted hover:text-white' : 'text-petrol hover:text-terracotta-ink',
+        ]}
+      >
+        {dict.form.channelResult.instagram.secondaryTelegramCta}
+      </a>
     </div>
   </div>
 </div>
 
 <script>
+  type ChannelKey = 'telegram' | 'email' | 'instagram';
+
+  interface ChannelConfig {
+    placeholders: Record<ChannelKey, string>;
+    hints: {
+      telegram: string;
+      emailDirect: string;
+      emailViaFallback: string;
+      instagram: string;
+    };
+    submitLabels: {
+      telegram: string;
+      emailDirect: string;
+      emailViaFallback: string;
+      instagram: string;
+    };
+    results: {
+      telegram: { title: string; body: string; primaryCta: string };
+      emailDirect: { title: string; body: string; primaryCta: string; subjectPrefix: string };
+      emailViaFallback: { title: string; body: string; primaryCta: string };
+      instagram: { title: string; body: string; primaryCta: string; secondaryTelegramCta: string };
+    };
+  }
+
   document.querySelectorAll<HTMLElement>('[data-triage-root]').forEach((root) => {
     const form = root.querySelector<HTMLFormElement>('[data-triage-form]');
     const errorBox = root.querySelector<HTMLElement>('[data-triage-error]');
@@ -238,30 +338,160 @@ const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-
     const resultTitle = root.querySelector<HTMLElement>('[data-result-title]');
     const resultBody = root.querySelector<HTMLElement>('[data-result-body]');
     const resultTelegram = root.querySelector<HTMLAnchorElement>('[data-result-telegram]');
+    const resultTelegramText = root.querySelector<HTMLElement>('[data-result-telegram-text]');
+    const resultEmail = root.querySelector<HTMLAnchorElement>('[data-result-email]');
+    const resultEmailText = root.querySelector<HTMLElement>('[data-result-email-text]');
+    const resultInstagram = root.querySelector<HTMLAnchorElement>('[data-result-instagram]');
+    const resultTelegramAlt = root.querySelector<HTMLAnchorElement>('[data-result-telegram-alt]');
     const copyBtn = root.querySelector<HTMLButtonElement>('[data-result-copy]');
     const copyText = root.querySelector<HTMLElement>('[data-copy-text]');
     const submitBtn = root.querySelector<HTMLButtonElement>('[data-triage-submit]');
+    const submitText = root.querySelector<HTMLElement>('[data-submit-text]');
+    const channelSelect = root.querySelector<HTMLSelectElement>('[data-triage-channel-select]');
+    const channelHint = root.querySelector<HTMLElement>('[data-channel-hint]');
+    const contactInput = root.querySelector<HTMLInputElement>('[data-triage-contact-input]');
 
     if (!form || !errorBox || !resultBox || !resultTelegram) return;
 
+    const isDark = root.dataset.theme === 'dark';
     const endpoint = root.dataset.endpoint || '';
     const telegramBase = root.dataset.telegramBase || 'https://t.me/mateus_szczepanski';
+    const instagramUrl = root.dataset.instagramUrl || 'https://www.instagram.com/mateus.szczepanski/';
+    const contactEmail = (root.dataset.contactEmail || '').trim();
+    const endpointSubmitLabel = root.dataset.submitLabel || '';
     const validationMsg = root.dataset.validationMsg || '';
     const copiedLabel = root.dataset.copiedLabel || 'Copied';
     const copyLabel = root.dataset.copyLabel || 'Copy';
     const successTitle = root.dataset.successTitle || '';
     const successBody = root.dataset.successBody || '';
-    const fallbackTitle = root.dataset.fallbackTitle || '';
-    const fallbackBody = root.dataset.fallbackBody || '';
     const errorTitle = root.dataset.errorTitle || '';
     const errorBody = root.dataset.errorBody || '';
+
+    let config: ChannelConfig | null = null;
+    try {
+      config = root.dataset.channelConfig ? (JSON.parse(root.dataset.channelConfig) as ChannelConfig) : null;
+    } catch {
+      config = null;
+    }
+
+    const copyBtnPrimaryClasses =
+      'inline-flex items-center gap-2 bg-terracotta px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover';
+    const copyBtnSecondaryClasses = isDark
+      ? 'inline-flex items-center gap-2 border px-4 py-2.5 text-sm font-medium transition-colors border-slate-line text-plaster hover:border-terracotta'
+      : 'inline-flex items-center gap-2 border px-4 py-2.5 text-sm font-medium transition-colors border-slate-ink text-slate-ink hover:bg-slate-ink hover:text-plaster';
+
+    const getChannel = (): ChannelKey => {
+      const value = channelSelect?.value;
+      if (value === 'email' || value === 'instagram') return value;
+      return 'telegram';
+    };
+
+    const syncChannelUi = () => {
+      const channel = getChannel();
+      if (!config) return;
+
+      if (contactInput) {
+        contactInput.placeholder = config.placeholders[channel] || contactInput.placeholder;
+        contactInput.setAttribute('inputmode', channel === 'email' ? 'email' : 'text');
+      }
+
+      if (endpoint) {
+        if (submitText && endpointSubmitLabel) submitText.textContent = endpointSubmitLabel;
+        return;
+      }
+
+      if (submitText) {
+        if (channel === 'email') {
+          submitText.textContent = contactEmail
+            ? config.submitLabels.emailDirect
+            : config.submitLabels.emailViaFallback;
+        } else if (channel === 'instagram') {
+          submitText.textContent = config.submitLabels.instagram;
+        } else {
+          submitText.textContent = config.submitLabels.telegram;
+        }
+      }
+
+      if (channelHint) {
+        if (channel === 'email') {
+          channelHint.textContent = contactEmail ? config.hints.emailDirect : config.hints.emailViaFallback;
+        } else if (channel === 'instagram') {
+          channelHint.textContent = config.hints.instagram;
+        } else {
+          channelHint.textContent = config.hints.telegram;
+        }
+      }
+    };
 
     const setResultCopy = (title: string, body: string) => {
       if (resultTitle) resultTitle.textContent = title;
       if (resultBody) resultBody.textContent = body;
     };
 
+    const configureResultActions = (
+      mode: 'telegram' | 'email-direct' | 'email-fallback' | 'instagram',
+      telegramHref: string,
+      mailtoHref: string
+    ) => {
+      resultTelegram.href = telegramHref;
+      resultTelegram.hidden = mode === 'email-direct' || mode === 'instagram';
+
+      if (resultTelegramText && config) {
+        resultTelegramText.textContent =
+          mode === 'email-fallback'
+            ? config.results.emailViaFallback.primaryCta
+            : config.results.telegram.primaryCta;
+      }
+
+      if (resultEmail) {
+        resultEmail.href = mailtoHref || '#';
+        resultEmail.hidden = mode !== 'email-direct';
+        if (resultEmailText && config) {
+          resultEmailText.textContent = config.results.emailDirect.primaryCta;
+        }
+      }
+
+      if (resultInstagram) {
+        resultInstagram.href = instagramUrl;
+        resultInstagram.hidden = mode !== 'instagram';
+      }
+
+      if (resultTelegramAlt) {
+        resultTelegramAlt.href = telegramHref;
+        resultTelegramAlt.hidden = mode !== 'instagram';
+      }
+
+      if (copyBtn) {
+        copyBtn.className = mode === 'instagram' ? copyBtnPrimaryClasses : copyBtnSecondaryClasses;
+      }
+    };
+
     let lastPreparedMessage = '';
+    let copyFeedbackTimer: number | undefined;
+
+    const copyPreparedSummary = async () => {
+      if (!lastPreparedMessage || !navigator.clipboard?.writeText) return false;
+      try {
+        await navigator.clipboard.writeText(lastPreparedMessage);
+        if (copyText) {
+          copyText.textContent = copiedLabel;
+          window.clearTimeout(copyFeedbackTimer);
+          copyFeedbackTimer = window.setTimeout(() => {
+            copyText.textContent = copyLabel;
+          }, 2600);
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    syncChannelUi();
+
+    channelSelect?.addEventListener('change', () => {
+      syncChannelUi();
+      resultBox.hidden = true;
+    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -271,8 +501,8 @@ const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-
       const data = new FormData(form);
       const areaSelect = form.querySelector<HTMLSelectElement>('select[name="area"]');
       const profileSelect = form.querySelector<HTMLSelectElement>('select[name="profile"]');
-      const channelSelect = form.querySelector<HTMLSelectElement>('select[name="channel"]');
 
+      const channel = getChannel();
       const areaLabel = areaSelect?.selectedOptions[0]?.textContent?.trim() || String(data.get('area') || '');
       const profileLabel =
         profileSelect?.selectedOptions[0]?.textContent?.trim() || String(data.get('profile') || '');
@@ -298,7 +528,10 @@ const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-
       ].join('\n');
 
       const preparedTelegramHref = `${telegramBase}?text=${encodeURIComponent(lastPreparedMessage)}`;
-      resultTelegram.href = preparedTelegramHref;
+      const emailSubjectPrefix = config?.results.emailDirect.subjectPrefix || 'Initial screening';
+      const preparedMailtoHref = contactEmail
+        ? `mailto:${contactEmail}?subject=${encodeURIComponent(`${emailSubjectPrefix} — ${areaLabel}`)}&body=${encodeURIComponent(lastPreparedMessage)}`
+        : '';
 
       if (endpoint) {
         if (submitBtn) submitBtn.disabled = true;
@@ -320,34 +553,54 @@ const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-
             }),
           });
           if (!response.ok) throw new Error('HTTP error');
+          configureResultActions('telegram', preparedTelegramHref, preparedMailtoHref);
           setResultCopy(successTitle, successBody);
           resultBox.hidden = false;
           form.reset();
+          syncChannelUi();
         } catch {
+          configureResultActions('telegram', preparedTelegramHref, preparedMailtoHref);
           setResultCopy(errorTitle, errorBody);
           resultBox.hidden = false;
         } finally {
           if (submitBtn) submitBtn.disabled = false;
         }
       } else {
-        setResultCopy(fallbackTitle, fallbackBody);
+        if (channel === 'email' && contactEmail) {
+          configureResultActions('email-direct', preparedTelegramHref, preparedMailtoHref);
+          if (config) {
+            setResultCopy(config.results.emailDirect.title, config.results.emailDirect.body);
+          }
+        } else if (channel === 'email') {
+          configureResultActions('email-fallback', preparedTelegramHref, preparedMailtoHref);
+          if (config) {
+            setResultCopy(config.results.emailViaFallback.title, config.results.emailViaFallback.body);
+          }
+        } else if (channel === 'instagram') {
+          configureResultActions('instagram', preparedTelegramHref, preparedMailtoHref);
+          if (config) {
+            setResultCopy(config.results.instagram.title, config.results.instagram.body);
+          }
+        } else {
+          configureResultActions('telegram', preparedTelegramHref, preparedMailtoHref);
+          if (config) {
+            setResultCopy(config.results.telegram.title, config.results.telegram.body);
+          }
+        }
         resultBox.hidden = false;
         resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     });
 
-    if (copyBtn && copyText) {
-      copyBtn.addEventListener('click', async () => {
-        if (!lastPreparedMessage) return;
-        try {
-          await navigator.clipboard.writeText(lastPreparedMessage);
-          copyText.textContent = copiedLabel;
-          window.setTimeout(() => {
-            copyText.textContent = copyLabel;
-          }, 2200);
-        } catch {
-          // Clipboard unavailable
-        }
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        void copyPreparedSummary();
+      });
+    }
+
+    if (resultInstagram) {
+      resultInstagram.addEventListener('click', () => {
+        void copyPreparedSummary();
       });
     }
 

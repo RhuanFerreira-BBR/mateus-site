@@ -953,10 +953,55 @@ export const ru: SiteDictionary = {
       { value: 'email', label: 'E-mail' },
       { value: 'instagram', label: 'Instagram' },
     ],
+    contactPlaceholders: {
+      telegram: '@ваш_telegram или телефон',
+      email: 'you@example.com',
+      instagram: '@ваш_instagram',
+    },
+    channelHints: {
+      telegram:
+        'Сформирует структурированный текст и откроет официальный Telegram с готовым сообщением для проверки перед отправкой.',
+      emailDirect:
+        'Подготовит тему письма и структурированное обращение для отправки через ваш почтовый клиент.',
+      emailViaFallback:
+        'Ваш e-mail для ответа будет включён в текст обращения; далее вы сможете скопировать текст или сразу отправить его через официальный Telegram.',
+      instagram:
+        'Сформирует структурированный текст, который можно скопировать в один клик и вставить в Direct @mateus.szczepanski.',
+    },
+    channelSubmitLabels: {
+      telegram: 'Подготовить и отправить в Telegram',
+      emailDirect: 'Подготовить письмо по e-mail',
+      emailViaFallback: 'Подготовить текст (ответ на e-mail)',
+      instagram: 'Подготовить текст для Instagram',
+    },
+    channelResult: {
+      telegram: {
+        title: 'Обращение готово для отправки в Telegram',
+        body: 'Нажмите кнопку ниже, чтобы открыть Telegram с уже подготовленным текстом для Матеуша Щепаньского, или скопируйте текст.',
+        primaryCta: 'Открыть Telegram с готовым текстом',
+      },
+      emailDirect: {
+        title: 'Обращение готово к отправке по e-mail',
+        body: 'Нажмите кнопку ниже, чтобы открыть почтовый клиент с заполненной темой и текстом, или скопируйте обращение.',
+        primaryCta: 'Открыть e-mail с готовым текстом',
+        subjectPrefix: 'Первичная оценка',
+      },
+      emailViaFallback: {
+        title: 'Текст готов — запрошен ответ на e-mail',
+        body: 'Ваш e-mail для ответа уже включён в структурированное обращение. Отправьте текст сразу через официальный Telegram или скопируйте его ниже.',
+        primaryCta: 'Отправить текст в Telegram',
+      },
+      instagram: {
+        title: 'Текст обращения готов для Instagram',
+        body: 'Поскольку Instagram Direct не поддерживает предзаполненные ссылки, скопируйте текст в один клик ниже и вставьте его в сообщение для @mateus.szczepanski.',
+        primaryCta: 'Открыть Instagram (@mateus.szczepanski)',
+        secondaryTelegramCta: 'Или отправить через Telegram',
+      },
+    },
     nameLabel: 'Ваше имя',
     namePlaceholder: 'Имя и фамилия',
     contactLabel: 'Ваш e-mail или @логин',
-    contactPlaceholder: 'you@example.com или @ваш_telegram',
+    contactPlaceholder: '@ваш_telegram или телефон',
     summaryLabel: 'Краткое описание ситуации',
     summaryPlaceholder:
       'Опишите задачу по существу (например: тип визы, договор на проверку, город или сроки). Не указывайте номера паспортов и конфиденциальные реквизиты на этом этапе.',

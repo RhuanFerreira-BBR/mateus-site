@@ -953,10 +953,55 @@ export const pt: SiteDictionary = {
       { value: 'email', label: 'E-mail' },
       { value: 'instagram', label: 'Instagram' },
     ],
+    contactPlaceholders: {
+      telegram: '@seu_telegram ou telefone',
+      email: 'voce@exemplo.com',
+      instagram: '@seu_instagram',
+    },
+    channelHints: {
+      telegram:
+        'Prepara o resumo estruturado e abre o Telegram oficial com o texto pronto para revisão antes do envio.',
+      emailDirect:
+        'Prepara o assunto e o resumo estruturado para envio direto pelo seu aplicativo de e-mail.',
+      emailViaFallback:
+        'Seu e-mail de retorno será incluído no resumo estruturado; depois você pode copiar o texto ou encaminhar pelo Telegram oficial.',
+      instagram:
+        'Prepara o resumo estruturado para copiar em um clique e colar no Direct oficial @mateus.szczepanski.',
+    },
+    channelSubmitLabels: {
+      telegram: 'Preparar e enviar via Telegram',
+      emailDirect: 'Preparar e-mail de triagem',
+      emailViaFallback: 'Preparar resumo (retorno por e-mail)',
+      instagram: 'Preparar resumo para Instagram',
+    },
+    channelResult: {
+      telegram: {
+        title: 'Resumo estruturado pronto para o Telegram',
+        body: 'Clique abaixo para abrir o Telegram com seu resumo já formatado para Mateus Szczepanski, ou copie o texto estruturado.',
+        primaryCta: 'Abrir Telegram com resumo pronto',
+      },
+      emailDirect: {
+        title: 'Resumo estruturado pronto para envio por e-mail',
+        body: 'Clique abaixo para abrir seu aplicativo de e-mail com assunto e resumo preenchidos, ou copie o texto estruturado.',
+        primaryCta: 'Abrir e-mail com resumo pronto',
+        subjectPrefix: 'Triagem inicial',
+      },
+      emailViaFallback: {
+        title: 'Resumo pronto — retorno solicitado por e-mail',
+        body: 'Seu endereço de e-mail já foi incluído no resumo estruturado para retorno. Envie o resumo imediatamente pelo Telegram oficial ou copie o texto abaixo.',
+        primaryCta: 'Enviar resumo pelo Telegram',
+      },
+      instagram: {
+        title: 'Resumo estruturado pronto para o Instagram',
+        body: 'Como o Instagram Direct não aceita texto pré-preenchido por link, copie o resumo com um clique abaixo e cole na conversa com @mateus.szczepanski.',
+        primaryCta: 'Abrir Instagram (@mateus.szczepanski)',
+        secondaryTelegramCta: 'Ou enviar via Telegram',
+      },
+    },
     nameLabel: 'Seu nome',
     namePlaceholder: 'Nome completo',
     contactLabel: 'Seu e-mail ou @usuário',
-    contactPlaceholder: 'email@exemplo.com ou @telegram',
+    contactPlaceholder: '@seu_telegram ou telefone',
     summaryLabel: 'Breve resumo da situação',
     summaryPlaceholder:
       'Descreva objetivamente sua necessidade (ex.: tipo de visto, contrato a revisar, cidade ou prazo previsto). Evite enviar números de documentos sigilosos nesta etapa.',
