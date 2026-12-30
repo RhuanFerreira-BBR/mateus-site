@@ -7,7 +7,7 @@ const normalizedBase =
     ? `/${rawBase.replace(/^\/+|\/+$/g, '')}`
     : '/';
 
-const rawSite = (process.env.SITE_URL || 'https://mateusszczepanski.adv.br').trim();
+const rawSite = (process.env.SITE_URL || 'https://mateusszczepanski.com.br').trim();
 const normalizedSite = rawSite.replace(/\/+$/, '');
 
 export default defineConfig({

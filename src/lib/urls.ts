@@ -110,7 +110,7 @@ export function getSiteOrigin(site?: URL): string {
   if (site) {
     return site.toString().replace(/\/+$/, '');
   }
-  return 'https://mateusszczepanski.adv.br';
+  return 'https://mateusszczepanski.com.br';
 }
 
 export function absoluteUrl(routePath: string, site?: URL): string {
