@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-ink: #141a21;
+  --color-slate-elevated: #1b232c;
+  --color-slate-line: #2a3642;
+  --color-slate-muted: #b8c5ce;
+  --color-plaster: #f2f0eb;
+  --color-plaster-alt: #e9e5dc;
+  --color-folio: #ffffff;
+  --color-ink-muted: #3d4954;
+  --color-limestone: #d4cfc5;
+  --color-terracotta: #b8432e;
+  --color-terracotta-hover: #9a3523;
+  --color-terracotta-ink: #9c3523;
+  --color-terracotta-soft: #f09988;
+  --color-petrol: #264653;
+  --color-petrol-soft: #d7e2e6;
+
+  --font-display: "Brygada 1918", Georgia, "Times New Roman", serif;
+  --font-sans: "Golos Text", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scrollbar-color: #264653 #e9e5dc;
+    scrollbar-width: thin;
+  }
+
+  html {
+    background-color: var(--color-plaster);
+    color: var(--color-slate-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-plaster);
+    color: var(--color-slate-ink);
+    caret-color: var(--color-terracotta);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-terracotta);
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-plaster-alt);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-petrol);
+    border: 2px solid var(--color-plaster-alt);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.matter-panel-transition {
+  transition:
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.elevated-folio {
+  box-shadow: 0 12px 32px -18px rgba(20, 26, 33, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  .matter-panel-transition {
+    transition: none;
+  }
+}

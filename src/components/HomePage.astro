@@ -1,0 +1,514 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import { getDictionary } from '../content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  buildTelegramUrl,
+  getPageAlternates,
+  getPagePath,
+  getServicePath,
+  SERVICE_ORDER,
+  withBase,
+  type Locale,
+} from '../lib/urls';
+import FaqAccordion from './FaqAccordion.astro';
+import Icon from './Icon.astro';
+import TriageForm from './TriageForm.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const pagePath = getPagePath(locale, 'home');
+const alternates = getPageAlternates('home');
+
+const initialService = dict.services.immigration;
+const initialTelegramUrl = buildTelegramUrl(initialService.telegramPrefill);
+
+const routerPayload = SERVICE_ORDER.map((key) => {
+  const svc = dict.services[key];
+  return {
+    key,
+    code: svc.code,
+    shortTitle: svc.shortTitle,
+    title: svc.title,
+    scopeTag: svc.scopeTag,
+    preview: svc.routerPreview,
+    telegramUrl: buildTelegramUrl(svc.telegramPrefill),
+    guideUrl: withBase(getServicePath(locale, key)),
+  };
+});
+---
+
+<BaseLayout
+  locale={locale}
+  pagePath={pagePath}
+  activeNav="home"
+  alternates={alternates}
+  title={dict.home.seoTitle}
+  description={dict.home.metaDescription}
+  faq={dict.home.faqItems}
+>
+  <section class="border-b border-limestone bg-plaster">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
+      <div class="flex flex-col justify-between px-5 py-6 sm:py-10 md:px-10 lg:col-span-8 lg:border-r lg:border-limestone lg:px-14 lg:py-12">
+        <div>
+          <h1 class="max-w-[20ch] font-display text-[1.9rem] leading-[1.08] font-semibold tracking-[-0.02em] text-slate-ink sm:text-[2.85rem] sm:leading-[1.06] xl:text-[3.4rem]">
+            {dict.home.heroH1}
+          </h1>
+
+          <p class="mt-3 max-w-[64ch] text-[15px] leading-relaxed text-ink-muted sm:mt-5 sm:text-lg">
+            {dict.home.heroLead}
+          </p>
+
+          <div
+            class="elevated-folio mt-4 border border-limestone border-t-[3px] border-t-petrol bg-folio p-4 sm:mt-7 sm:p-6"
+            data-matter-router
+            data-cta-prefix={dict.home.routerTelegramCtaPrefix}
+            data-tracks={JSON.stringify(routerPayload)}
+          >
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <p class="font-mono text-[11px] font-medium tracking-[0.07em] text-petrol uppercase">
+                {dict.home.routerHeading}
+              </p>
+              <p class="hidden text-xs text-ink-muted sm:block sm:shrink-0">{dict.home.routerSubnote}</p>
+            </div>
+
+            <div
+              role="radiogroup"
+              aria-label={dict.home.routerHeading}
+              class="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:grid-cols-3 sm:gap-2.5"
+            >
+              {
+                routerPayload.map((track, idx) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={idx === 0 ? 'true' : 'false'}
+                    data-track-btn={track.key}
+                    class:list={[
+                      'matter-panel-transition flex flex-col items-start border px-2.5 py-2 text-left sm:p-3',
+                      idx === 0
+                        ? 'border-slate-ink bg-slate-ink text-plaster'
+                        : 'border-limestone bg-plaster/55 text-slate-ink hover:border-petrol hover:bg-plaster',
+                    ]}
+                  >
+                    <span
+                      data-track-code
+                      class:list={[
+                        'font-mono text-[10px] font-medium tracking-[0.06em] tabular sm:text-[11px]',
+                        idx === 0 ? 'text-terracotta-soft' : 'text-terracotta-ink',
+                      ]}
+                    >
+                      {track.code}
+                    </span>
+                    <span class="mt-0.5 text-[13px] leading-snug font-semibold sm:mt-1 sm:text-sm">{track.shortTitle}</span>
+                  </button>
+                ))
+              }
+            </div>
+
+            <div class="mt-3 border-t border-limestone pt-3 sm:mt-4 sm:pt-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="font-mono text-[10px] tracking-[0.07em] text-petrol uppercase sm:text-[11px]" data-router-scope>
+                  {initialService.scopeTag}
+                </p>
+                <a
+                  href={withBase(getServicePath(locale, initialService.key))}
+                  data-router-guide
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta-ink underline decoration-terracotta/50 hover:text-terracotta-hover"
+                >
+                  <span>{dict.home.routerGuideLink}</span>
+                  <Icon name="arrow-right" class="h-3.5 w-3.5" />
+                </a>
+              </div>
+              <p class="mt-1.5 line-clamp-2 max-w-[68ch] text-xs leading-relaxed text-ink-muted sm:mt-2 sm:line-clamp-none sm:text-sm" data-router-preview>
+                {initialService.routerPreview}
+              </p>
+
+              <div class="mt-3.5 flex flex-col gap-2.5 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
+                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  <a
+                    href={initialTelegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-router-telegram
+                    class="inline-flex w-full items-center justify-center gap-2 bg-terracotta px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover sm:w-auto sm:px-5"
+                  >
+                    <Icon name="telegram" class="h-4 w-4 shrink-0" />
+                    <span data-router-telegram-label>
+                      {dict.home.routerTelegramCtaPrefix} {initialService.shortTitle}
+                    </span>
+                  </a>
+
+                  <a
+                    href="#triagem"
+                    data-router-to-form
+                    class="inline-flex w-full items-center justify-center gap-2 bg-slate-ink px-4 py-2.5 text-sm font-medium text-plaster transition-colors hover:bg-petrol sm:w-auto sm:px-5 sm:py-3"
+                  >
+                    <span>{dict.home.routerFormCta}</span>
+                    <Icon name="arrow-right" class="h-4 w-4" />
+                  </a>
+                </div>
+
+                <p class="max-w-[30ch] text-[11px] leading-snug text-ink-muted">
+                  {dict.home.oabShortNotice}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-limestone pt-4 font-mono text-[11px] tracking-[0.07em] text-petrol uppercase tabular">
+          <span>{dict.home.stripItems[0]}</span>
+          <span>{dict.home.stripItems[1]}</span>
+          <span>{dict.home.stripItems[2]}</span>
+        </div>
+      </div>
+
+      <aside class="flex flex-col justify-between bg-slate-ink px-5 py-8 text-plaster md:px-10 lg:col-span-4 lg:px-9 lg:py-10">
+        <div class="border border-slate-line bg-slate-elevated px-4 py-3.5">
+          <p class="font-mono text-[10px] tracking-[0.09em] text-slate-muted uppercase">
+            {dict.home.portraitPlateLabel}
+          </p>
+          <p class="mt-1 font-display text-xl font-semibold text-white">
+            {dict.attorneyDisplayName}
+          </p>
+        </div>
+
+        <figure class="my-5 overflow-hidden border border-slate-line bg-slate-elevated">
+          <img
+            src={withBase(SITE_CONFIG.portraitPath)}
+            alt={`${dict.attorneyDisplayName} — ${SITE_CONFIG.oab}`}
+            width="800"
+            height="1000"
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
+            class="aspect-[4/4.4] w-full object-cover object-top"
+          />
+          <figcaption class="border-t border-slate-line bg-slate-ink px-4 py-3">
+            <p class="font-mono text-[11px] tracking-[0.06em] text-terracotta-soft tabular">
+              {dict.home.portraitCaptionRole}
+            </p>
+          </figcaption>
+        </figure>
+
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <a
+            href={buildTelegramUrl(dict.common.defaultTelegramPrefill)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between border border-slate-line bg-slate-elevated px-3.5 py-3 transition-colors hover:border-terracotta"
+          >
+            <div class="min-w-0">
+              <span class="block font-mono text-[10px] tracking-[0.08em] text-slate-muted uppercase">
+                {dict.home.channelTelegramLabel}
+              </span>
+              <span class="mt-0.5 block truncate text-xs font-medium text-white">
+                {SITE_CONFIG.telegramHandle}
+              </span>
+            </div>
+            <Icon name="telegram" class="h-4 w-4 shrink-0 text-terracotta-soft transition-transform group-hover:translate-x-0.5" />
+          </a>
+
+          <a
+            href={SITE_CONFIG.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between border border-slate-line bg-slate-elevated px-3.5 py-3 transition-colors hover:border-terracotta"
+          >
+            <div class="min-w-0">
+              <span class="block font-mono text-[10px] tracking-[0.08em] text-slate-muted uppercase">
+                {dict.home.channelInstagramLabel}
+              </span>
+              <span class="mt-0.5 block truncate text-xs font-medium text-white">
+                {SITE_CONFIG.instagramHandle}
+              </span>
+            </div>
+            <Icon name="instagram" class="h-4 w-4 shrink-0 text-terracotta-soft transition-transform group-hover:translate-x-0.5" />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="servicos" class="border-b border-limestone bg-folio">
+    <div class="mx-auto max-w-[1440px] px-5 py-16 md:px-10 lg:px-14 lg:py-24">
+      <div class="flex flex-col gap-4 border-b border-limestone pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <h2 class="font-display text-3xl font-semibold tracking-[-0.015em] text-slate-ink sm:text-4xl">
+          {dict.home.servicesHeading}
+        </h2>
+        <p class="max-w-[56ch] text-base leading-relaxed text-ink-muted">
+          {dict.home.servicesLead}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 divide-y divide-limestone md:grid-cols-2 md:divide-y-0">
+        {
+          SERVICE_ORDER.map((key, idx) => {
+            const svc = dict.services[key];
+            const isRightCol = idx % 2 === 1;
+            return (
+              <article
+                class:list={[
+                  'group flex flex-col justify-between border-b border-limestone py-8 transition-colors hover:bg-plaster/50 md:px-7',
+                  isRightCol ? 'md:border-l md:border-limestone' : 'md:pl-0',
+                  idx >= 4 ? 'md:border-b-0' : '',
+                ]}
+              >
+                <div>
+                  <h3 class="font-display text-2xl font-semibold text-slate-ink">
+                    <a
+                      href={withBase(getServicePath(locale, key))}
+                      class="inline-flex items-baseline gap-2.5 hover:text-terracotta-ink"
+                    >
+                      <span class="font-mono text-xs font-medium tracking-[0.08em] text-terracotta-ink tabular">
+                        {svc.code}
+                      </span>
+                      <span>{svc.title}</span>
+                    </a>
+                  </h3>
+
+                  <p class="mt-2 font-mono text-[11px] tracking-[0.06em] text-petrol uppercase">
+                    {svc.scopeTag}
+                  </p>
+
+                  <p class="mt-3 max-w-[54ch] text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                    {svc.summary}
+                  </p>
+                </div>
+
+                <div class="mt-6 flex items-center justify-between pt-2">
+                  <a
+                    href={withBase(getServicePath(locale, key))}
+                    class="inline-flex items-center gap-2 text-sm font-semibold text-slate-ink transition-colors group-hover:text-terracotta-ink"
+                  >
+                    <span>{dict.home.serviceOpenLabel}</span>
+                    <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </a>
+
+                  <a
+                    href={buildTelegramUrl(svc.telegramPrefill)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.05em] text-petrol uppercase hover:text-terracotta-ink"
+                  >
+                    <Icon name="telegram" class="h-3.5 w-3.5" />
+                    <span>Telegram</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="compromisso" class="border-b border-limestone bg-plaster">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14 lg:py-24">
+      <div class="lg:col-span-6">
+        <h2 class="font-display text-3xl font-semibold tracking-[-0.015em] text-slate-ink sm:text-4xl">
+          {dict.home.commitmentHeading}
+        </h2>
+
+        <div class="mt-6 space-y-4 text-base leading-relaxed text-ink-muted">
+          {dict.home.commitmentParagraphs.map((paragraph) => <p class="max-w-[62ch]">{paragraph}</p>)}
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-6 border-t border-limestone pt-6">
+          <div>
+            <p class="font-display text-xl font-semibold text-slate-ink">{dict.attorneyDisplayName}</p>
+            <p class="font-mono text-xs tracking-[0.06em] text-petrol tabular">{SITE_CONFIG.oab}</p>
+          </div>
+
+          <a
+            href={withBase(getPagePath(locale, 'about'))}
+            class="inline-flex items-center gap-2 border border-slate-ink px-4 py-2.5 text-sm font-semibold text-slate-ink transition-colors hover:bg-slate-ink hover:text-plaster"
+          >
+            <span>{dict.home.commitmentLinkLabel}</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <div class="divide-y divide-limestone border-y border-limestone lg:col-span-6">
+        {
+          dict.home.commitmentPrinciples.map((pillar) => (
+            <div class="py-6 first:pt-2 last:pb-2 lg:first:pt-0">
+              <h3 class="font-display text-xl font-semibold text-slate-ink">{pillar.title}</h3>
+              <p class="mt-2 max-w-[58ch] text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+                {pillar.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-slate-line bg-slate-ink text-plaster">
+    <div class="mx-auto max-w-[1440px] px-5 py-16 md:px-10 lg:px-14 lg:py-24">
+      <div class="flex flex-col gap-4 border-b border-slate-line pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <h2 class="font-display text-3xl font-semibold tracking-[-0.015em] text-white sm:text-4xl">
+          {dict.home.howItWorksHeading}
+        </h2>
+        <p class="max-w-[54ch] text-base leading-relaxed text-slate-muted">
+          {dict.home.howItWorksLead}
+        </p>
+      </div>
+
+      <ol class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        {
+          dict.home.howItWorksSteps.map((item) => (
+            <li class="border-t border-slate-line pt-5">
+              <span class="font-mono text-xs font-medium tracking-[0.09em] text-terracotta-soft tabular">
+                {item.step}
+              </span>
+              <h3 class="mt-2.5 font-display text-xl font-semibold text-white">{item.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-muted">{item.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="perguntas" class="border-b border-limestone bg-plaster">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14 lg:py-24">
+      <div class="lg:col-span-4">
+        <h2 class="font-display text-3xl font-semibold tracking-[-0.015em] text-slate-ink sm:text-4xl">
+          {dict.home.faqHeading}
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted">
+          {dict.home.faqLead}
+        </p>
+        <a
+          href={withBase(getPagePath(locale, 'faq'))}
+          class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-terracotta-ink underline decoration-terracotta/50 hover:text-terracotta-hover"
+        >
+          <span>{dict.home.faqAllLink}</span>
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="lg:col-span-8">
+        <FaqAccordion items={dict.home.faqItems} />
+      </div>
+    </div>
+  </section>
+
+  <section id="triagem" class="bg-slate-ink text-plaster">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14 lg:py-24">
+      <div class="flex flex-col justify-between lg:col-span-5">
+        <div>
+          <h2 class="font-display text-3xl font-semibold tracking-[-0.015em] text-white sm:text-4xl">
+            {dict.home.triageHeading}
+          </h2>
+          <p class="mt-4 max-w-[48ch] text-base leading-relaxed text-slate-muted sm:text-lg">
+            {dict.home.triageLead}
+          </p>
+          <p class="mt-5 max-w-[46ch] border border-slate-line bg-slate-elevated px-4 py-3.5 text-xs leading-relaxed text-slate-muted">
+            {dict.home.triageEthicalNote}
+          </p>
+        </div>
+
+        <div class="mt-8 space-y-3 pt-6">
+          <a
+            href={buildTelegramUrl(dict.common.defaultTelegramPrefill)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3.5 text-sm font-medium text-white transition-colors hover:border-terracotta"
+          >
+            <span class="inline-flex items-center gap-3">
+              <Icon name="telegram" class="h-4 w-4 text-terracotta-soft" />
+              <span>{dict.common.chatTelegram} · {SITE_CONFIG.telegramHandle}</span>
+            </span>
+            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+          </a>
+
+          <a
+            href={SITE_CONFIG.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3.5 text-sm font-medium text-white transition-colors hover:border-terracotta"
+          >
+            <span class="inline-flex items-center gap-3">
+              <Icon name="instagram" class="h-4 w-4 text-terracotta-soft" />
+              <span>{dict.common.chatInstagram} · {SITE_CONFIG.instagramHandle}</span>
+            </span>
+            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <TriageForm locale={locale} defaultService="immigration" theme="dark" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const router = document.querySelector<HTMLElement>('[data-matter-router]');
+  if (router) {
+    interface TrackItem {
+      key: string;
+      code: string;
+      shortTitle: string;
+      title: string;
+      scopeTag: string;
+      preview: string;
+      telegramUrl: string;
+      guideUrl: string;
+    }
+
+    const tracks: TrackItem[] = JSON.parse(router.dataset.tracks || '[]');
+    const ctaPrefix = router.dataset.ctaPrefix || '';
+    const scopeEl = router.querySelector<HTMLElement>('[data-router-scope]');
+    const previewEl = router.querySelector<HTMLElement>('[data-router-preview]');
+    const guideEl = router.querySelector<HTMLAnchorElement>('[data-router-guide]');
+    const telegramEl = router.querySelector<HTMLAnchorElement>('[data-router-telegram]');
+    const telegramLabelEl = router.querySelector<HTMLElement>('[data-router-telegram-label]');
+    const buttons = router.querySelectorAll<HTMLButtonElement>('[data-track-btn]');
+
+    const activateTrack = (key: string) => {
+      const selected = tracks.find((t) => t.key === key);
+      if (!selected) return;
+
+      buttons.forEach((btn) => {
+        const isSelected = btn.dataset.trackBtn === key;
+        btn.setAttribute('aria-checked', String(isSelected));
+        btn.classList.toggle('bg-slate-ink', isSelected);
+        btn.classList.toggle('text-plaster', isSelected);
+        btn.classList.toggle('border-slate-ink', isSelected);
+        btn.classList.toggle('bg-plaster/55', !isSelected);
+        btn.classList.toggle('text-slate-ink', !isSelected);
+        btn.classList.toggle('border-limestone', !isSelected);
+
+        const codeSpan = btn.querySelector<HTMLElement>('[data-track-code]');
+        if (codeSpan) {
+          codeSpan.classList.toggle('text-terracotta-soft', isSelected);
+          codeSpan.classList.toggle('text-terracotta-ink', !isSelected);
+        }
+      });
+
+      if (scopeEl) scopeEl.textContent = selected.scopeTag;
+      if (previewEl) previewEl.textContent = selected.preview;
+      if (guideEl) guideEl.href = selected.guideUrl;
+      if (telegramEl) telegramEl.href = selected.telegramUrl;
+      if (telegramLabelEl) telegramLabelEl.textContent = `${ctaPrefix} ${selected.shortTitle}`;
+
+      window.dispatchEvent(new CustomEvent('triage:select-area', { detail: { key } }));
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.trackBtn) activateTrack(btn.dataset.trackBtn);
+      });
+    });
+  }
+</script>

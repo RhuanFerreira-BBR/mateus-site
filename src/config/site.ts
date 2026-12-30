@@ -1,0 +1,28 @@
+export const SITE_CONFIG = {
+  legalName: 'Mateus Szczepanski Santana Merlo',
+  shortName: 'Mateus Szczepanski S. Merlo',
+  wordmark: 'Mateus Szczepanski',
+  russianName: 'Матеуш Щепаньский С. Мерло',
+  oab: 'OAB/RS 117.903',
+  oabFull: 'OAB/RS 117.903',
+  telegramHandle: '@mateus_szczepanski',
+  telegramUrl: 'https://t.me/mateus_szczepanski',
+  instagramHandle: '@mateus.szczepanski',
+  instagramUrl: 'https://www.instagram.com/mateus.szczepanski/',
+  portraitPath: '/images/mateus-szczepanski.png',
+  faviconPath: '/favicon.svg',
+  formEndpoint: (import.meta.env.PUBLIC_FORM_ENDPOINT || '').trim(),
+  contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL || '').trim(),
+  copyrightYear: 2026,
+  languages: ['pt-BR', 'en', 'ru'] as const,
+  areaServed: [
+    'Rio Grande do Sul',
+    'Santa Catarina',
+    'Paraná',
+    'Brazil',
+  ] as const,
+  sameAs: [
+    'https://t.me/mateus_szczepanski',
+    'https://www.instagram.com/mateus.szczepanski/',
+  ] as const,
+} as const;

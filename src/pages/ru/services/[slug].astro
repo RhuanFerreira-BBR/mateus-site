@@ -1,0 +1,19 @@
+---
+import ServicePage from '../../../components/ServicePage.astro';
+import { SERVICE_ORDER, SERVICE_SLUGS, type ServiceKey } from '../../../lib/urls';
+
+export function getStaticPaths() {
+  return SERVICE_ORDER.map((serviceKey) => ({
+    params: { slug: SERVICE_SLUGS.ru[serviceKey] },
+    props: { serviceKey },
+  }));
+}
+
+interface Props {
+  serviceKey: ServiceKey;
+}
+
+const { serviceKey } = Astro.props;
+---
+
+<ServicePage locale="ru" serviceKey={serviceKey} />

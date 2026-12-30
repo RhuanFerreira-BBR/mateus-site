@@ -1,0 +1,152 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import { getDictionary } from '../content';
+import {
+  buildTelegramUrl,
+  getPagePath,
+  getServicePath,
+  LOCALE_LABEL,
+  LOCALES,
+  SERVICE_ORDER,
+  withBase,
+  type Locale,
+} from '../lib/urls';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const telegramHref = buildTelegramUrl(dict.common.defaultTelegramPrefill);
+---
+
+<footer class="border-t-2 border-terracotta bg-slate-ink text-plaster">
+  <div class="mx-auto max-w-[1440px] px-5 py-14 md:px-10 lg:px-14">
+    <div class="grid grid-cols-1 gap-10 border-b border-slate-line pb-12 md:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="font-display text-2xl font-semibold text-white">
+          {dict.attorneyDisplayName}
+        </p>
+        <p class="mt-2 font-mono text-xs tracking-[0.07em] text-terracotta-soft tabular">
+          {dict.footer.oabLine}
+        </p>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-muted">
+          {dict.footer.ethicsNotice}
+        </p>
+        <div class="mt-5 flex items-center gap-3 font-mono text-xs">
+          {
+            LOCALES.map((lang) => (
+              <a
+                href={withBase(getPagePath(lang, 'home'))}
+                class:list={[
+                  'border px-2.5 py-1 transition-colors',
+                  lang === locale
+                    ? 'border-terracotta bg-terracotta/15 text-white'
+                    : 'border-slate-line text-slate-muted hover:border-slate-muted hover:text-white',
+                ]}
+              >
+                {LOCALE_LABEL[lang]}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <p class="font-mono text-xs tracking-[0.09em] text-slate-muted uppercase">
+          {dict.footer.navHeading}
+        </p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href={withBase(getPagePath(locale, 'home'))} class="text-plaster hover:text-terracotta-soft">
+              {dict.nav.home}
+            </a>
+          </li>
+          <li>
+            <a href={withBase(getPagePath(locale, 'about'))} class="text-plaster hover:text-terracotta-soft">
+              {dict.nav.about}
+            </a>
+          </li>
+          <li>
+            <a href={withBase(getPagePath(locale, 'faq'))} class="text-plaster hover:text-terracotta-soft">
+              {dict.nav.faq}
+            </a>
+          </li>
+          <li>
+            <a href={withBase(getPagePath(locale, 'contact'))} class="text-plaster hover:text-terracotta-soft">
+              {dict.nav.contact}
+            </a>
+          </li>
+          <li>
+            <a href={withBase(getPagePath(locale, 'privacy'))} class="text-plaster hover:text-terracotta-soft">
+              {dict.nav.privacy}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="font-mono text-xs tracking-[0.09em] text-slate-muted uppercase">
+          {dict.footer.servicesHeading}
+        </p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            SERVICE_ORDER.map((key) => {
+              const svc = dict.services[key];
+              return (
+                <li>
+                  <a
+                    href={withBase(getServicePath(locale, key))}
+                    class="inline-flex items-baseline gap-2 text-plaster hover:text-terracotta-soft"
+                  >
+                    <span class="font-mono text-[11px] text-terracotta-soft tabular">{svc.code}</span>
+                    <span>{svc.title}</span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="font-mono text-xs tracking-[0.09em] text-slate-muted uppercase">
+          {dict.footer.channelsHeading}
+        </p>
+        <div class="mt-4 space-y-3">
+          <a
+            href={telegramHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3 text-sm text-plaster transition-colors hover:border-terracotta"
+          >
+            <span class="inline-flex items-center gap-2.5">
+              <Icon name="telegram" class="h-4 w-4 text-terracotta-soft" />
+              <span>Telegram {SITE_CONFIG.telegramHandle}</span>
+            </span>
+            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+          </a>
+          <a
+            href={SITE_CONFIG.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-between border border-slate-line bg-slate-elevated px-4 py-3 text-sm text-plaster transition-colors hover:border-terracotta"
+          >
+            <span class="inline-flex items-center gap-2.5">
+              <Icon name="instagram" class="h-4 w-4 text-terracotta-soft" />
+              <span>Instagram {SITE_CONFIG.instagramHandle}</span>
+            </span>
+            <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2 pt-7 text-xs text-slate-muted md:flex-row md:items-center md:justify-between">
+      <p class="tabular">{dict.footer.copyright}</p>
+      <p>{dict.footer.ipNotice}</p>
+    </div>
+  </div>
+</footer>

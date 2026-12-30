@@ -1,0 +1,261 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import { getDictionary } from '../content';
+import {
+  getPagePath,
+  getServicePath,
+  LOCALE_LABEL,
+  LOCALES,
+  SERVICE_ORDER,
+  withBase,
+  type AlternateLinks,
+  type Locale,
+  type PageKey,
+} from '../lib/urls';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  activeNav: PageKey | 'services';
+  activeTrackLabel?: string;
+  alternates: AlternateLinks;
+}
+
+const { locale, activeNav, activeTrackLabel, alternates } = Astro.props;
+const dict = getDictionary(locale);
+
+const navLinks: { key: PageKey | 'services'; label: string; href: string }[] = [
+  {
+    key: 'services',
+    label: dict.nav.services,
+    href: activeNav === 'home' ? '#servicos' : withBase(`${getPagePath(locale, 'home')}#servicos`),
+  },
+  {
+    key: 'about',
+    label: dict.nav.about,
+    href: withBase(getPagePath(locale, 'about')),
+  },
+  {
+    key: 'faq',
+    label: dict.nav.faq,
+    href: withBase(getPagePath(locale, 'faq')),
+  },
+  {
+    key: 'contact',
+    label: dict.nav.contact,
+    href: withBase(getPagePath(locale, 'contact')),
+  },
+];
+
+const triageHref =
+  activeNav === 'home' || activeNav === 'contact'
+    ? '#triagem'
+    : withBase(`${getPagePath(locale, 'contact')}#triagem`);
+---
+
+<header class="sticky top-0 z-40 border-b-2 border-terracotta bg-slate-ink text-plaster">
+  <div class="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-5 md:px-10 lg:px-14">
+    <a
+      href={withBase(getPagePath(locale, 'home'))}
+      class="group flex min-w-0 items-baseline gap-3.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
+    >
+      <span class="font-display text-[1.35rem] leading-none font-semibold tracking-tight text-plaster transition-colors group-hover:text-white sm:text-2xl">
+        {SITE_CONFIG.wordmark}
+      </span>
+      <span class="hidden font-mono text-[11px] tracking-[0.09em] text-slate-muted uppercase tabular xl:inline">
+        {SITE_CONFIG.oab} · {dict.regionLabel}
+      </span>
+    </a>
+
+    <nav aria-label={dict.nav.services} class="hidden items-center gap-7 lg:flex">
+      {
+        navLinks.map((item) => {
+          const isActive = activeNav === item.key;
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'py-1 text-sm font-medium transition-colors',
+                isActive
+                  ? 'border-b-2 border-terracotta text-white'
+                  : 'text-slate-muted hover:text-white',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      {
+        activeTrackLabel && (
+          <span class="hidden items-center gap-2 border border-slate-line bg-slate-elevated px-2.5 py-1 font-mono text-[11px] tracking-[0.06em] text-terracotta-soft uppercase 2xl:inline-flex">
+            <span class="h-1.5 w-1.5 bg-terracotta" aria-hidden="true" />
+            {activeTrackLabel}
+          </span>
+        )
+      }
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-4">
+      <div
+        role="group"
+        aria-label={dict.nav.languageLabel}
+        class="hidden items-center gap-2.5 font-mono text-xs tracking-[0.06em] sm:flex"
+      >
+        {
+          LOCALES.map((lang) => {
+            const isCurrent = lang === locale;
+            return isCurrent ? (
+              <span
+                aria-current="true"
+                class="border-b-2 border-terracotta pb-0.5 font-semibold text-white"
+              >
+                {LOCALE_LABEL[lang]}
+              </span>
+            ) : (
+              <a
+                href={withBase(alternates[lang])}
+                hreflang={lang === 'pt' ? 'pt-BR' : lang}
+                class="pb-0.5 text-slate-muted transition-colors hover:text-white"
+              >
+                {LOCALE_LABEL[lang]}
+              </a>
+            );
+          })
+        }
+      </div>
+
+      <a
+        href={triageHref}
+        class="inline-flex items-center justify-center bg-terracotta px-4 py-2.5 text-[13px] font-semibold tracking-[0.01em] text-white transition-colors hover:bg-terracotta-hover"
+      >
+        {dict.nav.ctaPrimary}
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label={dict.nav.menuLabel}
+        class="inline-flex h-10 w-10 items-center justify-center border border-slate-line text-plaster transition-colors hover:border-terracotta lg:hidden"
+      >
+        <span data-icon-open>
+          <Icon name="menu" class="h-5 w-5" />
+        </span>
+        <span data-icon-close class="hidden">
+          <Icon name="close" class="h-5 w-5" />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  {
+    activeTrackLabel && (
+      <div class="border-t border-slate-line bg-slate-elevated px-5 py-1.5 md:px-10 lg:px-14 2xl:hidden">
+        <div class="mx-auto flex max-w-[1440px] items-center justify-between font-mono text-[11px] tracking-[0.07em] text-slate-muted uppercase">
+          <span class="inline-flex items-center gap-2 text-terracotta-soft">
+            <span class="h-1.5 w-1.5 bg-terracotta" aria-hidden="true" />
+            {dict.nav.activeTrackPrefix}: {activeTrackLabel}
+          </span>
+          <span class="hidden tabular sm:inline">{SITE_CONFIG.oab}</span>
+        </div>
+      </div>
+    )
+  }
+
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="border-t border-slate-line bg-slate-elevated px-5 py-6 text-plaster lg:hidden"
+  >
+    <div class="mx-auto flex max-w-[1440px] flex-col gap-6">
+      <div class="flex items-center justify-between border-b border-slate-line pb-4">
+        <span class="font-mono text-xs tracking-[0.08em] text-slate-muted tabular">
+          {SITE_CONFIG.oab} · {dict.regionLabel}
+        </span>
+        <div role="group" aria-label={dict.nav.languageLabel} class="flex items-center gap-3 font-mono text-xs">
+          {
+            LOCALES.map((lang) =>
+              lang === locale ? (
+                <span aria-current="true" class="border-b-2 border-terracotta pb-0.5 font-semibold text-white">
+                  {LOCALE_LABEL[lang]}
+                </span>
+              ) : (
+                <a
+                  href={withBase(alternates[lang])}
+                  class="pb-0.5 text-slate-muted hover:text-white"
+                >
+                  {LOCALE_LABEL[lang]}
+                </a>
+              )
+            )
+          }
+        </div>
+      </div>
+
+      <nav class="grid grid-cols-2 gap-3">
+        {
+          navLinks.map((item) => (
+            <a
+              href={item.href}
+              class="border border-slate-line bg-slate-ink px-3.5 py-2.5 text-sm font-medium text-plaster hover:border-terracotta"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="border-t border-slate-line pt-4">
+        <p class="mb-3 font-mono text-[11px] tracking-[0.09em] text-slate-muted uppercase">
+          {dict.footer.servicesHeading}
+        </p>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {
+            SERVICE_ORDER.map((key) => {
+              const svc = dict.services[key];
+              return (
+                <a
+                  href={withBase(getServicePath(locale, key))}
+                  class="flex items-center justify-between border border-slate-line px-3 py-2 text-sm text-plaster hover:border-terracotta"
+                >
+                  <span>
+                    <span class="mr-2 font-mono text-xs text-terracotta-soft tabular">{svc.code}</span>
+                    {svc.title}
+                  </span>
+                  <Icon name="arrow-right" class="h-3.5 w-3.5 text-slate-muted" />
+                </a>
+              );
+            })
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  if (toggleBtn && drawer) {
+    const openIcon = toggleBtn.querySelector('[data-icon-open]');
+    const closeIcon = toggleBtn.querySelector('[data-icon-close]');
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+      drawer.hidden = isExpanded;
+      openIcon?.classList.toggle('hidden', !isExpanded);
+      closeIcon?.classList.toggle('hidden', isExpanded);
+    });
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        drawer.hidden = true;
+        openIcon?.classList.remove('hidden');
+        closeIcon?.classList.add('hidden');
+      });
+    });
+  }
+</script>

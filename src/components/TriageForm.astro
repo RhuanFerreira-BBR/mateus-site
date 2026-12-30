@@ -1,0 +1,362 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import { getDictionary } from '../content';
+import { SERVICE_ORDER, type Locale, type ServiceKey } from '../lib/urls';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  defaultService?: ServiceKey;
+  theme?: 'dark' | 'light';
+}
+
+const { locale, defaultService = 'immigration', theme = 'dark' } = Astro.props;
+const dict = getDictionary(locale);
+const isDark = theme === 'dark';
+
+const labelClass = isDark
+  ? 'block font-mono text-[11px] tracking-[0.08em] uppercase text-slate-muted mb-2'
+  : 'block font-mono text-[11px] tracking-[0.08em] uppercase text-petrol mb-2';
+
+const inputClass = isDark
+  ? 'w-full border border-slate-line bg-slate-elevated px-3.5 py-3 text-sm text-white placeholder:text-slate-muted/75 focus:border-terracotta focus:outline-none [color-scheme:dark]'
+  : 'w-full border border-limestone bg-folio px-3.5 py-3 text-sm text-slate-ink placeholder:text-ink-muted/75 focus:border-terracotta focus:outline-none';
+
+const optionClass = isDark ? 'bg-slate-ink text-plaster' : 'bg-folio text-slate-ink';
+---
+
+<div
+  class:list={[
+    'border p-6 md:p-8',
+    isDark
+      ? 'border-slate-line bg-slate-elevated/60 text-plaster'
+      : 'border-limestone bg-folio text-slate-ink elevated-folio',
+  ]}
+  data-triage-root
+  data-endpoint={SITE_CONFIG.formEndpoint}
+  data-telegram-base={SITE_CONFIG.telegramUrl}
+  data-locale={locale}
+  data-validation-msg={dict.form.validationMissing}
+  data-copied-label={dict.form.copiedLabel}
+  data-copy-label={dict.form.copySummaryLabel}
+  data-success-title={dict.form.successTitle}
+  data-success-body={dict.form.successBody}
+  data-fallback-title={dict.form.fallbackReadyTitle}
+  data-fallback-body={dict.form.fallbackReadyBody}
+  data-error-title={dict.form.errorTitle}
+  data-error-body={dict.form.errorBody}
+>
+  <form class="space-y-5" data-triage-form novalidate>
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div>
+        <label for="triage-area" class={labelClass}>{dict.form.areaLabel}</label>
+        <select id="triage-area" name="area" class={inputClass} data-triage-area-select>
+          {
+            SERVICE_ORDER.map((key) => {
+              const svc = dict.services[key];
+              return (
+                <option value={key} selected={key === defaultService} class={optionClass}>
+                  {svc.code} · {svc.title}
+                </option>
+              );
+            })
+          }
+        </select>
+      </div>
+
+      <div>
+        <label for="triage-profile" class={labelClass}>{dict.form.profileLabel}</label>
+        <select id="triage-profile" name="profile" class={inputClass}>
+          {
+            dict.form.profiles.map((opt) => (
+              <option value={opt.value} class={optionClass}>{opt.label}</option>
+            ))
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div>
+        <label for="triage-name" class={labelClass}>{dict.form.nameLabel}</label>
+        <input
+          id="triage-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          placeholder={dict.form.namePlaceholder}
+          class={inputClass}
+        />
+      </div>
+
+      <div>
+        <label for="triage-contact" class={labelClass}>{dict.form.contactLabel}</label>
+        <input
+          id="triage-contact"
+          name="contact"
+          type="text"
+          autocomplete="email"
+          required
+          placeholder={dict.form.contactPlaceholder}
+          class={inputClass}
+        />
+      </div>
+    </div>
+
+    <div>
+      <label for="triage-channel" class={labelClass}>{dict.form.channelLabel}</label>
+      <select id="triage-channel" name="channel" class={inputClass}>
+        {
+          dict.form.channels.map((opt) => (
+            <option value={opt.value} class={optionClass}>{opt.label}</option>
+          ))
+        }
+      </select>
+    </div>
+
+    <div>
+      <label for="triage-summary" class={labelClass}>{dict.form.summaryLabel}</label>
+      <textarea
+        id="triage-summary"
+        name="summary"
+        rows="4"
+        required
+        placeholder={dict.form.summaryPlaceholder}
+        class={inputClass}
+      ></textarea>
+    </div>
+
+    <label
+      class:list={[
+        'flex cursor-pointer items-start gap-3 text-xs leading-relaxed',
+        isDark ? 'text-slate-muted' : 'text-ink-muted',
+      ]}
+    >
+      <input
+        type="checkbox"
+        name="consent"
+        required
+        class="mt-0.5 h-4 w-4 shrink-0 accent-terracotta"
+      />
+      <span>{dict.form.consentLabel}</span>
+    </label>
+
+    <div
+      hidden
+      role="alert"
+      data-triage-error
+      class:list={[
+        'border px-4 py-3 text-sm',
+        isDark
+          ? 'border-terracotta bg-terracotta/15 text-plaster'
+          : 'border-terracotta bg-terracotta/10 text-slate-ink',
+      ]}
+    >
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 pt-1">
+      <button
+        type="submit"
+        data-triage-submit
+        class="inline-flex items-center justify-center gap-2.5 bg-terracotta px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        <span data-submit-text>
+          {SITE_CONFIG.formEndpoint ? dict.form.submitLabel : dict.form.telegramFallbackLabel}
+        </span>
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </button>
+
+      <a
+        href={SITE_CONFIG.telegramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class:list={[
+          'inline-flex items-center gap-2 border px-5 py-3.5 text-sm font-medium transition-colors',
+          isDark
+            ? 'border-slate-line text-plaster hover:border-terracotta hover:text-white'
+            : 'border-slate-ink text-slate-ink hover:bg-slate-ink hover:text-plaster',
+        ]}
+      >
+        <Icon name="telegram" class="h-4 w-4" />
+        <span>{dict.common.chatTelegram}</span>
+      </a>
+    </div>
+  </form>
+
+  <div
+    hidden
+    aria-live="polite"
+    data-triage-result
+    class:list={[
+      'mt-6 border p-5',
+      isDark
+        ? 'border-terracotta/70 bg-slate-ink text-plaster'
+        : 'border-petrol bg-plaster text-slate-ink',
+    ]}
+  >
+    <p class="font-display text-lg font-semibold" data-result-title>{dict.form.fallbackReadyTitle}</p>
+    <p
+      class:list={['mt-1.5 text-sm leading-relaxed', isDark ? 'text-slate-muted' : 'text-ink-muted']}
+      data-result-body
+    >
+      {dict.form.fallbackReadyBody}
+    </p>
+    <div class="mt-4 flex flex-wrap items-center gap-3">
+      <a
+        href={SITE_CONFIG.telegramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-result-telegram
+        class="inline-flex items-center gap-2 bg-terracotta px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover"
+      >
+        <Icon name="telegram" class="h-4 w-4" />
+        <span>{dict.form.openTelegramPrepared}</span>
+      </a>
+      <button
+        type="button"
+        data-result-copy
+        class:list={[
+          'inline-flex items-center gap-2 border px-4 py-2.5 text-sm font-medium transition-colors',
+          isDark
+            ? 'border-slate-line text-plaster hover:border-terracotta'
+            : 'border-slate-ink text-slate-ink hover:bg-slate-ink hover:text-plaster',
+        ]}
+      >
+        <Icon name="copy" class="h-4 w-4" />
+        <span data-copy-text>{dict.form.copySummaryLabel}</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-triage-root]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-triage-form]');
+    const errorBox = root.querySelector<HTMLElement>('[data-triage-error]');
+    const resultBox = root.querySelector<HTMLElement>('[data-triage-result]');
+    const resultTitle = root.querySelector<HTMLElement>('[data-result-title]');
+    const resultBody = root.querySelector<HTMLElement>('[data-result-body]');
+    const resultTelegram = root.querySelector<HTMLAnchorElement>('[data-result-telegram]');
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-result-copy]');
+    const copyText = root.querySelector<HTMLElement>('[data-copy-text]');
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-triage-submit]');
+
+    if (!form || !errorBox || !resultBox || !resultTelegram) return;
+
+    const endpoint = root.dataset.endpoint || '';
+    const telegramBase = root.dataset.telegramBase || 'https://t.me/mateus_szczepanski';
+    const validationMsg = root.dataset.validationMsg || '';
+    const copiedLabel = root.dataset.copiedLabel || 'Copied';
+    const copyLabel = root.dataset.copyLabel || 'Copy';
+    const successTitle = root.dataset.successTitle || '';
+    const successBody = root.dataset.successBody || '';
+    const fallbackTitle = root.dataset.fallbackTitle || '';
+    const fallbackBody = root.dataset.fallbackBody || '';
+    const errorTitle = root.dataset.errorTitle || '';
+    const errorBody = root.dataset.errorBody || '';
+
+    const setResultCopy = (title: string, body: string) => {
+      if (resultTitle) resultTitle.textContent = title;
+      if (resultBody) resultBody.textContent = body;
+    };
+
+    let lastPreparedMessage = '';
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorBox.hidden = true;
+      resultBox.hidden = true;
+
+      const data = new FormData(form);
+      const areaSelect = form.querySelector<HTMLSelectElement>('select[name="area"]');
+      const profileSelect = form.querySelector<HTMLSelectElement>('select[name="profile"]');
+      const channelSelect = form.querySelector<HTMLSelectElement>('select[name="channel"]');
+
+      const areaLabel = areaSelect?.selectedOptions[0]?.textContent?.trim() || String(data.get('area') || '');
+      const profileLabel =
+        profileSelect?.selectedOptions[0]?.textContent?.trim() || String(data.get('profile') || '');
+      const channelLabel =
+        channelSelect?.selectedOptions[0]?.textContent?.trim() || String(data.get('channel') || '');
+      const name = String(data.get('name') || '').trim();
+      const contact = String(data.get('contact') || '').trim();
+      const summary = String(data.get('summary') || '').trim();
+      const consent = data.get('consent') === 'on';
+
+      if (!name || !contact || !summary || !consent) {
+        errorBox.textContent = validationMsg;
+        errorBox.hidden = false;
+        return;
+      }
+
+      lastPreparedMessage = [
+        `[${areaLabel}]`,
+        `Nome / Name: ${name}`,
+        `Perfil / Profile: ${profileLabel}`,
+        `Contato / Contact (${channelLabel}): ${contact}`,
+        `Resumo / Summary: ${summary}`,
+      ].join('\n');
+
+      const preparedTelegramHref = `${telegramBase}?text=${encodeURIComponent(lastPreparedMessage)}`;
+      resultTelegram.href = preparedTelegramHref;
+
+      if (endpoint) {
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              area: areaLabel,
+              profile: profileLabel,
+              channel: channelLabel,
+              name,
+              contact,
+              summary,
+              locale: root.dataset.locale,
+            }),
+          });
+          if (!response.ok) throw new Error('HTTP error');
+          setResultCopy(successTitle, successBody);
+          resultBox.hidden = false;
+          form.reset();
+        } catch {
+          setResultCopy(errorTitle, errorBody);
+          resultBox.hidden = false;
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      } else {
+        setResultCopy(fallbackTitle, fallbackBody);
+        resultBox.hidden = false;
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    if (copyBtn && copyText) {
+      copyBtn.addEventListener('click', async () => {
+        if (!lastPreparedMessage) return;
+        try {
+          await navigator.clipboard.writeText(lastPreparedMessage);
+          copyText.textContent = copiedLabel;
+          window.setTimeout(() => {
+            copyText.textContent = copyLabel;
+          }, 2200);
+        } catch {
+          // Clipboard unavailable
+        }
+      });
+    }
+
+    window.addEventListener('triage:select-area', (ev: Event) => {
+      const customEvent = ev as CustomEvent<{ key?: string }>;
+      const select = root.querySelector<HTMLSelectElement>('[data-triage-area-select]');
+      if (select && customEvent.detail?.key) {
+        select.value = customEvent.detail.key;
+      }
+    });
+  });
+</script>

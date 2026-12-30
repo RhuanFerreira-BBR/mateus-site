@@ -1,0 +1,59 @@
+---
+import { getDictionary } from '../content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPageAlternates, getPagePath, withBase, type Locale } from '../lib/urls';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const pagePath = getPagePath(locale, 'privacy');
+const alternates = getPageAlternates('privacy');
+
+const breadcrumbs = [
+  { name: dict.common.breadcrumbHome, path: getPagePath(locale, 'home') },
+  { name: dict.privacyPage.h1, path: pagePath },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  pagePath={pagePath}
+  activeNav="privacy"
+  alternates={alternates}
+  title={dict.privacyPage.seoTitle}
+  description={dict.privacyPage.metaDescription}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="bg-plaster">
+    <div class="mx-auto max-w-[1440px] px-5 py-12 md:px-10 lg:px-14 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-8 flex items-center gap-2 font-mono text-xs text-petrol">
+        <a href={withBase(getPagePath(locale, 'home'))} class="hover:text-terracotta-ink">
+          {dict.common.breadcrumbHome}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-ink">{dict.privacyPage.h1}</span>
+      </nav>
+
+      <h1 class="font-display text-4xl font-semibold tracking-[-0.02em] text-slate-ink sm:text-5xl">
+        {dict.privacyPage.h1}
+      </h1>
+      <p class="mt-4 max-w-[64ch] text-lg leading-relaxed text-ink-muted">
+        {dict.privacyPage.lead}
+      </p>
+
+      <div class="mt-10 max-w-3xl divide-y divide-limestone border-y border-limestone">
+        {
+          dict.privacyPage.sections.map((sec) => (
+            <article class="py-7">
+              <h2 class="font-display text-2xl font-semibold text-slate-ink">{sec.heading}</h2>
+              <p class="mt-3 text-base leading-relaxed text-ink-muted">{sec.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

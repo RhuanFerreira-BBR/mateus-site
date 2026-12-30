@@ -1,0 +1,242 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import { getDictionary } from '../content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  buildTelegramUrl,
+  getPagePath,
+  getServiceAlternates,
+  getServicePath,
+  SERVICE_ORDER,
+  withBase,
+  type Locale,
+  type ServiceKey,
+} from '../lib/urls';
+import FaqAccordion from './FaqAccordion.astro';
+import Icon from './Icon.astro';
+import TriageForm from './TriageForm.astro';
+
+interface Props {
+  locale: Locale;
+  serviceKey: ServiceKey;
+}
+
+const { locale, serviceKey } = Astro.props;
+const dict = getDictionary(locale);
+const svc = dict.services[serviceKey];
+const pagePath = getServicePath(locale, serviceKey);
+const alternates = getServiceAlternates(serviceKey);
+
+const breadcrumbs = [
+  { name: dict.common.breadcrumbHome, path: getPagePath(locale, 'home') },
+  { name: svc.title, path: pagePath },
+];
+
+const relatedServices = SERVICE_ORDER.filter((k) => k !== serviceKey).slice(0, 3);
+const telegramUrl = buildTelegramUrl(svc.telegramPrefill);
+---
+
+<BaseLayout
+  locale={locale}
+  pagePath={pagePath}
+  activeNav="services"
+  activeTrackLabel={`${svc.code} · ${svc.shortTitle}`}
+  alternates={alternates}
+  title={svc.seoTitle}
+  description={svc.metaDescription}
+  breadcrumbs={breadcrumbs}
+  faq={svc.faqs}
+  serviceSchema={{
+    name: svc.title,
+    description: svc.answerFirst,
+    serviceType: svc.serviceType,
+  }}
+>
+  <section class="border-b border-limestone bg-plaster">
+    <div class="mx-auto max-w-[1440px] px-5 py-12 md:px-10 lg:px-14 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-8 flex flex-wrap items-center gap-2 font-mono text-xs text-petrol">
+        <a href={withBase(getPagePath(locale, 'home'))} class="hover:text-terracotta-ink">
+          {dict.common.breadcrumbHome}
+        </a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase(`${getPagePath(locale, 'home')}#servicos`)} class="hover:text-terracotta-ink">
+          {dict.common.breadcrumbServices}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-ink tabular">{svc.code} · {svc.shortTitle}</span>
+      </nav>
+
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-8">
+          <h1 class="font-display text-4xl leading-[1.08] font-semibold tracking-[-0.02em] text-slate-ink sm:text-5xl">
+            {svc.title}
+          </h1>
+
+          <div class="mt-6 border border-limestone border-t-[3px] border-t-petrol bg-folio p-6">
+            <p class="max-w-[68ch] text-base leading-relaxed text-slate-ink sm:text-[17px]">
+              {svc.answerFirst}
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-limestone pt-3.5 font-mono text-[11px] tracking-[0.06em] text-petrol uppercase tabular">
+              <span>{svc.scopeTag}</span>
+              <span>{SITE_CONFIG.oab}</span>
+              <span>PT-BR · EN · RU</span>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-terracotta px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-terracotta-hover"
+            >
+              <Icon name="telegram" class="h-4 w-4" />
+              <span>{dict.home.routerTelegramCtaPrefix} {svc.shortTitle}</span>
+            </a>
+
+            <a
+              href="#triagem"
+              class="inline-flex items-center gap-2 bg-slate-ink px-6 py-3.5 text-sm font-medium text-plaster transition-colors hover:bg-petrol"
+            >
+              <span>{dict.home.routerFormCta}</span>
+              <Icon name="arrow-right" class="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <aside class="border border-slate-line bg-slate-ink p-6 text-plaster lg:col-span-4">
+          <p class="font-mono text-[11px] tracking-[0.08em] text-terracotta-soft uppercase">
+            {svc.code} · {dict.regionLabel}
+          </p>
+          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-plaster">
+            {
+              svc.audienceBullets.map((bullet) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="check" class="mt-1 h-4 w-4 shrink-0 text-terracotta-soft" />
+                  <span>{bullet}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-5 border-t border-slate-line pt-4 text-xs leading-relaxed text-slate-muted">
+            {svc.oabScopeNote}
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-limestone bg-folio">
+    <div class="mx-auto max-w-[1440px] px-5 py-14 md:px-10 lg:px-14 lg:py-20">
+      <div class="overflow-x-auto border border-limestone">
+        <table class="w-full min-w-[640px] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-slate-line bg-slate-ink text-plaster">
+              <th class="px-5 py-4 font-mono text-xs font-medium tracking-[0.07em] uppercase">
+                {svc.tableHeaders.scenario}
+              </th>
+              <th class="px-5 py-4 font-mono text-xs font-medium tracking-[0.07em] uppercase">
+                {svc.tableHeaders.pathway}
+              </th>
+              <th class="px-5 py-4 font-mono text-xs font-medium tracking-[0.07em] uppercase">
+                {svc.tableHeaders.focus}
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-limestone text-sm">
+            {
+              svc.scenarios.map((row, idx) => (
+                <tr class={idx % 2 === 1 ? 'bg-plaster/50' : 'bg-folio'}>
+                  <td class="px-5 py-4 font-semibold text-slate-ink">{row.scenario}</td>
+                  <td class="px-5 py-4 font-mono text-xs text-petrol">{row.pathway}</td>
+                  <td class="px-5 py-4 leading-relaxed text-ink-muted">{row.focus}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-slate-line bg-slate-ink text-plaster">
+    <div class="mx-auto max-w-[1440px] px-5 py-16 md:px-10 lg:px-14 lg:py-20">
+      <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">
+        {svc.processTitle}
+      </h2>
+
+      <ol class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        {
+          svc.processSteps.map((step) => (
+            <li class="border-t border-slate-line pt-5">
+              <span class="font-mono text-xs text-terracotta-soft tabular">{step.step}</span>
+              <h3 class="mt-2 font-display text-xl font-semibold text-white">{step.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-muted">{step.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="border-b border-limestone bg-plaster">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14 lg:py-20">
+      <div class="lg:col-span-4">
+        <h2 class="font-display text-3xl font-semibold text-slate-ink">{svc.faqTitle}</h2>
+        <p class="mt-4 text-sm leading-relaxed text-ink-muted">{svc.oabScopeNote}</p>
+      </div>
+      <div class="lg:col-span-8">
+        <FaqAccordion items={svc.faqs} />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-limestone bg-folio">
+    <div class="mx-auto max-w-[1440px] px-5 py-14 md:px-10 lg:px-14">
+      <h2 class="font-display text-2xl font-semibold text-slate-ink">
+        {dict.common.relatedServicesHeading}
+      </h2>
+
+      <div class="mt-6 grid grid-cols-1 divide-y divide-limestone border-y border-limestone md:grid-cols-3 md:divide-x md:divide-y-0">
+        {
+          relatedServices.map((key) => {
+            const rel = dict.services[key];
+            return (
+              <a
+                href={withBase(getServicePath(locale, key))}
+                class="group flex flex-col justify-between p-6 transition-colors hover:bg-plaster/60"
+              >
+                <div>
+                  <span class="font-mono text-xs text-terracotta-ink tabular">{rel.code}</span>
+                  <h3 class="mt-2 font-display text-xl font-semibold text-slate-ink group-hover:text-terracotta-ink">
+                    {rel.title}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-muted">{rel.summary}</p>
+                </div>
+                <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-petrol group-hover:text-terracotta-ink">
+                  <span>{dict.common.readMore}</span>
+                  <Icon name="arrow-right" class="h-3.5 w-3.5" />
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="triagem" class="bg-slate-ink text-plaster">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-5 py-16 md:px-10 lg:grid-cols-12 lg:px-14 lg:py-20">
+      <div class="lg:col-span-5">
+        <h2 class="font-display text-3xl font-semibold text-white">{dict.home.triageHeading}</h2>
+        <p class="mt-4 text-base leading-relaxed text-slate-muted">{dict.home.triageLead}</p>
+        <p class="mt-5 border border-slate-line bg-slate-elevated p-4 text-xs leading-relaxed text-slate-muted">
+          {dict.home.triageEthicalNote}
+        </p>
+      </div>
+      <div class="lg:col-span-7">
+        <TriageForm locale={locale} defaultService={serviceKey} theme="dark" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

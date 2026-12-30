@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPageAlternates, getPagePath, withBase } from '../lib/urls';
+
+const alternates = getPageAlternates('home');
+---
+
+<BaseLayout
+  locale="pt"
+  pagePath="/404/"
+  activeNav="home"
+  alternates={alternates}
+  title="404 — Página não encontrada | Mateus Szczepanski"
+  description="Página não encontrada. Selecione o idioma desejado para retornar à consultoria jurídica de Mateus Szczepanski (OAB/RS 117.903)."
+  noindex={true}
+>
+  <section class="bg-plaster">
+    <div class="mx-auto max-w-[1440px] px-5 py-20 md:px-10 lg:px-14 lg:py-28">
+      <p class="font-mono text-sm text-terracotta-ink tabular">404</p>
+      <h1 class="mt-3 font-display text-4xl font-semibold text-slate-ink sm:text-5xl">
+        Página não encontrada · Page not found · Страница не найдена
+      </h1>
+      <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-ink-muted">
+        Escolha seu idioma para retornar ao índice principal de consultoria jurídica.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={withBase(getPagePath('pt', 'home'))}
+          class="bg-terracotta px-6 py-3.5 text-sm font-semibold text-white hover:bg-terracotta-hover"
+        >
+          Início (PT-BR)
+        </a>
+        <a
+          href={withBase(getPagePath('en', 'home'))}
+          class="bg-slate-ink px-6 py-3.5 text-sm font-medium text-plaster hover:bg-petrol"
+        >
+          Home (EN)
+        </a>
+        <a
+          href={withBase(getPagePath('ru', 'home'))}
+          class="border border-slate-ink px-6 py-3.5 text-sm font-medium text-slate-ink hover:bg-slate-ink hover:text-plaster"
+        >
+          Главная (RU)
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

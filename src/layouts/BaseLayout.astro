@@ -1,0 +1,139 @@
+---
+import '../styles/global.css';
+import { SITE_CONFIG } from '../config/site';
+import { getDictionary } from '../content';
+import { buildSchemaGraph, type BreadcrumbItem, type FaqEntry } from '../lib/schema';
+import {
+  absoluteUrl,
+  HREFLANG,
+  LOCALES,
+  OG_LOCALE,
+  withBase,
+  type AlternateLinks,
+  type Locale,
+  type PageKey,
+} from '../lib/urls';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  locale: Locale;
+  pagePath: string;
+  activeNav: PageKey | 'services';
+  activeTrackLabel?: string;
+  alternates: AlternateLinks;
+  title: string;
+  description: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faq?: FaqEntry[];
+  serviceSchema?: {
+    name: string;
+    description: string;
+    serviceType: string;
+  };
+  noindex?: boolean;
+}
+
+const {
+  locale,
+  pagePath,
+  activeNav,
+  activeTrackLabel,
+  alternates,
+  title,
+  description,
+  breadcrumbs,
+  faq,
+  serviceSchema,
+  noindex = false,
+} = Astro.props;
+
+const dict = getDictionary(locale);
+const canonical = absoluteUrl(pagePath, Astro.site);
+const ogImage = absoluteUrl(SITE_CONFIG.portraitPath, Astro.site);
+const schemaGraph = buildSchemaGraph({
+  locale,
+  pagePath,
+  title,
+  description,
+  site: Astro.site,
+  breadcrumbs,
+  faq,
+  service: serviceSchema,
+});
+---
+
+<!doctype html>
+<html lang={HREFLANG[locale]}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={`${SITE_CONFIG.legalName} — ${SITE_CONFIG.oab}`} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
+    <meta name="theme-color" content="#141A21" />
+
+    <link rel="icon" type="image/svg+xml" href={withBase(SITE_CONFIG.faviconPath)} />
+    <link rel="canonical" href={canonical} />
+
+    {
+      LOCALES.map((lang) => (
+        <link rel="alternate" hreflang={HREFLANG[lang]} href={absoluteUrl(alternates[lang], Astro.site)} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={absoluteUrl(alternates.en, Astro.site)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONFIG.shortName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    {
+      LOCALES.filter((lang) => lang !== locale).map((lang) => (
+        <meta property="og:locale:alternate" content={OG_LOCALE[lang]} />
+      ))
+    }
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${dict.attorneyDisplayName} — ${SITE_CONFIG.oab}`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;0,700;1,500&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-terracotta focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      {dict.skipToContent}
+    </a>
+
+    <Header
+      locale={locale}
+      activeNav={activeNav}
+      activeTrackLabel={activeTrackLabel}
+      alternates={alternates}
+    />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer locale={locale} />
+  </body>
+</html>

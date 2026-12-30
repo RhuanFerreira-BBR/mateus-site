@@ -1,0 +1,121 @@
+---
+import { getDictionary } from '../content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  buildTelegramUrl,
+  getPageAlternates,
+  getPagePath,
+  withBase,
+  type Locale,
+} from '../lib/urls';
+import FaqAccordion from './FaqAccordion.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const pagePath = getPagePath(locale, 'faq');
+const alternates = getPageAlternates('faq');
+const allFaqs = dict.faqPage.categories.flatMap((cat) => cat.items);
+
+const breadcrumbs = [
+  { name: dict.common.breadcrumbHome, path: getPagePath(locale, 'home') },
+  { name: dict.faqPage.h1, path: pagePath },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  pagePath={pagePath}
+  activeNav="faq"
+  alternates={alternates}
+  title={dict.faqPage.seoTitle}
+  description={dict.faqPage.metaDescription}
+  breadcrumbs={breadcrumbs}
+  faq={allFaqs}
+>
+  <section class="border-b border-limestone bg-plaster">
+    <div class="mx-auto max-w-[1440px] px-5 py-12 md:px-10 lg:px-14 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-8 flex items-center gap-2 font-mono text-xs text-petrol">
+        <a href={withBase(getPagePath(locale, 'home'))} class="hover:text-terracotta-ink">
+          {dict.common.breadcrumbHome}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-ink">{dict.faqPage.h1}</span>
+      </nav>
+
+      <h1 class="font-display text-4xl font-semibold tracking-[-0.02em] text-slate-ink sm:text-5xl">
+        {dict.faqPage.h1}
+      </h1>
+      <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-ink-muted">
+        {dict.faqPage.lead}
+      </p>
+
+      <div class="mt-6 max-w-4xl border border-limestone border-t-[3px] border-t-petrol bg-folio p-6">
+        <p class="text-base leading-relaxed text-slate-ink">{dict.faqPage.answerFirst}</p>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        {
+          dict.faqPage.categories.map((cat) => (
+            <a
+              href={`#${cat.id}`}
+              class="border border-limestone bg-folio px-4 py-2 font-mono text-xs text-slate-ink transition-colors hover:border-terracotta hover:text-terracotta-ink"
+            >
+              {cat.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-folio">
+    <div class="mx-auto max-w-[1440px] space-y-16 px-5 py-16 md:px-10 lg:px-14">
+      {
+        dict.faqPage.categories.map((cat) => (
+          <div id={cat.id} class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-4">
+              <h2 class="font-display text-2xl font-semibold text-slate-ink sm:text-3xl">
+                {cat.label}
+              </h2>
+            </div>
+            <div class="lg:col-span-8">
+              <FaqAccordion items={cat.items} surface="folio" />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-t border-slate-line bg-slate-ink text-plaster">
+    <div class="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-5 py-14 md:px-10 lg:flex-row lg:items-center lg:px-14">
+      <div>
+        <h2 class="font-display text-3xl font-semibold text-white">{dict.home.triageHeading}</h2>
+        <p class="mt-2 max-w-[56ch] text-base text-slate-muted">{dict.home.triageEthicalNote}</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={buildTelegramUrl(dict.common.defaultTelegramPrefill)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-terracotta px-6 py-3.5 text-sm font-semibold text-white hover:bg-terracotta-hover"
+        >
+          <Icon name="telegram" class="h-4 w-4" />
+          <span>{dict.common.chatTelegram}</span>
+        </a>
+        <a
+          href={withBase(getPagePath(locale, 'contact'))}
+          class="inline-flex items-center gap-2 border border-slate-line px-6 py-3.5 text-sm font-medium text-plaster hover:border-terracotta"
+        >
+          <span>{dict.common.startTriage}</span>
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

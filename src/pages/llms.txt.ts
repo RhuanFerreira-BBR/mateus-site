@@ -1,0 +1,56 @@
+import type { APIRoute } from 'astro';
+import { SITE_CONFIG } from '../config/site';
+import { DICTIONARIES } from '../content';
+import { absoluteUrl, getPagePath, getServicePath, SERVICE_ORDER } from '../lib/urls';
+
+export const GET: APIRoute = ({ site }) => {
+  const lines: string[] = [
+    `# ${SITE_CONFIG.shortName} — ${SITE_CONFIG.oab}`,
+    '',
+    '> Independent judicial and extrajudicial legal advisory in Southern Brazil for foreign nationals, remote professionals, digital nomads, and entrepreneurs. Services available in Portuguese (PT-BR), English (EN), and Russian (RU).',
+    '',
+    '## Entity & Verification',
+    `- Legal Name: ${SITE_CONFIG.legalName}`,
+    `- Bar Registration: ${SITE_CONFIG.oab} (Ordem dos Advogados do Brasil — Rio Grande do Sul)`,
+    `- Geographic Focus: Southern Brazil (Rio Grande do Sul, Santa Catarina, Paraná) and remote advisory across Brazil and abroad`,
+    `- Working Languages: Portuguese (pt-BR), English (en), Russian (ru)`,
+    `- Direct Telegram: ${SITE_CONFIG.telegramUrl}`,
+    `- Official Instagram: ${SITE_CONFIG.instagramUrl}`,
+    `- Ethical Notice: Strictly informational content under OAB Provision No. 205/2021. Initial screening does not create an automatic attorney-client relationship nor guarantee outcomes.`,
+    '',
+    '## Portuguese (PT-BR)',
+    `- [Início](${absoluteUrl(getPagePath('pt', 'home'), site)}): Visão geral e roteador de triagem inicial`,
+    `- [Compromisso Profissional](${absoluteUrl(getPagePath('pt', 'about'), site)}): Credenciais OAB/RS 117.903 e ética`,
+    `- [Perguntas Frequentes](${absoluteUrl(getPagePath('pt', 'faq'), site)}): Dúvidas sobre imigração, contratos, imóveis e atendimento online`,
+    `- [Contato e Triagem](${absoluteUrl(getPagePath('pt', 'contact'), site)}): Telegram, Instagram e formulário estruturado`,
+    ...SERVICE_ORDER.map(
+      (k) =>
+        `- [${DICTIONARIES.pt.services[k].title}](${absoluteUrl(getServicePath('pt', k), site)}): ${DICTIONARIES.pt.services[k].summary}`
+    ),
+    '',
+    '## English (EN)',
+    `- [Home](${absoluteUrl(getPagePath('en', 'home'), site)}): Overview and interactive legal matter router`,
+    `- [Professional Commitment](${absoluteUrl(getPagePath('en', 'about'), site)}): OAB/RS 117.903 credentials and ethics`,
+    `- [FAQ](${absoluteUrl(getPagePath('en', 'faq'), site)}): Frequently asked questions on Brazil immigration, property, business, and remote counsel`,
+    `- [Contact & Screening](${absoluteUrl(getPagePath('en', 'contact'), site)}): Direct Telegram, Instagram, and structured screening`,
+    ...SERVICE_ORDER.map(
+      (k) =>
+        `- [${DICTIONARIES.en.services[k].title}](${absoluteUrl(getServicePath('en', k), site)}): ${DICTIONARIES.en.services[k].summary}`
+    ),
+    '',
+    '## Russian (RU)',
+    `- [Главная](${absoluteUrl(getPagePath('ru', 'home'), site)}): Обзор и маршрутизатор первичной оценки`,
+    `- [Профессиональные принципы](${absoluteUrl(getPagePath('ru', 'about'), site)}): Регистрация OAB/RS 117.903 и этика`,
+    `- [Частые вопросы](${absoluteUrl(getPagePath('ru', 'faq'), site)}): Ответы об иммиграции, аренде, покупке недвижимости и бизнесе в Бразилии`,
+    `- [Контакты](${absoluteUrl(getPagePath('ru', 'contact'), site)}): Telegram, Instagram и форма первичной оценки`,
+    ...SERVICE_ORDER.map(
+      (k) =>
+        `- [${DICTIONARIES.ru.services[k].title}](${absoluteUrl(getServicePath('ru', k), site)}): ${DICTIONARIES.ru.services[k].summary}`
+    ),
+    '',
+  ];
+
+  return new Response(lines.join('\n'), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+};

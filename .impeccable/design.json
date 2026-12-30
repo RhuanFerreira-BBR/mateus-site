@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T01:00:00Z",
+  "title": "Design System: Mateus Szczepanski — Consular Wayfinding",
+  "extensions": {
+    "colorMeta": {
+      "terracotta": {
+        "role": "primary",
+        "displayName": "Signal Terracotta",
+        "canonical": "#b8432e",
+        "tonalRamp": [
+          "oklch(22% 0.06 28)",
+          "oklch(32% 0.10 28)",
+          "oklch(42% 0.13 28)",
+          "oklch(52% 0.15 28)",
+          "oklch(62% 0.14 28)",
+          "oklch(74% 0.10 28)",
+          "oklch(86% 0.05 28)",
+          "oklch(95% 0.02 28)"
+        ]
+      },
+      "terracotta-hover": {
+        "role": "primary",
+        "displayName": "Terracotta Hover",
+        "canonical": "#9a3523",
+        "tonalRamp": [
+          "oklch(20% 0.06 27)",
+          "oklch(30% 0.10 27)",
+          "oklch(40% 0.13 27)",
+          "oklch(46% 0.14 27)",
+          "oklch(58% 0.13 27)",
+          "oklch(72% 0.09 27)",
+          "oklch(85% 0.04 27)",
+          "oklch(95% 0.015 27)"
+        ]
+      },
+      "terracotta-ink": {
+        "role": "primary",
+        "displayName": "Terracotta Ink",
+        "canonical": "#9c3523",
+        "tonalRamp": [
+          "oklch(20% 0.06 27)",
+          "oklch(30% 0.10 27)",
+          "oklch(40% 0.13 27)",
+          "oklch(47% 0.14 27)",
+          "oklch(59% 0.13 27)",
+          "oklch(73% 0.09 27)",
+          "oklch(86% 0.04 27)",
+          "oklch(95% 0.015 27)"
+        ]
+      },
+      "terracotta-soft": {
+        "role": "primary",
+        "displayName": "Terracotta Soft",
+        "canonical": "#f09988",
+        "tonalRamp": [
+          "oklch(22% 0.05 29)",
+          "oklch(34% 0.08 29)",
+          "oklch(48% 0.11 29)",
+          "oklch(62% 0.12 29)",
+          "oklch(74% 0.11 29)",
+          "oklch(82% 0.08 29)",
+          "oklch(90% 0.04 29)",
+          "oklch(96% 0.015 29)"
+        ]
+      },
+      "petrol": {
+        "role": "secondary",
+        "displayName": "Petrol Slate",
+        "canonical": "#264653",
+        "tonalRamp": [
+          "oklch(18% 0.03 220)",
+          "oklch(27% 0.045 220)",
+          "oklch(37% 0.05 220)",
+          "oklch(48% 0.05 220)",
+          "oklch(60% 0.045 220)",
+          "oklch(74% 0.035 220)",
+          "oklch(86% 0.02 220)",
+          "oklch(95% 0.01 220)"
+        ]
+      },
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#141a21",
+        "tonalRamp": [
+          "oklch(16% 0.012 245)",
+          "oklch(21% 0.016 245)",
+          "oklch(30% 0.018 245)",
+          "oklch(42% 0.018 245)",
+          "oklch(56% 0.016 245)",
+          "oklch(72% 0.012 245)",
+          "oklch(86% 0.008 245)",
+          "oklch(95% 0.004 245)"
+        ]
+      },
+      "slate-elevated": {
+        "role": "neutral",
+        "displayName": "Slate Elevated",
+        "canonical": "#1b232c",
+        "tonalRamp": [
+          "oklch(18% 0.014 245)",
+          "oklch(25% 0.018 245)",
+          "oklch(34% 0.02 245)",
+          "oklch(46% 0.018 245)",
+          "oklch(60% 0.016 245)",
+          "oklch(74% 0.012 245)",
+          "oklch(87% 0.008 245)",
+          "oklch(95% 0.004 245)"
+        ]
+      },
+      "slate-line": {
+        "role": "neutral",
+        "displayName": "Slate Line",
+        "canonical": "#2a3642",
+        "tonalRamp": [
+          "oklch(20% 0.016 242)",
+          "oklch(28% 0.02 242)",
+          "oklch(33% 0.024 242)",
+          "oklch(46% 0.022 242)",
+          "oklch(60% 0.018 242)",
+          "oklch(75% 0.014 242)",
+          "oklch(87% 0.008 242)",
+          "oklch(95% 0.004 242)"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#b8c5ce",
+        "tonalRamp": [
+          "oklch(20% 0.012 232)",
+          "oklch(32% 0.015 232)",
+          "oklch(45% 0.018 232)",
+          "oklch(58% 0.018 232)",
+          "oklch(71% 0.018 232)",
+          "oklch(81% 0.017 232)",
+          "oklch(90% 0.01 232)",
+          "oklch(96% 0.005 232)"
+        ]
+      },
+      "plaster": {
+        "role": "neutral",
+        "displayName": "Ceramic Plaster",
+        "canonical": "#f2f0eb",
+        "tonalRamp": [
+          "oklch(22% 0.008 85)",
+          "oklch(36% 0.01 85)",
+          "oklch(50% 0.012 85)",
+          "oklch(64% 0.012 85)",
+          "oklch(76% 0.011 85)",
+          "oklch(86% 0.01 85)",
+          "oklch(93% 0.008 85)",
+          "oklch(97% 0.005 85)"
+        ]
+      },
+      "plaster-alt": {
+        "role": "neutral",
+        "displayName": "Ceramic Plaster Recessed",
+        "canonical": "#e9e5dc",
+        "tonalRamp": [
+          "oklch(22% 0.01 82)",
+          "oklch(35% 0.012 82)",
+          "oklch(49% 0.014 82)",
+          "oklch(63% 0.014 82)",
+          "oklch(75% 0.013 82)",
+          "oklch(85% 0.012 82)",
+          "oklch(92% 0.011 82)",
+          "oklch(96% 0.006 82)"
+        ]
+      },
+      "folio": {
+        "role": "neutral",
+        "displayName": "White Folio",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(32% 0 0)",
+          "oklch(48% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(78% 0 0)",
+          "oklch(89% 0 0)",
+          "oklch(96% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#3d4954",
+        "tonalRamp": [
+          "oklch(20% 0.015 242)",
+          "oklch(30% 0.019 242)",
+          "oklch(40% 0.021 242)",
+          "oklch(52% 0.02 242)",
+          "oklch(65% 0.017 242)",
+          "oklch(78% 0.013 242)",
+          "oklch(89% 0.008 242)",
+          "oklch(96% 0.004 242)"
+        ]
+      },
+      "limestone": {
+        "role": "neutral",
+        "displayName": "Limestone Hairline",
+        "canonical": "#d4cfc5",
+        "tonalRamp": [
+          "oklch(22% 0.01 80)",
+          "oklch(35% 0.012 80)",
+          "oklch(49% 0.014 80)",
+          "oklch(63% 0.014 80)",
+          "oklch(75% 0.014 80)",
+          "oklch(85% 0.013 80)",
+          "oklch(92% 0.009 80)",
+          "oklch(97% 0.005 80)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1 thesis headings in Brygada 1918 across PT-BR, EN, and RU routes."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major architectural band H2 headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Practice directory ledger titles, commitment pillars, process step titles, and FAQ questions."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Neutral Latin and Cyrillic legal explanations, Answer-First briefs, and UI controls in Golos Text."
+      },
+      "label": {
+        "displayName": "Label / Tabular Mono",
+        "purpose": "OAB credential plates, numbered practice codes (01-06), scope tags, breadcrumbs, locale codes, and form labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "elevated-folio",
+        "value": "0 12px 32px -18px rgba(20, 26, 33, 0.16)",
+        "purpose": "Subtle paper-on-stone lift reserved strictly for primary interactive folios resting on Ceramic Plaster."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-consular",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Decisive architectural deceleration for Matter Router tile switching and surface transitions."
+      },
+      {
+        "name": "duration-panel",
+        "value": "220ms",
+        "purpose": "Background, border, and color transition for interactive Matter Router tiles."
+      },
+      {
+        "name": "duration-elevation",
+        "value": "260ms",
+        "purpose": "Shadow transition on interactive folios."
+      },
+      {
+        "name": "duration-disclosure",
+        "value": "200ms",
+        "purpose": "FAQ accordion chevron 180-degree rotation."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "container-max", "value": "1440px" },
+      { "name": "2xl", "value": "1536px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast Signal Terracotta square conversion action for contextual Telegram and triage submission.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21.5 3.5L2.5 10.75l6.75 2.5L18 7l-6.25 7.5v5.5l3.5-3.25 4.25 3.25L21.5 3.5z\" /></svg><span>Falar no Telegram — Imigração</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: var(--color-terracotta, #b8432e); color: var(--color-folio, #ffffff); font-family: var(--font-sans, 'Golos Text', system-ui, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.25; padding: 12px 20px; border: none; border-radius: 0; cursor: pointer; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background-color: var(--color-terracotta-hover, #9a3523); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-terracotta, #b8432e); outline-offset: 3px; } .ds-icon { width: 16px; height: 16px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Secondary Slate Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Architectural Slate Ink button paired beside the primary CTA to route visitors into structured triage.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><span>Enviar triagem estruturada</span><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\" /><path d=\"m13 6 6 6-6 6\" /></svg></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: var(--color-slate-ink, #141a21); color: var(--color-plaster, #f2f0eb); font-family: var(--font-sans, 'Golos Text', system-ui, sans-serif); font-size: 14px; font-weight: 500; line-height: 1.25; padding: 12px 20px; border: none; border-radius: 0; cursor: pointer; transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { background-color: var(--color-petrol, #264653); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-terracotta, #b8432e); outline-offset: 3px; } .ds-icon { width: 16px; height: 16px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Civic Top Navigation Bar",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "72px sticky Slate Ink bar with 2px Terracotta horizon rule, OAB plate, trilingual locale switcher, and triage CTA.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-header-brand\"><span class=\"ds-wordmark\">Mateus Szczepanski</span><span class=\"ds-oab\">OAB/RS 117.903 · SUL DO BRASIL</span></div><nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link ds-nav-active\" aria-current=\"page\">Áreas</a><a href=\"#\" class=\"ds-nav-link\">Compromisso</a><a href=\"#\" class=\"ds-nav-link\">FAQ</a><a href=\"#\" class=\"ds-nav-link\">Contato</a></nav><div class=\"ds-header-actions\"><div class=\"ds-locales\"><span class=\"ds-locale-active\">PT-BR</span><a href=\"#\" class=\"ds-locale\">EN</a><a href=\"#\" class=\"ds-locale\">RU</a></div><a href=\"#\" class=\"ds-header-cta\">Iniciar triagem</a></div></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; padding: 0 24px; background-color: var(--color-slate-ink, #141a21); color: var(--color-plaster, #f2f0eb); border-bottom: 2px solid var(--color-terracotta, #b8432e); font-family: var(--font-sans, 'Golos Text', system-ui, sans-serif); } .ds-header-brand { display: flex; align-items: baseline; gap: 14px; } .ds-wordmark { font-family: var(--font-display, 'Brygada 1918', Georgia, serif); font-size: 22px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: var(--color-plaster, #f2f0eb); } .ds-oab { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--color-slate-muted, #b8c5ce); } .ds-nav { display: flex; align-items: center; gap: 24px; } .ds-nav-link { padding: 4px 0; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--color-slate-muted, #b8c5ce); transition: color 180ms ease; } .ds-nav-link:hover { color: var(--color-folio, #ffffff); } .ds-nav-active { color: var(--color-folio, #ffffff); border-bottom: 2px solid var(--color-terracotta, #b8432e); } .ds-header-actions { display: flex; align-items: center; gap: 16px; } .ds-locales { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 12px; letter-spacing: 0.06em; } .ds-locale { padding-bottom: 2px; color: var(--color-slate-muted, #b8c5ce); text-decoration: none; } .ds-locale:hover { color: var(--color-folio, #ffffff); } .ds-locale-active { padding-bottom: 2px; color: var(--color-folio, #ffffff); font-weight: 600; border-bottom: 2px solid var(--color-terracotta, #b8432e); } .ds-header-cta { display: inline-flex; align-items: center; padding: 10px 16px; background-color: var(--color-terracotta, #b8432e); color: var(--color-folio, #ffffff); font-size: 13px; font-weight: 600; text-decoration: none; transition: background-color 180ms ease; } .ds-header-cta:hover { background-color: var(--color-terracotta-hover, #9a3523); }"
+    },
+    {
+      "name": "Interactive Matter Router Folio",
+      "kind": "custom",
+      "refersTo": "router-folio",
+      "description": "First-viewport 6-track civic dossier selector with 3px Petrol crown, active Slate Ink inversion, and contextual preview.",
+      "html": "<div class=\"ds-router\"><div class=\"ds-router-head\"><span class=\"ds-router-label\">SELECIONE SUA DEMANDA JURÍDICA</span><span class=\"ds-router-note\">Triagem inicial informativa · OAB/RS 117.903</span></div><div class=\"ds-router-grid\" role=\"radiogroup\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"ds-track ds-track-active\"><span class=\"ds-track-code\">01</span><span class=\"ds-track-title\">Imigração</span></button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"ds-track\"><span class=\"ds-track-code\">02</span><span class=\"ds-track-title\">Contratos</span></button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"ds-track\"><span class=\"ds-track-code\">03</span><span class=\"ds-track-title\">Imobiliário</span></button></div><div class=\"ds-router-body\"><span class=\"ds-router-scope\">ATUAÇÃO EXTRAJUDICIAL &amp; JUDICIAL</span><p class=\"ds-router-copy\">Vistos, autorização de residência, CRNM, renovações e regularização migratória para estrangeiros no Brasil.</p></div></div>",
+      "css": ".ds-router { background-color: var(--color-folio, #ffffff); border: 1px solid var(--color-limestone, #d4cfc5); border-top: 3px solid var(--color-petrol, #264653); padding: 24px; box-shadow: 0 12px 32px -18px rgba(20, 26, 33, 0.16); font-family: var(--font-sans, 'Golos Text', system-ui, sans-serif); } .ds-router-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .ds-router-label { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-petrol, #264653); } .ds-router-note { font-size: 12px; color: var(--color-ink-muted, #3d4954); } .ds-router-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; } .ds-track { display: flex; flex-direction: column; align-items: flex-start; padding: 12px; text-align: left; border: 1px solid var(--color-limestone, #d4cfc5); border-radius: 0; background-color: rgba(242, 240, 235, 0.55); color: var(--color-slate-ink, #141a21); cursor: pointer; transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-track:hover { border-color: var(--color-petrol, #264653); background-color: var(--color-plaster, #f2f0eb); } .ds-track:focus-visible { outline: 2px solid var(--color-terracotta, #b8432e); outline-offset: 2px; } .ds-track-code { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: var(--color-terracotta-ink, #9c3523); } .ds-track-title { margin-top: 4px; font-size: 14px; font-weight: 600; line-height: 1.3; } .ds-track-active { background-color: var(--color-slate-ink, #141a21); border-color: var(--color-slate-ink, #141a21); color: var(--color-plaster, #f2f0eb); } .ds-track-active:hover { background-color: var(--color-slate-ink, #141a21); border-color: var(--color-slate-ink, #141a21); } .ds-track-active .ds-track-code { color: var(--color-terracotta-soft, #f09988); } .ds-router-body { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-limestone, #d4cfc5); } .ds-router-scope { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--color-petrol, #264653); } .ds-router-copy { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--color-ink-muted, #3d4954); }"
+    },
+    {
+      "name": "Triage Form Input (Dark Surface)",
+      "kind": "input",
+      "refersTo": "input-dark",
+      "description": "Zero-radius Slate Elevated field with JetBrains Mono label, dark color-scheme native controls, and Terracotta focus border.",
+      "html": "<div class=\"ds-field-wrap\"><label class=\"ds-field-label\" for=\"ds-contact\">CONTATO (TELEGRAM, E-MAIL OU TELEFONE)</label><input id=\"ds-contact\" type=\"text\" class=\"ds-input-dark\" placeholder=\"@usuario ou email@exemplo.com\" /></div>",
+      "css": ".ds-field-wrap { padding: 20px; background-color: var(--color-slate-ink, #141a21); font-family: var(--font-sans, 'Golos Text', system-ui, sans-serif); } .ds-field-label { display: block; margin-bottom: 8px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-slate-muted, #b8c5ce); } .ds-input-dark { width: 100%; border: 1px solid var(--color-slate-line, #2a3642); border-radius: 0; background-color: var(--color-slate-elevated, #1b232c); padding: 12px 14px; font-size: 14px; color: var(--color-folio, #ffffff); color-scheme: dark; transition: border-color 180ms ease; } .ds-input-dark option { background-color: var(--color-slate-ink, #141a21); color: var(--color-plaster, #f2f0eb); } .ds-input-dark::placeholder { color: rgba(184, 197, 206, 0.75); } .ds-input-dark:focus { border-color: var(--color-terracotta, #b8432e); outline: none; } .ds-input-dark:focus-visible { outline: 2px solid var(--color-terracotta, #b8432e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Direct Channel Row",
+      "kind": "card",
+      "refersTo": "channel-row",
+      "description": "Slate Elevated direct communication link for Telegram and Instagram in the portrait rail and dark footer.",
+      "html": "<a href=\"#\" class=\"ds-channel\"><span class=\"ds-channel-meta\"><span class=\"ds-channel-kicker\">TELEGRAM DIRETO</span><span class=\"ds-channel-handle\">@mateus_szczepanski</span></span><svg class=\"ds-channel-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21.5 3.5L2.5 10.75l6.75 2.5L18 7l-6.25 7.5v5.5l3.5-3.25 4.25 3.25L21.5 3.5z\" /></svg></a>",
+      "css": ".ds-channel { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background-color: var(--color-slate-elevated, #1b232c); border: 1px solid var(--color-slate-line, #2a3642); border-radius: 0; text-decoration: none; font-family: var(--font-sans, 'Golos Text', system-ui, sans-serif); transition: border-color 180ms ease; } .ds-channel:hover { border-color: var(--color-terracotta, #b8432e); } .ds-channel:focus-visible { outline: 2px solid var(--color-terracotta, #b8432e); outline-offset: 3px; } .ds-channel-meta { display: flex; flex-direction: column; gap: 2px; } .ds-channel-kicker { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-slate-muted, #b8c5ce); } .ds-channel-handle { font-size: 12px; font-weight: 500; color: var(--color-folio, #ffffff); } .ds-channel-icon { width: 16px; height: 16px; flex-shrink: 0; color: var(--color-terracotta-soft, #f09988); transition: transform 180ms ease; } .ds-channel:hover .ds-channel-icon { transform: translateX(2px); }"
+    },
+    {
+      "name": "Practice Ledger Entry",
+      "kind": "card",
+      "refersTo": "router-folio",
+      "description": "Flat hairline-delimited practice directory cell with inline mono code inside the Brygada 1918 heading, scope tag below, and dual route/Telegram links.",
+      "html": "<article class=\"ds-ledger\"><h3 class=\"ds-ledger-title\"><a href=\"#\" class=\"ds-ledger-headlink\"><span class=\"ds-ledger-code\">01</span><span>Consultoria Imigratória</span></a></h3><p class=\"ds-ledger-scope\">EXTRAJUDICIAL &amp; JUDICIAL</p><p class=\"ds-ledger-summary\">Acompanhamento de vistos, autorização de residência, CRNM e regularização migratória para estrangeiros no Brasil.</p><div class=\"ds-ledger-foot\"><a href=\"#\" class=\"ds-ledger-link\"><span>Ver guia completo</span><svg class=\"ds-ledger-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\" /><path d=\"m13 6 6 6-6 6\" /></svg></a><a href=\"#\" class=\"ds-ledger-tg\">TELEGRAM</a></div></article>",
+      "css": ".ds-ledger { padding: 28px 24px; background-color: var(--color-folio, #ffffff); border-top: 1px solid var(--color-limestone, #d4cfc5); border-bottom: 1px solid var(--color-limestone, #d4cfc5); font-family: var(--font-sans, 'Golos Text', system-ui, sans-serif); transition: background-color 180ms ease; } .ds-ledger:hover { background-color: rgba(242, 240, 235, 0.5); } .ds-ledger-title { margin: 0; font-family: var(--font-display, 'Brygada 1918', Georgia, serif); font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--color-slate-ink, #141a21); } .ds-ledger-headlink { display: inline-flex; align-items: baseline; gap: 10px; color: inherit; text-decoration: none; transition: color 180ms ease; } .ds-ledger-headlink:hover { color: var(--color-terracotta-ink, #9c3523); } .ds-ledger-headlink:focus-visible { outline: 2px solid var(--color-terracotta, #b8432e); outline-offset: 3px; } .ds-ledger-code { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: var(--color-terracotta-ink, #9c3523); } .ds-ledger-scope { margin: 8px 0 0; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-petrol, #264653); } .ds-ledger-summary { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--color-ink-muted, #3d4954); max-width: 54ch; } .ds-ledger-foot { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; } .ds-ledger-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--color-slate-ink, #141a21); text-decoration: none; transition: color 180ms ease; } .ds-ledger:hover .ds-ledger-link { color: var(--color-terracotta-ink, #9c3523); } .ds-ledger-arrow { width: 16px; height: 16px; transition: transform 180ms ease; } .ds-ledger:hover .ds-ledger-arrow { transform: translateX(4px); } .ds-ledger-tg { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; letter-spacing: 0.05em; color: var(--color-petrol, #264653); text-decoration: none; } .ds-ledger-tg:hover { color: var(--color-terracotta-ink, #9c3523); }"
+    },
+    {
+      "name": "FAQ Disclosure Row",
+      "kind": "custom",
+      "refersTo": "router-folio",
+      "description": "Hairline-separated semantic details/summary Answer-First row with square rotating Terracotta-accented chevron box.",
+      "html": "<details class=\"ds-faq\" open><summary class=\"ds-faq-q\"><span>O primeiro contato já estabelece vínculo advocatício automático?</span><span class=\"ds-faq-box\"><svg class=\"ds-faq-chev\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg></span></summary><p class=\"ds-faq-a\">Não. A triagem inicial tem caráter informativo e serve para verificar escopo, documentação necessária e viabilidade ética antes de qualquer contratação formal.</p></details>",
+      "css": ".ds-faq { padding: 20px 0; border-top: 1px solid var(--color-limestone, #d4cfc5); border-bottom: 1px solid var(--color-limestone, #d4cfc5); background-color: var(--color-plaster, #f2f0eb); font-family: var(--font-sans, 'Golos Text', system-ui, sans-serif); } .ds-faq-q { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; cursor: pointer; list-style: none; font-family: var(--font-display, 'Brygada 1918', Georgia, serif); font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--color-slate-ink, #141a21); } .ds-faq-q::-webkit-details-marker { display: none; } .ds-faq-box { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex-shrink: 0; border: 1px solid var(--color-limestone, #d4cfc5); color: var(--color-petrol, #264653); transition: transform 200ms ease, border-color 200ms ease, color 200ms ease; } .ds-faq[open] .ds-faq-box { transform: rotate(180deg); border-color: var(--color-terracotta, #b8432e); color: var(--color-terracotta, #b8432e); } .ds-faq-chev { width: 16px; height: 16px; } .ds-faq-a { margin: 14px 0 0; max-width: 68ch; font-size: 16px; line-height: 1.625; color: var(--color-ink-muted, #3d4954); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Consular Wayfinding",
+    "overview": "Consular Wayfinding translates cross-border Brazilian legal bureaucracy into a calm, architectural civic service desk. Rather than relying on the dark-navy-and-gold courthouse cliché or sterile rounded SaaS templates, the system grounds every page in tactile civic materials: deep architectural slate for institutional authority and navigation rails, matte ceramic plaster for reading bands, crisp white folios for structured legal intake and Answer-First briefs, petrol-slate for procedural metadata, and signal terracotta reserved strictly for active track markers and primary conversion actions.\n\nEvery structural choice serves trilingual legibility (Portuguese, English, and Russian with full native Cyrillic parity) and strict adherence to the Brazilian Bar Association ethical code (OAB Provimento 205/2021). Hierarchy is earned through measured display serif scale, tabular monospace matter indexing (01–06), and 1px hairline grids rather than decorative gradients, glassmorphism, or sales-urgency chrome.",
+    "keyCharacteristics": [
+      "Architectural materiality: Deep Slate Ink (#141a21), matte Ceramic Plaster (#f2f0eb), and crisp White Folio (#ffffff) bands separated by 1px Limestone and Slate hairlines.",
+      "Native Latin + Cyrillic editorial stack: Brygada 1918 for authoritative display headings, Golos Text for neutral UI/body clarity, and JetBrains Mono for tabular OAB credentials and numbered practice codes.",
+      "Zero-radius geometric discipline: Sharp 0px corners across buttons, folios, inputs, and ledger cells evoke bound legal dossiers and civic wayfinding signage.",
+      "Functional terracotta signal: Terracotta is tuned per surface polarity (#b8432e fill, #9c3523 on light, #f09988 on dark) so every action and track marker meets WCAG 2.2 AA contrast.",
+      "OAB-compliant calm conversion: Immediate matter routing and direct Telegram, Instagram, and structured triage intake without hype, countdowns, or unverified claims."
+    ],
+    "rules": [
+      {
+        "name": "The Polarity-Matched Terracotta Rule",
+        "body": "Never use raw #b8432e as small body text on light plaster or as dark-mode text/icons. Use terracotta (#b8432e) for solid white-text button fills and 2px borders, terracotta-ink (#9c3523) for text on light grounds, and terracotta-soft (#f09988) for text and icons on dark Slate grounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scarcity of Signal Rule",
+        "body": "Terracotta occupies a small, intentional fraction of any viewport—pointing only to the primary conversion path, the active track or page, and the 2px header/footer civic horizon line. Structural metadata belongs to Petrol Slate (#264653), never Terracotta.",
+        "section": "colors"
+      },
+      {
+        "name": "The Trilingual Parity Rule",
+        "body": "Every type face in the stack (Brygada 1918, Golos Text, JetBrains Mono) ships full native Latin and Cyrillic glyphs. Never introduce a display or UI font that forces Russian (/ru/) routes to fall back to mismatched system typography.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Eyebrow Heading Rule",
+        "body": "Page <h1> and section <h2> headings open directly without decorative uppercase marketing kickers above them. Monospace uppercase text is reserved strictly for functional identifiers: OAB plates, breadcrumbs, interactive widget headers, form labels, and numbered ledger indexes (01–06).",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-First Rule",
+        "body": "Separate regions, columns, and rows with 1px limestone or slate-line borders and tonal surface contrast. Never apply ambient drop shadows to ledger entries, buttons, navigation bars, or dark-surface containers.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do enforce strict square geometry (0px radius) and 1px limestone (#d4cfc5) / slate-line (#2a3642) hairlines across all containers, controls, and tables.",
+      "Do match terracotta tokens to surface polarity: #b8432e for solid white-text CTAs and 2px borders, #9c3523 (terracotta-ink) for text on light plaster/folio surfaces, and #f09988 (terracotta-soft) for text/icons on dark Slate surfaces.",
+      "Do preserve full Latin + Cyrillic font parity (Brygada 1918 + Golos Text + JetBrains Mono) and tabular numerals (.tabular) on all credentials, codes (01–06), and dates across /, /en/, and /ru/.",
+      "Do keep the Matter Router and Triage Form synchronized via triage:select-area and preserve the structured Telegram fallback when no backend form endpoint is configured.",
+      "Do display OAB Provimento 205/2021 sober ethical notices (OAB/RS 117.903, informational triage disclaimer, no promise of outcome) adjacent to intake forms and service scopes."
+    ],
+    "donts": [
+      "Don't introduce rounded pill buttons, floating SaaS cards, glassmorphism, decorative gradients, or dark-navy-and-gold courthouse motifs.",
+      "Don't place decorative uppercase eyebrow kickers above <h1> or <h2> section headings; let display headings open cleanly.",
+      "Don't add WhatsApp links, fabricated client testimonials, approval percentages, case counts, or outcome guarantees—all violate PRODUCT.md commitments and OAB Provimento 205/2021.",
+      "Don't apply ambient drop shadows to ledger items, dark Slate containers, or buttons; reserve .elevated-folio strictly for primary light-ground interactive folios.",
+      "Don't use raw #b8432e for small body links on light grounds or for labels on dark Slate surfaces where terracotta-ink or terracotta-soft is required for contrast."
+    ]
+  }
+}

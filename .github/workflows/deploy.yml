@@ -1,0 +1,68 @@
+name: Deploy to Hostinger (Auto on Push & Manual)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production-hostinger-sftp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & SFTP Sync to Hostinger
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check if Hostinger SFTP secrets are configured
+        id: check
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+        run: |
+          if [ -n "$SFTP_HOST" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Hostinger SFTP_HOST secret not set yet; skipping production sync."
+          fi
+
+      - name: Checkout repository
+        if: steps.check.outputs.configured == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        if: steps.check.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.check.outputs.configured == 'true'
+        run: npm ci
+
+      - name: Typecheck
+        if: steps.check.outputs.configured == 'true'
+        run: npm run typecheck
+
+      - name: Build static production export
+        if: steps.check.outputs.configured == 'true'
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://mateusszczepanski.adv.br' }}
+          BASE_PATH: ''
+          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT || '' }}
+        run: npm run build
+
+      - name: Sync dist/ to Hostinger via SFTP
+        if: steps.check.outputs.configured == 'true'
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
+        with:
+          server: ${{ secrets.SFTP_HOST }}
+          username: ${{ secrets.SFTP_USER }}
+          password: ${{ secrets.SFTP_PASSWORD }}
+          ssh_private_key: ${{ secrets.SFTP_SSH_KEY }}
+          port: ${{ secrets.SFTP_PORT || '65002' }}
+          local_path: './dist/*'
+          remote_path: ${{ secrets.SFTP_REMOTE_PATH }}
+          delete_remote_files: true

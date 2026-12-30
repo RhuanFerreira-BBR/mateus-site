@@ -1,0 +1,127 @@
+---
+import { SITE_CONFIG } from '../config/site';
+import { getDictionary } from '../content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  buildTelegramUrl,
+  getPageAlternates,
+  getPagePath,
+  withBase,
+  type Locale,
+} from '../lib/urls';
+import Icon from './Icon.astro';
+import TriageForm from './TriageForm.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const pagePath = getPagePath(locale, 'contact');
+const alternates = getPageAlternates('contact');
+
+const breadcrumbs = [
+  { name: dict.common.breadcrumbHome, path: getPagePath(locale, 'home') },
+  { name: dict.contactPage.h1, path: pagePath },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  pagePath={pagePath}
+  activeNav="contact"
+  alternates={alternates}
+  title={dict.contactPage.seoTitle}
+  description={dict.contactPage.metaDescription}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-limestone bg-plaster">
+    <div class="mx-auto max-w-[1440px] px-5 py-12 md:px-10 lg:px-14 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-8 flex items-center gap-2 font-mono text-xs text-petrol">
+        <a href={withBase(getPagePath(locale, 'home'))} class="hover:text-terracotta-ink">
+          {dict.common.breadcrumbHome}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-ink">{dict.contactPage.h1}</span>
+      </nav>
+
+      <h1 class="font-display text-4xl font-semibold tracking-[-0.02em] text-slate-ink sm:text-5xl">
+        {dict.contactPage.h1}
+      </h1>
+      <p class="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink-muted">
+        {dict.contactPage.lead}
+      </p>
+
+      <div id="triagem" class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-5">
+          <div class="border border-slate-line bg-slate-ink p-6 text-plaster">
+            <h2 class="font-display text-2xl font-semibold text-white">
+              {dict.contactPage.directChannelsHeading}
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-slate-muted">
+              {dict.contactPage.directChannelsLead}
+            </p>
+
+            <div class="mt-6 space-y-4">
+              <a
+                href={buildTelegramUrl(dict.common.defaultTelegramPrefill)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block border border-slate-line bg-slate-elevated p-5 transition-colors hover:border-terracotta"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-2.5 font-display text-xl font-semibold text-white">
+                    <Icon name="telegram" class="h-5 w-5 text-terracotta-soft" />
+                    <span>{dict.contactPage.telegramCardTitle}</span>
+                  </span>
+                  <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+                </div>
+                <p class="mt-2 text-sm leading-relaxed text-slate-muted">
+                  {dict.contactPage.telegramCardDesc}
+                </p>
+                <span class="mt-3 inline-block font-mono text-xs text-terracotta-soft">
+                  {SITE_CONFIG.telegramHandle} · {dict.contactPage.telegramCardCta}
+                </span>
+              </a>
+
+              <a
+                href={SITE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block border border-slate-line bg-slate-elevated p-5 transition-colors hover:border-terracotta"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-2.5 font-display text-xl font-semibold text-white">
+                    <Icon name="instagram" class="h-5 w-5 text-terracotta-soft" />
+                    <span>{dict.contactPage.instagramCardTitle}</span>
+                  </span>
+                  <Icon name="arrow-up-right" class="h-4 w-4 text-slate-muted" />
+                </div>
+                <p class="mt-2 text-sm leading-relaxed text-slate-muted">
+                  {dict.contactPage.instagramCardDesc}
+                </p>
+                <span class="mt-3 inline-block font-mono text-xs text-terracotta-soft">
+                  {SITE_CONFIG.instagramHandle} · {dict.contactPage.instagramCardCta}
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="border border-limestone bg-folio p-6">
+            <h2 class="font-display text-xl font-semibold text-slate-ink">
+              {dict.contactPage.oabBoxTitle}
+            </h2>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+              {dict.contactPage.oabBoxBody}
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <TriageForm locale={locale} defaultService="immigration" theme="light" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
